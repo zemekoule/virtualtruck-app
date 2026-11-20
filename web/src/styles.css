@@ -193,8 +193,8 @@ table.wear td { vertical-align: top; min-width: 110px; }
 .login { max-width: 360px; margin: 64px auto; }
 .login h1 { margin: 0; font-size: 20px; }
 .login label, .form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; }
-.login input, .form input { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--fg); font: inherit; }
-.login input:focus, .form input:focus { outline: 0; border-color: var(--accent); }
+.login input, .form input, .form select { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--fg); font: inherit; }
+.login input:focus, .form input:focus, .form select:focus { outline: 0; border-color: var(--accent); }
 .login p { margin: 0; }
 .form { display: flex; flex-direction: column; gap: 12px; max-width: 360px; }
 .form p { margin: 0; }

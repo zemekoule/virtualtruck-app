@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import countries from '../../../names/eut2/fuel_prices.json';
+import { useAuth } from '../auth';
 import {
-	confirmPassword, confirmTwoFactor, currentUser, disableTwoFactor, enableTwoFactor, recoveryCodes, regenerateRecoveryCodes, twoFactorSetup, updatePassword,
+	confirmPassword, confirmTwoFactor, currentUser, disableTwoFactor, enableTwoFactor, recoveryCodes, regenerateRecoveryCodes, setHomeCountry, twoFactorSetup, updatePassword,
 } from '../api';
 
 const input = (value: string, set: (v: string) => void) => ({ value, onChange: (e: { target: { value: string } }) => set(e.target.value) });
@@ -114,5 +116,33 @@ export function TwoFactor() {
 				</div>
 			) : <button type="submit" className="link-button" disabled={busy}>Zapnout</button>}
 		</form>
+	);
+}
+
+export function HomeCountry() {
+	const auth = useAuth();
+	const [saving, setSaving] = useState(false);
+	const [message, setMessage] = useState<{ ok: boolean; text: string }>();
+
+	const change = (value: string) => {
+		setSaving(true);
+		setMessage(undefined);
+		setHomeCountry(value || null)
+			.then(() => setMessage({ ok: true, text: 'Uloženo.' }), (e: Error) => setMessage({ ok: false, text: e.message }))
+			.then(auth.refresh)
+			.finally(() => setSaving(false));
+	};
+
+	return (
+		<div className="form">
+			<p className="muted">Podle ní vypadají desky pasu v ETS2.</p>
+			<label>Země
+				<select value={auth.user.home_country ?? ''} onChange={e => change(e.target.value)} disabled={saving}>
+					<option value="">Nezvolená</option>
+					{[...countries].sort((a, b) => a.name.localeCompare(b.name, 'cs')).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+				</select>
+			</label>
+			{message && <p className={message.ok ? 'muted' : 'bad'}>{message.text}</p>}
+		</div>
 	);
 }

@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router';
 import { currentUser, loadGame, logout, Unauthenticated, type User } from './api';
+import { AuthContext, useAuth } from './auth';
 import { GAME_SHORT, GameContext, gameFormat } from './format';
 import { Login } from './Login';
 import { Cargo } from './pages/Cargo';
@@ -12,13 +13,13 @@ import { Fuel } from './pages/Fuel';
 import { Refuels } from './pages/Refuels';
 import { Settings } from './pages/Settings';
 import { Overview } from './pages/Overview';
+import { Passport } from './pages/Passport';
 import { Stats } from './pages/Stats';
 import type { GameData, GameId } from './types';
 
 const GAMES: GameId[] = ['ats', 'eut2'];
 // Loaded once per game; switching pages does not reload it.
 const cache = new Map<GameId, Promise<GameData>>();
-const AuthContext = createContext<{ user: User; logout: () => void } | null>(null);
 
 function Logo() {
 	return (
@@ -30,11 +31,11 @@ function Logo() {
 
 function Header({ game }: { game: GameId }) {
 	const { pathname } = useLocation();
-	const auth = useContext(AuthContext)!;
-	// The other game keeps the section, a job detail goes back to its list; car jobs are only in ATS, bus jobs only in ETS2.
+	const auth = useAuth();
+	// The other game keeps the section, a job detail goes back to its list; car jobs are only in ATS, bus jobs and the passport only in ETS2.
 	const section = (other: GameId) => {
 		const s = pathname.split('/')[2] ?? '';
-		return (other === 'eut2' && s === 'osobni') || (other === 'ats' && s === 'autobusy') ? 'zakazky' : s;
+		return (other === 'eut2' && s === 'osobni') || (other === 'ats' && (s === 'autobusy' || s === 'pas')) ? 'zakazky' : s;
 	};
 	return (
 		<header className="topbar">
@@ -47,6 +48,7 @@ function Header({ game }: { game: GameId }) {
 				<NavLink to={`/${game}/zakazky`}>Zakázky</NavLink>
 				{game === 'ats' && <NavLink to={`/${game}/osobni`}>Osobní</NavLink>}
 				{game === 'eut2' && <NavLink to={`/${game}/autobusy`}>Autobusy</NavLink>}
+				{game === 'eut2' && <NavLink to={`/${game}/pas`}>Pas</NavLink>}
 				<NavLink to={`/${game}/mesta`}>Města</NavLink>
 				<NavLink to={`/${game}/naklady`}>Náklady</NavLink>
 				<NavLink to={`/${game}/palivo`}>Palivo</NavLink>
@@ -62,7 +64,7 @@ function Header({ game }: { game: GameId }) {
 
 function GameLayout() {
 	const game = useParams().game as GameId;
-	const auth = useContext(AuthContext)!;
+	const auth = useAuth();
 	const [state, setState] = useState<{ game: GameId; data?: GameData; error?: string }>({ game });
 	const load = useCallback((fresh: boolean) => {
 		if (fresh || !cache.has(game)) cache.set(game, loadGame(game));
@@ -96,7 +98,11 @@ export function App() {
 	}, []);
 	useEffect(check, [check]);
 	// Logs out also when the session expired, then only the page state is cleared.
-	const auth = useMemo(() => user && { user, logout: () => logout().catch(() => {}).finally(() => setUser(null)) }, [user]);
+	const auth = useMemo(() => user && {
+		user,
+		logout: () => logout().catch(() => {}).finally(() => setUser(null)),
+		refresh: () => currentUser().then(setUser),
+	}, [user]);
 
 	if (error) return <p className="page bad">API neodpovídá: {error}</p>;
 	if (user === undefined) return <p className="page muted">Načítám…</p>;
@@ -114,6 +120,7 @@ export function App() {
 					<Route path="osobni/:id" element={<JobDetail />} />
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
+					<Route path="pas" element={<Passport />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

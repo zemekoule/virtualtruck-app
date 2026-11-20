@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\CancellationController;
 use App\Http\Controllers\GameDataController;
+use App\Http\Controllers\HomeCountryController;
 use App\Http\Controllers\IngestController;
 use App\Http\Controllers\TokenController;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ Route::middleware(['auth:sanctum', 'abilities:ingest'])->group(function () {
 // Session only, so a plugin token (stored in a plain file) cannot read the data or mint new tokens.
 Route::middleware('auth:web')->group(function () {
     Route::get('/user', fn (Request $request) => $request->user());
+    Route::put('/user/home-country', [HomeCountryController::class, 'update']);
     Route::get('/games/{game}', [GameDataController::class, 'show']);
     Route::get('/games/{game}/position', [GameDataController::class, 'position']);
     Route::put('/games/{game}/cancellations/{jobId}', [CancellationController::class, 'store']);
