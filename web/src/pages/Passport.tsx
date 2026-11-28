@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { acceptChallenge } from '../api';
 import { Link, Navigate } from 'react-router';
 import cityCountries from '../../../names/eut2/city_countries.json';
 import countries from '../../../names/eut2/fuel_prices.json';
 import { useAuth } from '../auth';
+import { AcceptChallenge } from '../AcceptChallenge';
 import { useGame, wallTime } from '../format';
 import { BackIcon } from '../icons';
 import { COUNTRY_DLCS, DLC_NAMES, ISO, stampLook, type StampLook } from '../passport/countries';
@@ -42,9 +42,10 @@ const KINDS = {
 	},
 } as const;
 
+// Only jobs taken after the challenge was accepted, a job already running then does not count.
 function visits(jobs: Job[], kind: PassportKind, since: number): Visit[] {
-	const recorded = jobs.filter(j => j.kind === kind && j.telemetry).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
-	return recorded.flatMap(job => kind === 'bus' ? busVisits(job) : truckVisits(job)).filter(v => v.when >= since);
+	const counted = jobs.filter(j => j.kind === kind && j.telemetry && j.telemetry.start >= since).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
+	return counted.flatMap(job => kind === 'bus' ? busVisits(job) : truckVisits(job));
 }
 
 // Where the cargo was really taken (trailer connected or loaded; a job without either starts at the cargo) and delivered.
@@ -96,11 +97,9 @@ function readSound() {
 
 export function Passport({ kind }: { kind: PassportKind }) {
 	const k = KINDS[kind];
-	const { data, f, reload } = useGame();
+	const { data, f } = useGame();
 	const { user } = useAuth();
 	const accepted = data.challenges[k.challenge];
-	const [accepting, setAccepting] = useState(false);
-	const [error, setError] = useState<string>();
 	const [phase, setPhase] = useState<Phase>('closed');
 	const [spread, setSpread] = useState(0);
 	const [flip, setFlip] = useState<Flip & { to: number }>();
@@ -131,24 +130,6 @@ export function Passport({ kind }: { kind: PassportKind }) {
 
 	if (data.game !== 'eut2') return <Navigate to={`/${data.game}/zakazky`} replace />;
 	const back = <Link to={`/${data.game}/vyzvy`} className="back"><BackIcon />Výzvy</Link>;
-	if (!accepted) {
-		const accept = () => {
-			setAccepting(true);
-			acceptChallenge(data.game, k.challenge).then(reload, (e: Error) => {
-				setError(e.message);
-				setAccepting(false);
-			});
-		};
-		return (
-			<main className="page passport-page">
-				{back}
-				<h1>{k.title}</h1>
-				<p className="muted lead">{k.rule} Počítá se jen to, co odjedeš od přijetí výzvy, dřívější jízdy ne.</p>
-				<p><button type="button" className="link-button" onClick={accept} disabled={accepting}>Přijmout výzvu</button></p>
-				{error && <p className="bad">{error}</p>}
-			</main>
-		);
-	}
 	if (!current) return null;
 
 	const cover = (user.home_country && COVERS[user.home_country]) || DEFAULT_COVER;
@@ -243,8 +224,9 @@ export function Passport({ kind }: { kind: PassportKind }) {
 			<div className="passport-head">
 				<div>
 					<h1>{k.title}</h1>
-					<p className="muted lead">{k.rule} Výzvu plníš od {wallTime(Date.parse(accepted) / 1000)}.</p>
+					<p className="muted lead">{k.rule} {accepted ? `Počítají se zakázky převzaté od ${wallTime(Date.parse(accepted) / 1000)}.` : 'Počítají se jen zakázky převzaté po přijetí výzvy.'}</p>
 				</div>
+				{!accepted && <AcceptChallenge id={k.challenge} />}
 				<div className="passport-progress">
 					<span>Razítka <b>{got} z {all.length}</b></span>
 					<span className="passport-bar"><span style={{ width: `${got / all.length * 100}%` }} /></span>

@@ -1,4 +1,5 @@
 import { Link, Navigate } from 'react-router';
+import { AcceptChallenge } from '../AcceptChallenge';
 import { useGame, wallTime } from '../format';
 import { BusIcon, TruckIcon } from '../icons';
 
@@ -13,7 +14,7 @@ export function Challenges() {
 	return (
 		<main className="page">
 			<h1>Výzvy</h1>
-			<p className="muted lead">Výzva se začne plnit, až ji přijmeš. Co jsi odjel předtím, se nepočítá.</p>
+			<p className="muted lead">Výzva se plní zakázkami, které převezmeš po jejím přijetí. Dřívější ani právě rozjetá zakázka se nepočítá.</p>
 			{GROUPS.map(g => (
 				<section key={g.title} className="challenges">
 					<h2>{g.title}</h2>
@@ -21,11 +22,14 @@ export function Challenges() {
 						{g.challenges.map(c => {
 							const accepted = data.challenges[c.id];
 							return (
-								<Link key={c.id} to={c.id} className="card">
+								<article key={c.id} className="card challenge">
 									<span className="card-icon accent">{g.icon}</span>
-									<span><b>{c.title}</b><span className="muted">{c.text}</span></span>
-									<span className={accepted ? 'pill' : 'muted'}>{accepted ? `Přijato ${wallTime(Date.parse(accepted) / 1000)}` : 'Nepřijato'}</span>
-								</Link>
+									<span><b><Link to={c.id}>{c.title}</Link></b><span className="muted">{c.text}</span></span>
+									<footer>
+										{accepted ? <span className="pill">Přijato {wallTime(Date.parse(accepted) / 1000)}</span> : <AcceptChallenge id={c.id} />}
+										<Link to={c.id}>{accepted ? 'Otevřít' : 'Podrobnosti'} ›</Link>
+									</footer>
+								</article>
 							);
 						})}
 					</div>
