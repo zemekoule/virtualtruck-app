@@ -53,14 +53,22 @@ def write_names(path, names, label):
     print(f'{path} ({len(names)} {label})')
 
 
+def country_dlcs(city_countries, city_archives):
+    dlcs = {}
+    for city, country in city_countries.items():
+        dlcs.setdefault(country, set()).add(city_archives[city])
+    return {country: sorted(found, key=lambda a: (a != 'def', a)) for country, found in dlcs.items()}
+
+
 def main():
     game = sys.argv[1] if len(sys.argv) > 1 else ''
     if game not in GAMES:
         sys.exit(f'usage: {sys.argv[0]} {"|".join(GAMES)}')
     install_dir = GAMES[game]['install_dir']
-    companies, cities, city_tokens, cargo_tokens, czech = {}, {}, {}, {}, {}
+    companies, cities, city_tokens, city_countries, cargo_tokens, czech = {}, {}, {}, {}, {}, {}
     cargo_defs = set()
     countries = {}
+    city_archives = {}
     archives = [install_dir / 'def.scs', install_dir / 'locale.scs', *sorted(install_dir.glob('dlc_*.scs'))]
     for archive in archives:
         for text in scs_texts(archive):
@@ -68,6 +76,10 @@ def main():
             cities.update(re.findall(r'city_data\s*:\s*city\.(\w+)\s*\{[^}]*?\bcity_name:\s*"([^"]*)"', text))
             # The game shows the localized name (e.g. Russian cities in Latin script), the SDK sends city_name.
             city_tokens.update(re.findall(r'city_data\s*:\s*city\.(\w+)\s*\{[^}]*?\bcity_name_localized:\s*"([^"]*)"', text))
+            # One definition has the country capitalized (ETS2 1.61: Hungary).
+            for city, country in re.findall(r'city_data\s*:\s*city\.(\w+)\s*\{[^}]*?\bcountry:\s*(\w+)', text):
+                city_countries[city] = country.lower()
+                city_archives.setdefault(city, archive.stem)
             cargo_tokens.update(re.findall(r'(?:car_)?cargo_data\s*:\s*(?:car_)?cargo\.(\w+)\s*\{[^}]*?\bname:\s*"([^"]*)"', text))
             # Cargo a company ships or accepts (def/company/<company>/in|out); cargo_data alone also covers car jobs and unused cargo.
             cargo_defs.update(re.findall(r'cargo_def\s*:\s*[\w.]+\s*\{[^}]*?\bcargo:\s*"cargo\.(\w+)"', text))
@@ -86,6 +98,9 @@ def main():
     write_names(names_path(game, 'companies'), companies, 'companies')
     write_names(names_path(game, 'cities'), cities, 'cities')
     write_names(names_path(game, 'cargo'), cargo, 'cargo types')
+    if game == 'eut2':  # only the bus passport uses them
+        write_names(names_path(game, 'city_countries'), city_countries, 'city countries')
+        write_names(names_path(game, 'country_dlcs'), country_dlcs(city_countries, city_archives), 'country map DLCs')
     names_path(game, 'cargo_defs').write_text(json.dumps(sorted(cargo_defs)))
     fuel_prices = sorted(({'id': code, 'name': czech.get(f.get('name_localized', '').strip('@'), f.get('name', code)), 'price': float(f['fuel_price'])} for code, f in countries.items()), key=lambda c: c['name'])
     names_path(game, 'fuel_prices').write_text(json.dumps(fuel_prices, ensure_ascii=False, indent=1))

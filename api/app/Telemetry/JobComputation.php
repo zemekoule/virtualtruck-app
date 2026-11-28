@@ -107,7 +107,7 @@ class JobComputation
     private function computeTankPrices(User $user, Game $game, array $state, int $fromSeq, int $toSeq): array
     {
         /** @var list<array{0: float|int, 1: float|int, 2: string, 3: bool}> $places */
-        $places = $this->namesFile($game, 'fuel_places');
+        $places = self::namesFile($game, 'fuel_places');
         $prices = $this->fuelPrices($game);
         $points = DB::table('trace_points')->where('user_id', $user->id)->where('game', $game->value)->whereBetween('seq', [$fromSeq + 1, $toSeq]);
         $firstWall = (clone $points)->orderBy('seq')->value('wall');
@@ -233,7 +233,7 @@ class JobComputation
     {
         $prices = [];
         /** @var list<array{id: string, price: float|int}> $countries */
-        $countries = $this->namesFile($game, 'fuel_prices');
+        $countries = self::namesFile($game, 'fuel_prices');
         foreach ($countries as $country) {
             $prices[$country['id']] = $country['price'];
         }
@@ -246,7 +246,7 @@ class JobComputation
      *
      * @return list<mixed>
      */
-    private function namesFile(Game $game, string $name): array
+    public static function namesFile(Game $game, string $name): array
     {
         $path = config()->string('virtualtruck.names_dir')."/{$game->value}/{$name}.json";
 

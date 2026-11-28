@@ -1,0 +1,120 @@
+{
+ "albania": [
+  "dlc_balkan_w"
+ ],
+ "austria": [
+  "def"
+ ],
+ "belgium": [
+  "def"
+ ],
+ "bosnia": [
+  "dlc_balkan_w"
+ ],
+ "bulgaria": [
+  "dlc_balkan_e"
+ ],
+ "croatia": [
+  "dlc_balkan_w"
+ ],
+ "czech": [
+  "def",
+  "dlc_east"
+ ],
+ "denmark": [
+  "dlc_north"
+ ],
+ "estonia": [
+  "dlc_balt"
+ ],
+ "finland": [
+  "dlc_balt",
+  "dlc_polar"
+ ],
+ "france": [
+  "def",
+  "dlc_fr"
+ ],
+ "germany": [
+  "def",
+  "dlc_feldbinder",
+  "dlc_krone"
+ ],
+ "greece": [
+  "dlc_greece"
+ ],
+ "hungary": [
+  "dlc_east"
+ ],
+ "iceland": [
+  "dlc_iceland"
+ ],
+ "italy": [
+  "def",
+  "dlc_it"
+ ],
+ "kosovo": [
+  "dlc_balkan_w"
+ ],
+ "latvia": [
+  "dlc_balt"
+ ],
+ "lithuania": [
+  "dlc_balt"
+ ],
+ "luxembourg": [
+  "def"
+ ],
+ "macedonia": [
+  "dlc_balkan_w"
+ ],
+ "montenegro": [
+  "dlc_balkan_w"
+ ],
+ "netherlands": [
+  "def"
+ ],
+ "norway": [
+  "dlc_north",
+  "dlc_polar"
+ ],
+ "poland": [
+  "def",
+  "dlc_east"
+ ],
+ "portugal": [
+  "dlc_iberia"
+ ],
+ "romania": [
+  "dlc_balkan_e"
+ ],
+ "russia": [
+  "dlc_balt"
+ ],
+ "serbia": [
+  "dlc_balkan_w"
+ ],
+ "slovakia": [
+  "def",
+  "dlc_east"
+ ],
+ "slovenia": [
+  "dlc_balkan_w"
+ ],
+ "spain": [
+  "dlc_iberia"
+ ],
+ "sweden": [
+  "dlc_north",
+  "dlc_polar"
+ ],
+ "switzerland": [
+  "def"
+ ],
+ "turkey": [
+  "dlc_balkan_e"
+ ],
+ "uk": [
+  "def"
+ ]
+}

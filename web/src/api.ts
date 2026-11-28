@@ -6,7 +6,7 @@ export class Unauthenticated extends Error {
 	}
 }
 
-export type User = { name: string; email: string; two_factor_confirmed_at: string | null };
+export type User = { name: string; email: string; home_country: string | null; two_factor_confirmed_at: string | null };
 
 function xsrfToken() {
 	const cookie = document.cookie.split('; ').find(c => c.startsWith('XSRF-TOKEN='));
@@ -60,6 +60,7 @@ export async function register(name: string, email: string, password: string, pa
 }
 
 export const logout = () => api('logout', { method: 'POST' });
+export const setHomeCountry = (home_country: string | null) => api('user/home-country', { method: 'PUT', body: JSON.stringify({ home_country }) });
 
 const post = (path: string, body: object = {}) => api(path, { method: 'POST', body: JSON.stringify(body) });
 export const updatePassword = (current_password: string, password: string, password_confirmation: string) =>
@@ -83,8 +84,8 @@ const UNFINISHED = ['running', 'suspended'];
 export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.market?.startsWith('external_')) && UNFINISHED.includes(j.status);
 
 export async function loadGame(game: GameId): Promise<GameData> {
-	const [{ jobs, depots, cancellations, refuels }, companies, cities, cargo] = await Promise.all([
-		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[] }>(`games/${game}`),
+	const [{ jobs, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
+		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, string> }>(`games/${game}`),
 		names(game, 'companies'),
 		names(game, 'cities'),
 		names(game, 'cargo'),
@@ -95,6 +96,7 @@ export async function loadGame(game: GameId): Promise<GameData> {
 		depots: {},
 		names: { companies, cities, cargo, trucks: {} },
 		refuels,
+		challenges,
 	};
 	// The game sends the truck name only with a job, so a truck is named after its latest job (jobs come newest first).
 	for (const j of jobs) if (j.truck && j.truck_name) data.names.trucks[j.truck] ??= j.truck_name;
@@ -111,6 +113,8 @@ export async function loadGame(game: GameId): Promise<GameData> {
 
 export const setCancelledByHand = (game: GameId, id: string, cancelled: boolean) =>
 	api(`games/${game}/cancellations/${encodeURIComponent(id)}`, { method: cancelled ? 'PUT' : 'DELETE' });
+
+export const acceptChallenge = (game: GameId, id: string) => api(`games/${game}/challenges/${id}`, { method: 'PUT' });
 
 export const latestTracePoint = async (game: GameId) => (await api<{ point: TracePoint | null }>(`games/${game}/position`)).point;
 

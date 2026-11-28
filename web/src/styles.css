@@ -66,6 +66,14 @@ h1.hero { margin-top: 2px; font-size: 40px; letter-spacing: -0.025em; }
 .card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
 .card-icon.accent { background: rgba(242, 169, 59, 0.14); color: var(--accent); }
 .card-icon.blue { background: rgba(106, 168, 255, 0.16); color: var(--blue-text); }
+.challenges { margin-top: 28px; }
+.challenges .cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.challenge footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.challenge b a { color: inherit; }
+.primary-button { padding: 7px 14px; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; color: #111; font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.primary-button:hover { filter: brightness(1.08); }
+.primary-button:disabled { opacity: 0.6; cursor: default; }
+.accept-challenge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .card-icon.plain { background: var(--line); color: var(--fg-2); }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
@@ -104,7 +112,7 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 .panel .small { font-size: 12.5px; }
 .panel .good { color: var(--good); }
 .grid-stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.panel .back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.panel .back, .page > .back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: 13px; font-weight: 500; }
 .panel .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
 .panel h1 { font-size: 26px; }
 .panel h2 { margin: 22px 0 10px; font: 600 12px Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -193,8 +201,8 @@ table.wear td { vertical-align: top; min-width: 110px; }
 .login { max-width: 360px; margin: 64px auto; }
 .login h1 { margin: 0; font-size: 20px; }
 .login label, .form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; }
-.login input, .form input { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--fg); font: inherit; }
-.login input:focus, .form input:focus { outline: 0; border-color: var(--accent); }
+.login input, .form input, .form select { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--fg); font: inherit; }
+.login input:focus, .form input:focus, .form select:focus { outline: 0; border-color: var(--accent); }
 .login p { margin: 0; }
 .form { display: flex; flex-direction: column; gap: 12px; max-width: 360px; }
 .form p { margin: 0; }

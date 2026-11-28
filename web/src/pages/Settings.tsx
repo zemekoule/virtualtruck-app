@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { createToken, deleteToken, tokens, type Token } from '../api';
 import { wallTime } from '../format';
-import { PasswordChange, TwoFactor } from './Account';
+import { HomeCountry, PasswordChange, TwoFactor } from './Account';
 
 const time = (iso: string | null) => iso ? wallTime(Date.parse(iso) / 1000) : 'nikdy';
 
@@ -41,6 +41,8 @@ export function Settings() {
 	return (
 		<main className="page">
 			<h1>Nastavení</h1>
+			<h2>Domovská země</h2>
+			<HomeCountry />
 			<h2>Heslo</h2>
 			<PasswordChange />
 			<h2>Dvoufázové ověření</h2>
