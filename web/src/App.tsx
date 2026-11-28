@@ -5,6 +5,7 @@ import { AuthContext, useAuth } from './auth';
 import { GAME_SHORT, GameContext, gameFormat } from './format';
 import { Login } from './Login';
 import { Cargo } from './pages/Cargo';
+import { Challenges } from './pages/Challenges';
 import { Cities } from './pages/Cities';
 import { JobDetail } from './pages/JobDetail';
 import { Jobs } from './pages/Jobs';
@@ -32,10 +33,10 @@ function Logo() {
 function Header({ game }: { game: GameId }) {
 	const { pathname } = useLocation();
 	const auth = useAuth();
-	// The other game keeps the section, a job detail goes back to its list; car jobs are only in ATS, bus jobs and the passport only in ETS2.
+	// The other game keeps the section, a job detail goes back to its list; car jobs are only in ATS, bus jobs and the challenges only in ETS2.
 	const section = (other: GameId) => {
 		const s = pathname.split('/')[2] ?? '';
-		return (other === 'eut2' && s === 'osobni') || (other === 'ats' && (s === 'autobusy' || s === 'pas')) ? 'zakazky' : s;
+		return (other === 'eut2' && s === 'osobni') || (other === 'ats' && (s === 'autobusy' || s === 'vyzvy')) ? 'zakazky' : s;
 	};
 	return (
 		<header className="topbar">
@@ -48,7 +49,7 @@ function Header({ game }: { game: GameId }) {
 				<NavLink to={`/${game}/zakazky`}>Zakázky</NavLink>
 				{game === 'ats' && <NavLink to={`/${game}/osobni`}>Osobní</NavLink>}
 				{game === 'eut2' && <NavLink to={`/${game}/autobusy`}>Autobusy</NavLink>}
-				{game === 'eut2' && <NavLink to={`/${game}/pas`}>Pas</NavLink>}
+				{game === 'eut2' && <NavLink to={`/${game}/vyzvy`}>Výzvy</NavLink>}
 				<NavLink to={`/${game}/mesta`}>Města</NavLink>
 				<NavLink to={`/${game}/naklady`}>Náklady</NavLink>
 				<NavLink to={`/${game}/palivo`}>Palivo</NavLink>
@@ -120,7 +121,9 @@ export function App() {
 					<Route path="osobni/:id" element={<JobDetail />} />
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
-					<Route path="pas" element={<Passport />} />
+					<Route path="vyzvy" element={<Challenges />} />
+					<Route path="vyzvy/pas-autobus" element={<Passport kind="bus" />} />
+					<Route path="vyzvy/pas-kamion" element={<Passport kind="truck" />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

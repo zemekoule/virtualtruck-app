@@ -84,8 +84,8 @@ const UNFINISHED = ['running', 'suspended'];
 export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.market?.startsWith('external_')) && UNFINISHED.includes(j.status);
 
 export async function loadGame(game: GameId): Promise<GameData> {
-	const [{ jobs, depots, cancellations, refuels }, companies, cities, cargo] = await Promise.all([
-		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[] }>(`games/${game}`),
+	const [{ jobs, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
+		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, string> }>(`games/${game}`),
 		names(game, 'companies'),
 		names(game, 'cities'),
 		names(game, 'cargo'),
@@ -96,6 +96,7 @@ export async function loadGame(game: GameId): Promise<GameData> {
 		depots: {},
 		names: { companies, cities, cargo, trucks: {} },
 		refuels,
+		challenges,
 	};
 	// The game sends the truck name only with a job, so a truck is named after its latest job (jobs come newest first).
 	for (const j of jobs) if (j.truck && j.truck_name) data.names.trucks[j.truck] ??= j.truck_name;
@@ -112,6 +113,8 @@ export async function loadGame(game: GameId): Promise<GameData> {
 
 export const setCancelledByHand = (game: GameId, id: string, cancelled: boolean) =>
 	api(`games/${game}/cancellations/${encodeURIComponent(id)}`, { method: cancelled ? 'PUT' : 'DELETE' });
+
+export const acceptChallenge = (game: GameId, id: string) => api(`games/${game}/challenges/${id}`, { method: 'PUT' });
 
 export const latestTracePoint = async (game: GameId) => (await api<{ point: TracePoint | null }>(`games/${game}/position`)).point;
 

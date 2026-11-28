@@ -108,6 +108,8 @@ export type GameData = {
 	depots: Record<string, string[]>;
 	names: Record<NameKind, Record<string, string>>;
 	refuels: Refuel[];
+	// Accepted challenges: id → ISO time of acceptance, the challenge counts only what happened after it.
+	challenges: Record<string, string>;
 };
 
 // Found by sync.py in the trace; price per litre in the game's currency, with the own garage discount.

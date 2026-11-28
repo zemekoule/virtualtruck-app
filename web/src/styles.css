@@ -66,6 +66,8 @@ h1.hero { margin-top: 2px; font-size: 40px; letter-spacing: -0.025em; }
 .card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
 .card-icon.accent { background: rgba(242, 169, 59, 0.14); color: var(--accent); }
 .card-icon.blue { background: rgba(106, 168, 255, 0.16); color: var(--blue-text); }
+.challenges { margin-top: 28px; }
+.challenges .card .pill { align-self: flex-start; }
 .card-icon.plain { background: var(--line); color: var(--fg-2); }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
@@ -104,7 +106,7 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 .panel .small { font-size: 12.5px; }
 .panel .good { color: var(--good); }
 .grid-stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.panel .back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.panel .back, .page > .back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: 13px; font-weight: 500; }
 .panel .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
 .panel h1 { font-size: 26px; }
 .panel h2 { margin: 22px 0 10px; font: 600 12px Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }

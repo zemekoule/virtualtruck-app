@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { acceptChallenge } from '../api';
 import { Link, Navigate } from 'react-router';
 import cityCountries from '../../../names/eut2/city_countries.json';
 import countries from '../../../names/eut2/fuel_prices.json';
 import { useAuth } from '../auth';
 import { useGame, wallTime } from '../format';
+import { BackIcon } from '../icons';
 import { COUNTRY_DLCS, DLC_NAMES, ISO, stampLook, type StampLook } from '../passport/countries';
 import { COVERS, DEFAULT_COVER } from '../passport/covers';
 import { sounds } from '../passport/sound';
@@ -23,26 +25,57 @@ type Country = {
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 type Flip = { dir: 1 | -1; front: ReactNode; back: ReactNode };
 
-// Stops the bus really reached: departures and arrivals that happened, viewpoints have no country.
-function visits(jobs: Job[]): Visit[] {
-	const bus = jobs.filter(j => j.kind === 'bus' && j.telemetry?.bus).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
-	return bus.flatMap(job => {
-		const { timeline, start, bus } = job.telemetry!;
-		// A stop between two stages is the arrival of one and the departure of the next, it counts once.
-		const stops = bus!.stages.map(s => ({ type: 'arrival', stop: s.to, done: s.arrival.actual }));
-		if (bus!.stages.length) stops.unshift({ type: 'departure', stop: bus!.stages[0].from, done: bus!.stages[0].departure.actual });
-		return stops.filter(({ stop, done }) => stop.type === 'city' && stop.id && done)
-			.map(({ type, stop, done }) => ({ city: stop.id!, job, when: timeline.find(e => e.type === type && e.game_time === done)?.wall ?? start }));
-	});
+export type PassportKind = 'bus' | 'truck';
+
+const KINDS = {
+	bus: {
+		challenge: 'pas-autobus', title: 'Pas – autobusy', list: 'autobusy',
+		// The game has no left-hand traffic for buses yet, lines only end in GB and none start there.
+		skip: ['uk'],
+		rule: 'Razítko dostaneš za první zastávku autobusu v nové zemi, kam autobus opravdu dojel nebo odkud odjel.',
+		missing: 'Zastav tu s autobusem.', firstPlace: 'První zastávka', jobs: 'Autobusových zakázek', stops: 'Zastávek', firstJob: 'První linka',
+	},
+	truck: {
+		challenge: 'pas-kamion', title: 'Pas – kamiony', list: 'zakazky', skip: [],
+		rule: 'Razítko dostaneš za první naložení nebo doručení nákladu v nové zemi.',
+		missing: 'Nalož nebo doruč tu náklad.', firstPlace: 'První město', jobs: 'Zakázek kamionem', stops: 'Naložení a doručení', firstJob: 'První zakázka',
+	},
+} as const;
+
+function visits(jobs: Job[], kind: PassportKind, since: number): Visit[] {
+	const recorded = jobs.filter(j => j.kind === kind && j.telemetry).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
+	return recorded.flatMap(job => kind === 'bus' ? busVisits(job) : truckVisits(job)).filter(v => v.when >= since);
 }
 
-function countryList(jobs: Job[]): Country[] {
+// Where the cargo was really taken (trailer connected or loaded; a job without either starts at the cargo) and delivered.
+function truckVisits(job: Job): Visit[] {
+	const { timeline } = job.telemetry!;
+	const loaded = timeline.find(e => e.type === 'loaded' || e.type === 'trailer') ?? timeline.find(e => e.type === 'start');
+	const delivered = timeline.find(e => e.type === 'delivered');
+	return [
+		...loaded && job.src_city ? [{ city: job.src_city, job, when: loaded.wall }] : [],
+		...delivered && job.dst_city ? [{ city: job.dst_city, job, when: delivered.wall }] : [],
+	];
+}
+
+// Stops the bus really reached: departures and arrivals that happened, viewpoints have no country.
+function busVisits(job: Job): Visit[] {
+	const { timeline, start, bus } = job.telemetry!;
+	if (!bus) return [];
+	// A stop between two stages is the arrival of one and the departure of the next, it counts once.
+	const stops = bus.stages.map(s => ({ type: 'arrival', stop: s.to, done: s.arrival.actual }));
+	if (bus.stages.length) stops.unshift({ type: 'departure', stop: bus.stages[0].from, done: bus.stages[0].departure.actual });
+	return stops.filter(({ stop, done }) => stop.type === 'city' && stop.id && done)
+		.map(({ type, stop, done }) => ({ city: stop.id!, job, when: timeline.find(e => e.type === type && e.game_time === done)?.wall ?? start }));
+}
+
+function countryList(jobs: Job[], kind: PassportKind, since: number): Country[] {
 	const byCountry = new Map<string, Visit[]>();
-	for (const v of visits(jobs)) {
+	for (const v of visits(jobs, kind, since)) {
 		const country = COUNTRY_OF[v.city];
 		if (country) byCountry.set(country, [...byCountry.get(country) ?? [], v]);
 	}
-	return [...countries].sort((a, b) => a.name.localeCompare(b.name, 'cs')).map((c, i) => {
+	return countries.filter(c => !(KINDS[kind].skip as readonly string[]).includes(c.id)).sort((a, b) => a.name.localeCompare(b.name, 'cs')).map((c, i) => {
 		const seen = byCountry.get(c.id) ?? [];
 		return {
 			id: c.id, name: c.name, code: ISO[c.id] ?? c.id.slice(0, 2).toUpperCase(), dlcs: COUNTRY_DLCS[c.id] ?? [], look: stampLook(i),
@@ -61,9 +94,13 @@ function readSound() {
 	}
 }
 
-export function Passport() {
-	const { data, f } = useGame();
+export function Passport({ kind }: { kind: PassportKind }) {
+	const k = KINDS[kind];
+	const { data, f, reload } = useGame();
 	const { user } = useAuth();
+	const accepted = data.challenges[k.challenge];
+	const [accepting, setAccepting] = useState(false);
+	const [error, setError] = useState<string>();
 	const [phase, setPhase] = useState<Phase>('closed');
 	const [spread, setSpread] = useState(0);
 	const [flip, setFlip] = useState<Flip & { to: number }>();
@@ -73,7 +110,7 @@ export function Passport() {
 	const [stamped, setStamped] = useState(0);
 	const [sound, setSound] = useState(readSound);
 
-	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs) : [], [data]);
+	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs, kind, accepted ? Date.parse(accepted) / 1000 : Infinity) : [], [data, accepted]);
 	const shown = all.filter(c => (!dlc || c.dlcs.includes(dlc)) && (status === 'all' || (status === 'got') === !!c.first));
 	const pageCount = 1 + Math.max(1, Math.ceil(shown.length / PER_PAGE));
 	const spreads = Math.ceil(pageCount / 2);
@@ -93,6 +130,25 @@ export function Passport() {
 	});
 
 	if (data.game !== 'eut2') return <Navigate to={`/${data.game}/zakazky`} replace />;
+	const back = <Link to={`/${data.game}/vyzvy`} className="back"><BackIcon />Výzvy</Link>;
+	if (!accepted) {
+		const accept = () => {
+			setAccepting(true);
+			acceptChallenge(data.game, k.challenge).then(reload, (e: Error) => {
+				setError(e.message);
+				setAccepting(false);
+			});
+		};
+		return (
+			<main className="page passport-page">
+				{back}
+				<h1>{k.title}</h1>
+				<p className="muted lead">{k.rule} Počítá se jen to, co odjedeš od přijetí výzvy, dřívější jízdy ne.</p>
+				<p><button type="button" className="link-button" onClick={accept} disabled={accepting}>Přijmout výzvu</button></p>
+				{error && <p className="bad">{error}</p>}
+			</main>
+		);
+	}
 	if (!current) return null;
 
 	const cover = (user.home_country && COVERS[user.home_country]) || DEFAULT_COVER;
@@ -174,6 +230,7 @@ export function Passport() {
 
 	return (
 		<main className="page passport-page">
+			{back}
 			<svg width="0" height="0" className="sr-only" aria-hidden="true">
 				<filter id="ink-grunge" x="-10%" y="-10%" width="120%" height="120%">
 					<feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
@@ -185,8 +242,8 @@ export function Passport() {
 
 			<div className="passport-head">
 				<div>
-					<h1>Pas</h1>
-					<p className="muted lead">Razítko dostaneš za první zastávku autobusu v nové zemi, kam autobus opravdu dojel nebo odkud odjel.</p>
+					<h1>{k.title}</h1>
+					<p className="muted lead">{k.rule} Výzvu plníš od {wallTime(Date.parse(accepted) / 1000)}.</p>
 				</div>
 				<div className="passport-progress">
 					<span>Razítka <b>{got} z {all.length}</b></span>
@@ -264,15 +321,15 @@ export function Passport() {
 					<div className="detail-paper">
 						{current.first
 							? <Stamp key={stamped} className="slam" country={current.id} code={current.code} name={current.name} city={f.city(current.first.city)} date={wallTime(current.first.when)} look={current.look} />
-							: <p className="detail-missing">Razítko zatím chybí.<br />Zastav tu s autobusem.</p>}
+							: <p className="detail-missing">Razítko zatím chybí.<br />{k.missing}</p>}
 					</div>
 					{current.first && (
 						<dl className="detail-facts">
-							<div><dt>První zastávka</dt><dd>{f.city(current.first.city)}</dd></div>
+							<div><dt>{k.firstPlace}</dt><dd>{f.city(current.first.city)}</dd></div>
 							<div><dt>Kdy</dt><dd>{wallTime(current.first.when)}</dd></div>
-							<div><dt>Autobusových zakázek</dt><dd>{current.jobs}</dd></div>
-							<div><dt>Zastávek</dt><dd>{current.stops}</dd></div>
-							<div className="wide"><dt>První linka</dt><dd><Link to={`/${data.game}/autobusy/${current.first.job.id}`}>{f.city(current.first.job.src_city)} → {f.city(current.first.job.dst_city)}</Link></dd></div>
+							<div><dt>{k.jobs}</dt><dd>{current.jobs}</dd></div>
+							<div><dt>{k.stops}</dt><dd>{current.stops}</dd></div>
+							<div className="wide"><dt>{k.firstJob}</dt><dd><Link to={`/${data.game}/${k.list}/${current.first.job.id}`}>{f.city(current.first.job.src_city)} → {f.city(current.first.job.dst_city)}</Link></dd></div>
 							<div className="wide"><dt>Navštívená města</dt><dd>{current.cities.map(c => f.city(c)).join(', ')}</dd></div>
 						</dl>
 					)}

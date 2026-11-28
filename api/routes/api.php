@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\CancellationController;
+use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\GameDataController;
 use App\Http\Controllers\HomeCountryController;
 use App\Http\Controllers\IngestController;
@@ -21,6 +22,7 @@ Route::middleware('auth:web')->group(function () {
     Route::put('/user/home-country', [HomeCountryController::class, 'update']);
     Route::get('/games/{game}', [GameDataController::class, 'show']);
     Route::get('/games/{game}/position', [GameDataController::class, 'position']);
+    Route::put('/games/{game}/challenges/{challenge}', [ChallengeController::class, 'store']);
     Route::put('/games/{game}/cancellations/{jobId}', [CancellationController::class, 'store']);
     Route::delete('/games/{game}/cancellations/{jobId}', [CancellationController::class, 'destroy']);
     Route::get('/tokens', [TokenController::class, 'index']);
