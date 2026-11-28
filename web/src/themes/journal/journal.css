@@ -1,0 +1,100 @@
+/* Travel journal: the passport paper for the whole app, the top bar is the passport cover. */
+:root[data-theme="journal"] {
+	--bg: var(--paper);
+	--bar: #2b3a55;
+	--surface: #fbf8f1;
+	--surface-2: #f0ead9;
+	--glass: rgba(243, 239, 230, 0.96);
+	--line: var(--paper-line);
+	--line-strong: rgba(120, 100, 75, 0.42);
+	--fg: #292524;
+	--fg-2: #44403c;
+	--muted: #7d7268;
+	--accent: #b45309;
+	--blue: #1d4f91;
+	--blue-text: #1d4f91;
+	--rest: #6b5ca5;
+	--good: #2f6b3a;
+	--bad: #b42318;
+	--cover-text: #e7dcc2;
+	--foil: #e3c27a;
+	--label: 500 10.5px 'JetBrains Mono', monospace;
+}
+
+[data-theme="journal"] body {
+	background-color: var(--paper);
+	background-image: radial-gradient(circle, rgba(180, 155, 110, 0.1), transparent 70%), repeating-linear-gradient(0deg, rgba(148, 128, 92, 0.05) 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, rgba(148, 128, 92, 0.04) 0 1px, transparent 1px 7px);
+	background-attachment: fixed;
+}
+[data-theme="journal"] h1 { font: 700 40px Rajdhani, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+[data-theme="journal"] h1.hero { font-size: 46px; }
+[data-theme="journal"] h2 { font: 700 20px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+[data-theme="journal"] .eyebrow { font: var(--label); letter-spacing: 0.12em; text-transform: uppercase; }
+[data-theme="journal"] a:hover { color: var(--accent); }
+
+[data-theme="journal"] .topbar { background: var(--bar); border-bottom: 4px double #c9b88f; color: var(--cover-text); }
+[data-theme="journal"] .brand { font: 700 22px Rajdhani, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }
+[data-theme="journal"] .brand svg { stroke: var(--foil); }
+[data-theme="journal"] .segmented { background: none; border-color: rgba(231, 220, 194, 0.4); border-radius: 99px; }
+[data-theme="journal"] .segmented a { border-radius: 99px; color: rgba(231, 220, 194, 0.7); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.12em; }
+[data-theme="journal"] .segmented a.active { background: var(--foil); color: var(--bar); }
+[data-theme="journal"] .nav a { color: rgba(231, 220, 194, 0.7); font: 700 14px Rajdhani, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-theme="journal"] .nav a:hover, [data-theme="journal"] .topbar .text-button:hover { color: #fff; }
+[data-theme="journal"] .nav a.active { color: #fff; box-shadow: inset 0 -3px 0 var(--foil); }
+[data-theme="journal"] .topbar .text-button { color: rgba(231, 220, 194, 0.6); font: 500 11px 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+
+[data-theme="journal"] .stat { background: rgba(255, 255, 255, 0.35); border: 1.5px dashed var(--line-strong); border-radius: 12px; }
+[data-theme="journal"] .stat .label, [data-theme="journal"] th, [data-theme="journal"] .grid-stats span, [data-theme="journal"] .panel h2, [data-theme="journal"] .detail-facts dt { font: var(--label); letter-spacing: 0.12em; }
+[data-theme="journal"] .stat .value { font: 700 36px Rajdhani, sans-serif; }
+[data-theme="journal"] .stat .value.accent { color: var(--accent); }
+[data-theme="journal"] .stat .value.bad { color: var(--bad); }
+[data-theme="journal"] .card { position: relative; border-radius: 6px; box-shadow: 0 10px 20px -14px rgba(60, 40, 20, 0.5); }
+[data-theme="journal"] .card::after { content: ''; position: absolute; top: -8px; right: 26px; width: 64px; height: 18px; background: rgba(227, 194, 122, 0.55); transform: rotate(4deg); }
+[data-theme="journal"] .card b { font: 700 22px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+[data-theme="journal"] .card-icon, [data-theme="journal"] .card-icon.accent, [data-theme="journal"] .card-icon.blue, [data-theme="journal"] .card-icon.plain { background: none; border: 2px solid currentColor; border-radius: 50%; }
+[data-theme="journal"] .card-icon.plain { color: var(--fg-2); }
+
+[data-theme="journal"] .chip { border-width: 1.5px; border-color: var(--line-strong); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="journal"] .chip.active { background: var(--bar); border-color: var(--bar); color: var(--paper); }
+[data-theme="journal"] .search { background: none; border: 0; border-bottom: 1.5px solid var(--fg-2); border-radius: 0; }
+[data-theme="journal"] .search input::placeholder { color: var(--muted); font-style: italic; }
+[data-theme="journal"] .primary-button { color: #fff; }
+[data-theme="journal"] .chips button.active, [data-theme="journal"] .book-controls button:hover:not(:disabled) { color: var(--bar); }
+
+[data-theme="journal"] .table-wrap { border-radius: 6px; box-shadow: 0 10px 22px -16px rgba(60, 40, 20, 0.5); }
+[data-theme="journal"] th { border-bottom: 2px solid var(--fg-2); }
+[data-theme="journal"] td { border-bottom-color: var(--line); }
+[data-theme="journal"] tbody tr:hover td { background: rgba(227, 194, 122, 0.12); }
+[data-theme="journal"] .route { font: 700 16px Rajdhani, sans-serif; letter-spacing: 0.04em; }
+[data-theme="journal"] .pill, [data-theme="journal"] .pill.blue, [data-theme="journal"] .pill.good, [data-theme="journal"] .pill.accent, [data-theme="journal"] .pill.bad { background: none; border: 1px solid currentColor; border-radius: 3px; padding: 1px 7px; font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="journal"] .pill { color: var(--fg-2); }
+[data-theme="journal"] .pill.good { color: var(--good); }
+
+[data-theme="journal"] .status { padding: 1px 8px; border: 2px solid currentColor; border-radius: 4px; font: 700 12px Rajdhani, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-4deg); mix-blend-mode: multiply; }
+[data-theme="journal"] .status .dot { display: none; }
+[data-theme="journal"] .status:has(.dot.good) { color: var(--good); }
+[data-theme="journal"] .status:has(.dot.accent) { color: var(--accent); transform: rotate(3deg); }
+[data-theme="journal"] .status:has(.dot.bad) { color: var(--bad); transform: rotate(-2deg); }
+
+[data-theme="journal"] .map-page { background: #e9e4d8; }
+[data-theme="journal"] .panel, [data-theme="journal"] .timeline-card { border-radius: 6px; backdrop-filter: none; box-shadow: 0 20px 44px rgba(60, 40, 20, 0.35); }
+[data-theme="journal"] .panel h2 { padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+[data-theme="journal"] .grid-stats { gap: 0; background: none; border: 0; border-top: 2px solid var(--fg-2); border-bottom: 2px solid var(--fg-2); border-radius: 0; }
+[data-theme="journal"] .grid-stats div { background: none; }
+[data-theme="journal"] .grid-stats div + div { border-left: 1px dashed var(--line-strong); }
+[data-theme="journal"] .grid-stats b { font: 700 20px Rajdhani, sans-serif; }
+[data-theme="journal"] .progress li { border-bottom: 1px dashed var(--line); }
+[data-theme="journal"] .progress .when { font: 500 11px 'JetBrains Mono', monospace; }
+[data-theme="journal"] .progress .wall { color: var(--muted); }
+[data-theme="journal"] .maplibregl-ctrl-icon { filter: none; }
+
+/* Timeline chart: darker ink so the white labels stay readable on paper. */
+[data-theme="journal"] .tl .seg.load { fill: #3b6fc4; }
+[data-theme="journal"] .tl .seg.suspended, [data-theme="journal"] .tl .seg.wait { fill: #78716c; }
+[data-theme="journal"] .tl .seg.ferry, [data-theme="journal"] .tl .seg.train { fill: #2f7f8c; }
+[data-theme="journal"] .tl .rest-bg { fill: #4c4080; }
+[data-theme="journal"] .tl .seg-text { fill: #fff; }
+
+[data-theme="journal"] .chart-card { border-radius: 6px; box-shadow: 0 10px 22px -16px rgba(60, 40, 20, 0.5); }
+[data-theme="journal"] .hbar-value { font: 700 18px Rajdhani, sans-serif; }
+[data-theme="journal"] .login input, [data-theme="journal"] .form input, [data-theme="journal"] .form select, [data-theme="journal"] .token-form input { background: var(--surface); }

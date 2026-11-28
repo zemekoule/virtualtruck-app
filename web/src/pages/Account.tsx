@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import countries from '../../../names/eut2/fuel_prices.json';
 import { useAuth } from '../auth';
+import { THEMES, useTheme } from '../themes';
 import {
-	confirmPassword, confirmTwoFactor, currentUser, disableTwoFactor, enableTwoFactor, recoveryCodes, regenerateRecoveryCodes, setHomeCountry, twoFactorSetup, updatePassword,
+	confirmPassword, confirmTwoFactor, currentUser, disableTwoFactor, enableTwoFactor, recoveryCodes, regenerateRecoveryCodes, setHomeCountry, setTheme, twoFactorSetup, updatePassword,
 } from '../api';
 
 const input = (value: string, set: (v: string) => void) => ({ value, onChange: (e: { target: { value: string } }) => set(e.target.value) });
@@ -144,6 +145,33 @@ export function HomeCountry() {
 				</select>
 			</label>
 			{message && <p className={message.ok ? 'muted' : 'bad'}>{message.text}</p>}
+		</div>
+	);
+}
+
+export function ThemeChoice() {
+	const auth = useAuth();
+	const theme = useTheme();
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState('');
+
+	const change = (value: string) => {
+		setSaving(true);
+		setError('');
+		setTheme(value)
+			.then(auth.refresh)
+			.catch((e: Error) => setError(e.message))
+			.finally(() => setSaving(false));
+	};
+
+	return (
+		<div className="form">
+			<label>Téma
+				<select value={theme.id} onChange={e => change(e.target.value)} disabled={saving}>
+					{Object.values(THEMES).map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+				</select>
+			</label>
+			{error && <p className="bad">{error}</p>}
 		</div>
 	);
 }
