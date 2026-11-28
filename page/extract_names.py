@@ -54,7 +54,6 @@ def write_names(path, names, label):
 
 
 def country_dlcs(city_countries, city_archives):
-    """The archives (base game 'def', map DLCs) that have a city in each country."""
     dlcs = {}
     for city, country in city_countries.items():
         dlcs.setdefault(country, set()).add(city_archives[city])

@@ -42,9 +42,12 @@ const KINDS = {
 	},
 } as const;
 
+// The acceptance is the server's time, the job start the clock of the player's PC; a PC slightly behind must not drop a job taken right after accepting.
+const CLOCK_SKEW = 60;
+
 // Only jobs taken after the challenge was accepted, a job already running then does not count.
 function visits(jobs: Job[], kind: PassportKind, since: number): Visit[] {
-	const counted = jobs.filter(j => j.kind === kind && j.telemetry && j.telemetry.start >= since).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
+	const counted = jobs.filter(j => j.kind === kind && j.telemetry && j.telemetry.start >= since - CLOCK_SKEW).sort((a, b) => a.telemetry!.start - b.telemetry!.start);
 	return counted.flatMap(job => kind === 'bus' ? busVisits(job) : truckVisits(job));
 }
 
@@ -59,15 +62,20 @@ function truckVisits(job: Job): Visit[] {
 	];
 }
 
-// Stops the bus really reached: departures and arrivals that happened, viewpoints have no country.
 function busVisits(job: Job): Visit[] {
 	const { timeline, start, bus } = job.telemetry!;
+	// The stage times need not match a timeline entry exactly, the nearest one in game time says when it happened.
+	const wallAt = (gameTime: number) => timeline.reduce<{ wall: number; diff: number }>((best, e) => {
+		const diff = e.game_time == null ? Infinity : Math.abs(e.game_time - gameTime);
+		return diff < best.diff ? { wall: e.wall, diff } : best;
+	}, { wall: start, diff: Infinity }).wall;
 	if (!bus) return [];
 	// A stop between two stages is the arrival of one and the departure of the next, it counts once.
-	const stops = bus.stages.map(s => ({ type: 'arrival', stop: s.to, done: s.arrival.actual }));
-	if (bus.stages.length) stops.unshift({ type: 'departure', stop: bus.stages[0].from, done: bus.stages[0].departure.actual });
+	const stops = bus.stages.map(s => ({ stop: s.to, done: s.arrival.actual }));
+	if (bus.stages.length) stops.unshift({ stop: bus.stages[0].from, done: bus.stages[0].departure.actual });
+	// Viewpoints have no country.
 	return stops.filter(({ stop, done }) => stop.type === 'city' && stop.id && done)
-		.map(({ type, stop, done }) => ({ city: stop.id!, job, when: timeline.find(e => e.type === type && e.game_time === done)?.wall ?? start }));
+		.map(({ stop, done }) => ({ city: stop.id!, job, when: wallAt(done!) }));
 }
 
 function countryList(jobs: Job[], kind: PassportKind, since: number): Country[] {
@@ -113,6 +121,8 @@ export function Passport({ kind }: { kind: PassportKind }) {
 	const shown = all.filter(c => (!dlc || c.dlcs.includes(dlc)) && (status === 'all' || (status === 'got') === !!c.first));
 	const pageCount = 1 + Math.max(1, Math.ceil(shown.length / PER_PAGE));
 	const spreads = Math.ceil(pageCount / 2);
+	// Reloaded data can leave fewer pages than the open spread.
+	if (spread > spreads - 1) setSpread(spreads - 1);
 	const got = all.filter(c => c.first).length;
 	const firstStamp = Math.min(...all.flatMap(c => c.first ? [c.first.when] : []));
 	const current = all.find(c => c.id === selected) ?? all.find(c => c.first) ?? all[0];

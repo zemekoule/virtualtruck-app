@@ -130,6 +130,7 @@ export function HomeCountry() {
 		setHomeCountry(value || null)
 			.then(() => setMessage({ ok: true, text: 'Uloženo.' }), (e: Error) => setMessage({ ok: false, text: e.message }))
 			.then(auth.refresh)
+			.catch((e: Error) => setMessage({ ok: false, text: e.message }))
 			.finally(() => setSaving(false));
 	};
 
