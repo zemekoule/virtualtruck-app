@@ -122,8 +122,8 @@ export function App() {
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
 					<Route path="vyzvy" element={<Challenges />} />
-					<Route path="vyzvy/pas-autobus" element={<Passport kind="bus" />} />
-					<Route path="vyzvy/pas-kamion" element={<Passport kind="truck" />} />
+					<Route path="vyzvy/pas-autobus" element={<Passport key="bus" kind="bus" />} />
+					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

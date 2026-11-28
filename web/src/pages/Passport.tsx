@@ -48,11 +48,11 @@ function visits(jobs: Job[], kind: PassportKind, since: number): Visit[] {
 	return counted.flatMap(job => kind === 'bus' ? busVisits(job) : truckVisits(job));
 }
 
-// Where the cargo was really taken (trailer connected or loaded; a job without either starts at the cargo) and delivered.
+// A job without a trailer or loading event started at the cargo, but only a delivery proves it: until then the driver may be still on the way to it.
 function truckVisits(job: Job): Visit[] {
 	const { timeline } = job.telemetry!;
-	const loaded = timeline.find(e => e.type === 'loaded' || e.type === 'trailer') ?? timeline.find(e => e.type === 'start');
 	const delivered = timeline.find(e => e.type === 'delivered');
+	const loaded = timeline.find(e => e.type === 'loaded' || e.type === 'trailer') ?? (delivered && timeline.find(e => e.type === 'start'));
 	return [
 		...loaded && job.src_city ? [{ city: job.src_city, job, when: loaded.wall }] : [],
 		...delivered && job.dst_city ? [{ city: job.dst_city, job, when: delivered.wall }] : [],
@@ -109,7 +109,7 @@ export function Passport({ kind }: { kind: PassportKind }) {
 	const [stamped, setStamped] = useState(0);
 	const [sound, setSound] = useState(readSound);
 
-	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs, kind, accepted ? Date.parse(accepted) / 1000 : Infinity) : [], [data, accepted]);
+	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs, kind, accepted ? Date.parse(accepted) / 1000 : Infinity) : [], [data, kind, accepted]);
 	const shown = all.filter(c => (!dlc || c.dlcs.includes(dlc)) && (status === 'all' || (status === 'got') === !!c.first));
 	const pageCount = 1 + Math.max(1, Math.ceil(shown.length / PER_PAGE));
 	const spreads = Math.ceil(pageCount / 2);
