@@ -7,6 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { type ReactNode, useMemo, useRef } from 'react';
 import MapGL, { Layer, type MapRef, NavigationControl, Source } from 'react-map-gl/maplibre';
+import { useTheme } from './themes';
 import type { GameId } from './types';
 
 const MAP_STYLE: StyleSpecification = {
@@ -32,6 +33,7 @@ export type Route = {
 // Game x/z coordinates of the trace over the game map tiles made by tools/trucksim-maps.
 export function GameMap({ game, routes, fitTo, padding, children }: { game: GameId; routes: Route[]; fitTo: [number, number][]; padding?: { top: number; right: number; bottom: number; left: number }; children?: ReactNode }) {
 	const mapRef = useRef<MapRef>(null);
+	const { mapMode } = useTheme();
 	const toLonLat = game === 'ats' ? fromAtsCoordsToWgs84 : fromEts2CoordsToWgs84;
 
 	const data = useMemo<FeatureCollection>(() => ({
@@ -62,8 +64,8 @@ export function GameMap({ game, routes, fitTo, padding, children }: { game: Game
 			initialViewState={{ bounds, fitBoundsOptions: { padding: fitPadding, maxZoom: 12 } }}
 			style={{ position: 'absolute', inset: 0 }}
 		>
-			<BaseMapStyle tileRootUrl={`${window.location.origin}/tiles`} mode="dark" />
-			<GameMapStyle game={TILE_GAME[game]} tileRootUrl={`${window.location.origin}/tiles`} mode="dark" />
+			<BaseMapStyle tileRootUrl={`${window.location.origin}/tiles`} mode={mapMode} />
+			<GameMapStyle game={TILE_GAME[game]} tileRootUrl={`${window.location.origin}/tiles`} mode={mapMode} />
 			<Source id="routes" type="geojson" data={data}>
 				<Layer id="route-glow" type="line" filter={['==', ['get', 'part'], 'loaded']} layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': '#f2a93b', 'line-width': 12, 'line-opacity': 0.2 }} />
 				<Layer id="route-empty" type="line" filter={['==', ['get', 'part'], 'empty']} layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': '#6aa8ff', 'line-width': 3.5, 'line-dasharray': [2, 1.6] }} />

@@ -15,6 +15,9 @@
 	--rest: #9d8cff;
 	--good: #5fcf8f;
 	--bad: #ff8a7a;
+	--paper: #f3efe6;
+	--paper-line: rgba(120, 100, 75, 0.28);
+	--paper-text: #57534e;
 	color-scheme: dark;
 }
 

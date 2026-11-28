@@ -7,6 +7,7 @@ use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\GameDataController;
 use App\Http\Controllers\HomeCountryController;
 use App\Http\Controllers\IngestController;
+use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\TokenController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,7 @@ Route::middleware(['auth:sanctum', 'abilities:ingest'])->group(function () {
 Route::middleware('auth:web')->group(function () {
     Route::get('/user', fn (Request $request) => $request->user());
     Route::put('/user/home-country', [HomeCountryController::class, 'update']);
+    Route::put('/user/theme', [ThemeController::class, 'update']);
     Route::get('/games/{game}', [GameDataController::class, 'show']);
     Route::get('/games/{game}/position', [GameDataController::class, 'position']);
     Route::put('/games/{game}/challenges/{challenge}', [ChallengeController::class, 'store']);

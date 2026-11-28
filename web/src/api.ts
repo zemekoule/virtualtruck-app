@@ -6,7 +6,7 @@ export class Unauthenticated extends Error {
 	}
 }
 
-export type User = { name: string; email: string; home_country: string | null; two_factor_confirmed_at: string | null };
+export type User = { name: string; email: string; home_country: string | null; theme: string | null; two_factor_confirmed_at: string | null };
 
 function xsrfToken() {
 	const cookie = document.cookie.split('; ').find(c => c.startsWith('XSRF-TOKEN='));
@@ -60,6 +60,7 @@ export async function register(name: string, email: string, password: string, pa
 }
 
 export const logout = () => api('logout', { method: 'POST' });
+export const setTheme = (theme: string | null) => api('user/theme', { method: 'PUT', body: JSON.stringify({ theme }) });
 export const setHomeCountry = (home_country: string | null) => api('user/home-country', { method: 'PUT', body: JSON.stringify({ home_country }) });
 
 const post = (path: string, body: object = {}) => api(path, { method: 'POST', body: JSON.stringify(body) });
