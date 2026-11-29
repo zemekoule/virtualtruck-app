@@ -81,7 +81,7 @@ const NAME_FILES = import.meta.glob<Record<string, string>>('../../names/*/{comp
 const names = (game: GameId, kind: Exclude<NameKind, 'trucks'>) => NAME_FILES[`../../names/${game}/${kind}.json`]();
 
 const UNFINISHED = ['running', 'suspended'];
-// Cancelling an external (WoT) job sends no SDK event and a bus job cancel event is not known, so both are marked by hand on the page.
+// Cancelling an external (WoT) job sends no SDK event and plugins before 3.1.0 do not log the bus job cancel event, so both are marked by hand on the page.
 export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.market?.startsWith('external_')) && UNFINISHED.includes(j.status);
 
 export async function loadGame(game: GameId): Promise<GameData> {

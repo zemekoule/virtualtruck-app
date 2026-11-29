@@ -14,6 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class JobComputationTest extends TestCase
@@ -168,6 +169,40 @@ class JobComputationTest extends TestCase
         $this->assertSame([100.0, 'czech', 2.0, 'man.tgx'], [$refuel->litres, $refuel->country, $refuel->price, $refuel->truck]);
         $this->assertSame('MAN TGX', $job['truck_name']);
         $this->assertSame('9A5698', $telemetry['plate']);
+    }
+
+    /**
+     * @return array<string, array{string, string, array<string, int>, string, int}>
+     */
+    public static function endEvents(): array
+    {
+        return [
+            'job delivered' => ['job', 'job.delivered', ['revenue' => 5000], 'delivered', 5000],
+            'job cancelled' => ['job', 'job.cancelled', ['cancel.penalty' => 700], 'cancelled', -700],
+            'car job delivered' => ['car_job', 'car_job.delivered', ['revenue' => 5000], 'delivered', 5000],
+            'car job cancelled' => ['car_job', 'car_job.cancelled', ['cancel.penalty' => 700], 'cancelled', -700],
+            'bus job completed' => ['bus_job', 'bus_job.completed', ['revenue' => 5000], 'delivered', 5000],
+            'bus job cancelled' => ['bus_job', 'bus_job.cancelled', ['cancel.penalty' => 700], 'cancelled', -700],
+        ];
+    }
+
+    /**
+     * @param  array<string, int>  $attrs
+     */
+    #[DataProvider('endEvents')]
+    public function test_end_event_finishes_the_job(string $config, string $event, array $attrs, string $status, int $revenue): void
+    {
+        $this->send(DataFile::Events, [
+            ['wall' => self::T + 10, 'game_time' => 1002, 'type' => $config, "{$config}_id" => '100', 'attrs' => $this->jobAttrs()],
+            ['wall' => self::T + 20, 'game_time' => 1100, 'type' => 'gameplay', 'id' => $event, "{$config}_id" => '100', $config => $this->jobAttrs(), 'attrs' => $attrs],
+        ]);
+        $this->send(DataFile::Trace, $this->trace());
+        $this->compute();
+
+        $job = $this->job();
+        $this->assertSame([$status, $revenue], [$job['status'], $job['revenue']]);
+        // Delivered without distance.km falls back to the planned distance (200), cancelled has none.
+        $this->assertSame($status === 'delivered' ? 200 : null, $job['km']);
     }
 
     public function test_job_stays_incomplete_until_its_trace_arrives(): void

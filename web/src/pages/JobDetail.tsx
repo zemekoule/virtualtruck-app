@@ -121,7 +121,7 @@ function Details({ j }: { j: RecordedJob }) {
 		);
 	}
 	if (j.cancelledByHand) rows.push(['Zrušení', <>ručně na stránce <button className="link-button" onClick={() => cancel(false)}>Vrátit</button></>]);
-	else if (canCancelByHand(j)) rows.push(['Zrušení', <><button className="link-button" onClick={() => cancel(true)}>Zrušit zakázku</button> <span className="muted">{j.kind === 'bus' ? 'událost zrušení autobusové zakázky ze SDK neznáme' : 'SDK zrušení WoT zakázky nehlásí'}</span></>]);
+	else if (canCancelByHand(j)) rows.push(['Zrušení', <><button className="link-button" onClick={() => cancel(true)}>Zrušit zakázku</button> <span className="muted">{j.kind === 'bus' ? 'zrušení hlásí až plugin 3.1.0, u starších zakázek ho označ ručně' : 'SDK zrušení WoT zakázky nehlásí'}</span></>]);
 	rows.push(['Vzdálenost', `plán ${t.planned_km != null ? f.dist(t.planned_km) : '—'} ${f.units.distance}${j.km != null ? `, skutečně ${f.dist(j.km)} ${f.units.distance}` : ''}`]);
 	if (t.trace) {
 		rows.push(['Ujeto podle tachometru', `${f.dist(t.trace.driven_km)} ${f.units.distance} (od převzetí zakázky${j.kind === 'truck' ? ', včetně cesty bez nákladu' : ''})`]);
