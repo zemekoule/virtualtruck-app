@@ -38,8 +38,11 @@ class JobBuilder
     // Jobs taken before 2026-11-16 only feed the value of the fuel in the tank.
     private const FUEL_COST_SINCE = 1794783600;
 
-    // The cancel event of a bus job is not known yet.
-    private const JOB_END_EVENTS = ['job.delivered' => 'job', 'job.cancelled' => 'job', 'car_job.delivered' => 'car_job', 'car_job.cancelled' => 'car_job', 'bus_job.completed' => 'bus_job'];
+    private const JOB_END_EVENTS = [
+        'job.delivered' => 'job', 'job.cancelled' => 'job',
+        'car_job.delivered' => 'car_job', 'car_job.cancelled' => 'car_job',
+        'bus_job.completed' => 'bus_job', 'bus_job.cancelled' => 'bus_job',
+    ];
 
     /**
      * @param  \Closure(int, int): list<Row>  $gameplayEvents  gameplay events with the wall in [from, to]
