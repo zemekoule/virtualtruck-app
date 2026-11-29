@@ -201,6 +201,8 @@ class JobComputationTest extends TestCase
 
         $job = $this->job();
         $this->assertSame([$status, $revenue], [$job['status'], $job['revenue']]);
+        // Delivered without distance.km falls back to the planned distance (200), cancelled has none.
+        $this->assertSame($status === 'delivered' ? 200 : null, $job['km']);
     }
 
     public function test_job_stays_incomplete_until_its_trace_arrives(): void

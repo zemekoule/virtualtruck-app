@@ -239,7 +239,8 @@ class JobBuilder
             'cargo' => self::get($a, 'cargo.id'),
             'xp' => $finished ? self::get($r, 'earned.xp', 0) : null,
             'revenue' => $finished ? self::get($r, 'revenue', -self::num(self::get($r, 'cancel.penalty', 0))) : null,
-            'km' => $finished ? Numbers::roundHalfEven(self::num(self::get($r, 'distance.km', self::get($a, 'planned_distance.km', 0)))) : null,
+            // A cancel event has no distance; the planned one would read as the whole route driven.
+            'km' => $end['type'] === 'delivered' ? Numbers::roundHalfEven(self::num(self::get($r, 'distance.km', self::get($a, 'planned_distance.km', 0)))) : null,
             'truck' => $truck !== null && $truck !== [] ? self::truckId($truck) : null,
             // Truck names are only in the telemetry; kept per job, so one user's data cannot rename trucks of the others.
             'truck_name' => $truck !== null && $truck !== [] ? self::str($truck['brand'] ?? null).' '.self::str($truck['name'] ?? null) : null,
