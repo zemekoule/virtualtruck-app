@@ -6,6 +6,7 @@ import { GameContext, gameFormat } from './format';
 import { Login } from './Login';
 import { GAMES } from './nav';
 import { Cargo } from './pages/Cargo';
+import { BusStops } from './pages/BusStops';
 import { Challenges } from './pages/Challenges';
 import { Cities } from './pages/Cities';
 import { JobDetail } from './pages/JobDetail';
@@ -91,6 +92,7 @@ export function App() {
 					<Route path="vyzvy" element={<Challenges />} />
 					<Route path="vyzvy/pas-autobus" element={<Passport key="bus" kind="bus" />} />
 					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />
+					<Route path="vyzvy/zastavky-autobus" element={<BusStops />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />
