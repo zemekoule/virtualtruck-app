@@ -31,8 +31,9 @@ class ChallengeTest extends TestCase
         $this->putJson('/api/games/eut2/challenges/pas-autobus')->assertNoContent();
 
         $this->putJson('/api/games/eut2/challenges/pas-kamion')->assertNoContent();
+        $this->putJson('/api/games/eut2/challenges/zastavky-autobus')->assertNoContent();
 
-        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['pas-autobus' => '2026-11-28T10:00:00Z', 'pas-kamion' => '2026-11-29T10:00:00Z']);
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['pas-autobus' => '2026-11-28T10:00:00Z', 'pas-kamion' => '2026-11-29T10:00:00Z', 'zastavky-autobus' => '2026-11-29T10:00:00Z']);
         $this->getJson('/api/games/ats')->assertJsonPath('challenges', []);
     }
 
@@ -42,6 +43,7 @@ class ChallengeTest extends TestCase
         return [
             'unknown id' => ['eut2', 'narnia'],
             'passport in ATS' => ['ats', 'pas-kamion'],
+            'bus stops in ATS' => ['ats', 'zastavky-autobus'],
         ];
     }
 

@@ -5,7 +5,10 @@ import { BusIcon, TruckIcon } from '../icons';
 
 const GROUPS = [
 	{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: 'pas-kamion', title: 'Pas', text: 'Razítko za první naložení nebo doručení nákladu v každé zemi Evropy.' }] },
-	{ title: 'Autobusy', icon: <BusIcon />, challenges: [{ id: 'pas-autobus', title: 'Pas', text: 'Razítko za první zastávku autobusu v každé zemi Evropy.' }] },
+	{ title: 'Autobusy', icon: <BusIcon />, challenges: [
+		{ id: 'pas-autobus', title: 'Pas', text: 'Razítko za první zastávku autobusu v každé zemi Evropy.' },
+		{ id: 'zastavky-autobus', title: 'Všechny zastávky', text: 'Zastávka dokončené linky v každém městě, kde jezdí autobusy (mimo Británii).' },
+	] },
 ];
 
 export function Challenges() {

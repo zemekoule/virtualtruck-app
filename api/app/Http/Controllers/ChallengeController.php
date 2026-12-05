@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class ChallengeController extends Controller
 {
-    private const CHALLENGES = ['eut2' => ['pas-autobus', 'pas-kamion']];
+    private const CHALLENGES = ['eut2' => ['pas-autobus', 'pas-kamion', 'zastavky-autobus']];
 
     public function store(Request $request, Game $game, string $challenge): Response
     {
