@@ -1,11 +1,15 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { acceptChallenge } from './api';
-import { blockedBy, CHALLENGE_TITLES, EXCLUSIVE, PASSENGER_LEVELS } from './challenges';
+import { useAuth } from './auth';
+import { blockedBy, CAPITAL_OF, CHALLENGE_TITLES, EXCLUSIVE, PASSENGER_LEVELS } from './challenges';
 import { fmt, useGame } from './format';
 
 // A level above 1 is the next level of an accepted challenge, it keeps counting from the first acceptance.
 export function AcceptChallenge({ id, level = 1 }: { id: string; level?: number }) {
-	const { data, reload } = useGame();
+	const { data, reload, f } = useGame();
+	const { user } = useAuth();
+	const home = id === 'hlavni-mesta-autobus' ? CAPITAL_OF[user.home_country ?? ''] : undefined;
 	const dialog = useRef<HTMLDialogElement>(null);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string>();
@@ -21,6 +25,10 @@ export function AcceptChallenge({ id, level = 1 }: { id: string; level?: number 
 			setBusy(false);
 		});
 	};
+	if (id === 'hlavni-mesta-autobus' && !home) {
+		const settings = <Link to={`/${data.game}/nastaveni`}>Nastavení</Link>;
+		return <span className="muted">{user.home_country ? <>Hlavní město tvé domovské země ve hře není. Přijmout půjde po změně domovské země v {settings}.</> : <>Přijmout půjde po výběru domovské země v {settings}.</>}</span>;
+	}
 	if (blocker) return <span className="muted">Přijmout půjde po dokončení výzvy „{CHALLENGE_TITLES[blocker]}“.</span>;
 	return (
 		<span className="accept-challenge">
@@ -31,6 +39,7 @@ export function AcceptChallenge({ id, level = 1 }: { id: string; level?: number 
 					{level > 1
 						? <p>Cíl je {fmt(PASSENGER_LEVELS[level - 1])} cestujících. Postup pokračuje od dosavadního počtu, počítají se dál všechny linky od prvního přijetí výzvy.</p>
 						: <p>Počítat se budou jen zakázky, které převezmeš od teď. Přijetí nejde vzít zpět.</p>}
+					{home && <p>Výzva bude počítat s hlavním městem {f.city(home)}. Pozdější změna domovské země ji neovlivní.</p>}
 					{exclusive && <p>Dokud výzvu nedokončíš, nepůjde přijmout výzvu „{CHALLENGE_TITLES[exclusive]}“.</p>}
 					{error && <p className="bad">{error}</p>}
 					<footer>

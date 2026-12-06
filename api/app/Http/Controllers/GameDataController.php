@@ -28,9 +28,10 @@ class GameDataController extends Controller
             'depots' => $rows('depots')->orderBy('city')->orderBy('company')->get(['city', 'company']),
             'cancellations' => $rows('cancellations')->orderBy('job_id')->pluck('job_id'),
             // An object even when empty, the web reads it by challenge id.
-            'challenges' => (object) $rows('challenges')->get(['challenge', 'accepted_at', 'level'])->keyBy('challenge')->map(fn (object $c) => [
+            'challenges' => (object) $rows('challenges')->get(['challenge', 'accepted_at', 'level', 'home'])->keyBy('challenge')->map(fn (object $c) => [
                 'accepted_at' => CarbonImmutable::parse(is_string($c->accepted_at) ? $c->accepted_at : '', 'UTC')->toIso8601ZuluString(),
                 'level' => is_numeric($c->level) ? (int) $c->level : 1,
+                'home' => $c->home,
             ])->all(),
             'refuels' => $rows('refuels')->orderByDesc('wall')->get(['wall', 'game_time', 'truck', 'litres', 'country', 'garage', 'price'])->map(fn (object $r) => [
                 ...(array) $r,

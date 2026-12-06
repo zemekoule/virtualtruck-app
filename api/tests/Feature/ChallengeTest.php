@@ -34,9 +34,9 @@ class ChallengeTest extends TestCase
         $this->putJson('/api/games/eut2/challenges/zastavky-autobus')->assertNoContent();
 
         $this->getJson('/api/games/eut2')->assertJsonPath('challenges', [
-            'pas-autobus' => ['accepted_at' => '2026-11-28T10:00:00Z', 'level' => 1],
-            'pas-kamion' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1],
-            'zastavky-autobus' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1],
+            'pas-autobus' => ['accepted_at' => '2026-11-28T10:00:00Z', 'level' => 1, 'home' => null],
+            'pas-kamion' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1, 'home' => null],
+            'zastavky-autobus' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1, 'home' => null],
         ]);
         $this->getJson('/api/games/ats')->assertJsonPath('challenges', []);
     }
@@ -52,7 +52,39 @@ class ChallengeTest extends TestCase
         $this->putJson('/api/games/eut2/challenges/cestujici-autobus', ['level' => 2])->assertNoContent();
         $this->putJson('/api/games/eut2/challenges/cestujici-autobus', ['level' => 2])->assertNoContent();
 
-        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['cestujici-autobus' => ['accepted_at' => '2026-12-01T10:00:00Z', 'level' => 2]]);
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['cestujici-autobus' => ['accepted_at' => '2026-12-01T10:00:00Z', 'level' => 2, 'home' => null]]);
+    }
+
+    public function test_capitals_keep_the_home_capital_from_acceptance(): void
+    {
+        $user = User::factory()->create(['home_country' => 'czech']);
+        $this->actingAs($user)->putJson('/api/games/eut2/challenges/hlavni-mesta-autobus')->assertNoContent();
+        $user->update(['home_country' => 'austria']);
+        $this->putJson('/api/games/eut2/challenges/hlavni-mesta-autobus')->assertNoContent();
+        $user->update(['home_country' => null]);
+        $this->putJson('/api/games/eut2/challenges/hlavni-mesta-autobus')->assertNoContent();
+
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges.hlavni-mesta-autobus.home', 'prague');
+    }
+
+    /** @return array<string, array{string|null}> */
+    public static function homesWithoutCapital(): array
+    {
+        return [
+            'no home country' => [null],
+            'United Kingdom' => ['uk'],
+            'capital not in the game' => ['russia'],
+        ];
+    }
+
+    #[DataProvider('homesWithoutCapital')]
+    public function test_capitals_need_a_home_capital_in_the_game(?string $home): void
+    {
+        $this->actingAs(User::factory()->create(['home_country' => $home]))
+            ->putJson('/api/games/eut2/challenges/hlavni-mesta-autobus')
+            ->assertUnprocessable()->assertJsonPath('message', 'Nejdřív v Nastavení vyber domovskou zemi, jejíž hlavní město je ve hře.');
+
+        $this->assertSame(0, DB::table('challenges')->count());
     }
 
     /** @return array<string, array{string, mixed, int}> */
@@ -85,6 +117,7 @@ class ChallengeTest extends TestCase
             'passport in ATS' => ['ats', 'pas-kamion'],
             'bus stops in ATS' => ['ats', 'zastavky-autobus'],
             'passengers in ATS' => ['ats', 'cestujici-autobus'],
+            'capitals in ATS' => ['ats', 'hlavni-mesta-autobus'],
         ];
     }
 

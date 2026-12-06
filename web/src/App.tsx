@@ -5,6 +5,7 @@ import { AuthContext, useAuth } from './auth';
 import { GameContext, gameFormat } from './format';
 import { Login } from './Login';
 import { GAMES } from './nav';
+import { Capitals } from './pages/Capitals';
 import { Cargo } from './pages/Cargo';
 import { BusStops } from './pages/BusStops';
 import { Challenges } from './pages/Challenges';
@@ -95,6 +96,7 @@ export function App() {
 					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />
 					<Route path="vyzvy/zastavky-autobus" element={<BusStops />} />
 					<Route path="vyzvy/cestujici-autobus" element={<Passengers />} />
+					<Route path="vyzvy/hlavni-mesta-autobus" element={<Capitals />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

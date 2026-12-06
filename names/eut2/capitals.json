@@ -1,0 +1,134 @@
+[
+ {
+  "id": "albania",
+  "city": "tirana"
+ },
+ {
+  "id": "austria",
+  "city": "wien"
+ },
+ {
+  "id": "belgium",
+  "city": "brussel"
+ },
+ {
+  "id": "bosnia",
+  "city": "sarajevo"
+ },
+ {
+  "id": "bulgaria",
+  "city": "sofia"
+ },
+ {
+  "id": "croatia",
+  "city": "zagreb"
+ },
+ {
+  "id": "czech",
+  "city": "prague"
+ },
+ {
+  "id": "denmark",
+  "city": "kobenhavn"
+ },
+ {
+  "id": "estonia",
+  "city": "tallinn"
+ },
+ {
+  "id": "finland",
+  "city": "helsinki"
+ },
+ {
+  "id": "france",
+  "city": "paris"
+ },
+ {
+  "id": "germany",
+  "city": "berlin"
+ },
+ {
+  "id": "greece",
+  "city": "athens"
+ },
+ {
+  "id": "hungary",
+  "city": "budapest"
+ },
+ {
+  "id": "iceland",
+  "city": "reykjavik"
+ },
+ {
+  "id": "italy",
+  "city": "roma"
+ },
+ {
+  "id": "kosovo",
+  "city": "pristina"
+ },
+ {
+  "id": "latvia",
+  "city": "riga"
+ },
+ {
+  "id": "lithuania",
+  "city": "vilnius"
+ },
+ {
+  "id": "luxembourg",
+  "city": "luxembourg"
+ },
+ {
+  "id": "macedonia",
+  "city": "skopje"
+ },
+ {
+  "id": "montenegro",
+  "city": "podgorica"
+ },
+ {
+  "id": "netherlands",
+  "city": "amsterdam"
+ },
+ {
+  "id": "norway",
+  "city": "oslo"
+ },
+ {
+  "id": "poland",
+  "city": "warszawa"
+ },
+ {
+  "id": "portugal",
+  "city": "lisboa"
+ },
+ {
+  "id": "romania",
+  "city": "bucuresti"
+ },
+ {
+  "id": "serbia",
+  "city": "beograd"
+ },
+ {
+  "id": "slovakia",
+  "city": "bratislava"
+ },
+ {
+  "id": "slovenia",
+  "city": "ljubljana"
+ },
+ {
+  "id": "spain",
+  "city": "madrid"
+ },
+ {
+  "id": "sweden",
+  "city": "stockholm"
+ },
+ {
+  "id": "switzerland",
+  "city": "bern"
+ }
+]
