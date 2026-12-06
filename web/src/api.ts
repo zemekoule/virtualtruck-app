@@ -1,4 +1,4 @@
-import type { Challenge, GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
+import type { Challenge, Drive, GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
 
 export class Unauthenticated extends Error {
 	constructor() {
@@ -85,8 +85,8 @@ const UNFINISHED = ['running', 'suspended'];
 export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.market?.startsWith('external_')) && UNFINISHED.includes(j.status);
 
 export async function loadGame(game: GameId): Promise<GameData> {
-	const [{ jobs, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
-		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, Challenge> }>(`games/${game}`),
+	const [{ jobs, drives, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
+		api<{ jobs: (Job & { truck_name: string | null })[]; drives: (Drive & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, Challenge> }>(`games/${game}`),
 		names(game, 'companies'),
 		names(game, 'cities'),
 		names(game, 'cargo'),
@@ -94,13 +94,14 @@ export async function loadGame(game: GameId): Promise<GameData> {
 	const data: GameData = {
 		game,
 		jobs: jobs.map(({ truck_name: _truckName, ...job }) => job),
+		drives: drives.map(({ truck_name: _truckName, ...drive }) => drive),
 		depots: {},
 		names: { companies, cities, cargo, trucks: {} },
 		refuels,
 		challenges,
 	};
 	// The game sends the truck name only with a job, so a truck is named after its latest job (jobs come newest first).
-	for (const j of jobs) if (j.truck && j.truck_name) data.names.trucks[j.truck] ??= j.truck_name;
+	for (const j of [...jobs, ...drives]) if (j.truck && j.truck_name) data.names.trucks[j.truck] ??= j.truck_name;
 	for (const d of depots) (data.depots[d.city] ??= []).push(d.company);
 	const cancelled = new Set(cancellations);
 	for (const j of data.jobs) {

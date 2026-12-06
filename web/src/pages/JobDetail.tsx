@@ -15,10 +15,11 @@ const pct = (v: number | null) => v != null ? `${(v * 100).toFixed(1)} %` : '—
 const LISTS: Record<JobKind, [string, string]> = { truck: ['zakazky', 'Zakázky'], car: ['osobni', 'Osobní doprava'], bus: ['autobusy', 'Autobusy'] };
 const VEHICLE: Record<JobKind, string> = { truck: 'kamionu', car: 'auta', bus: 'autobusu' };
 
-function Progress({ entries }: { entries: TimelineEntry[] }) {
+export function Progress({ entries, bus: busVehicle }: { entries: TimelineEntry[]; bus?: boolean }) {
 	const { f } = useGame();
-	const loadedAt = (entries.find(e => e.type === 'loaded') ?? entries.find(e => e.type === 'trailer') ?? entries.find(e => e.type === 'departure'))?.game_time;
-	const bus = entries.some(e => e.type === 'departure');
+	// A drive outside jobs is all without cargo or passengers.
+	const loadedAt = entries[0]?.type === 'begin' ? Infinity : (entries.find(e => e.type === 'loaded') ?? entries.find(e => e.type === 'trailer') ?? entries.find(e => e.type === 'departure'))?.game_time;
+	const bus = busVehicle ?? entries.some(e => e.type === 'departure');
 	let lastGameDay: number | null = null, lastWallDay: string | null = null;
 	const day = (t: number) => Math.floor(t / 1440);
 	const gameTimes = (from: number, to: number) => {

@@ -10,11 +10,12 @@ namespace App\Telemetry;
  * Works through the events incrementally: the jobs started and not yet ended (and the current truck) are kept as a state between the runs.
  *
  * @phpstan-type Row array<string, mixed>
- * @phpstan-type State array{started: list<array{0: string, 1: Row}>, truck: mixed}
+ * @phpstan-type Free array{from: int, truck: mixed}
+ * @phpstan-type State array{started: list<array{0: string, 1: Row}>, truck: mixed, free?: Free|null}
  */
 class JobBuilder
 {
-    public const INITIAL_STATE = ['started' => [], 'truck' => null];
+    public const INITIAL_STATE = ['started' => [], 'truck' => null, 'free' => ['from' => 0, 'truck' => null]];
 
     private const TRACE_POINTS_MAX = 500;
 
@@ -32,6 +33,11 @@ class JobBuilder
 
     public const JOB_KINDS = ['job' => 'truck', 'car_job' => 'car', 'bus_job' => 'bus'];
 
+    // The plugin writes a trace point every 5 s unless the game is paused or closed.
+    private const DRIVE_PAUSE_S = 1800;
+
+    private const DRIVE_MIN_KM = 1;
+
     // WoT jobs have a real-time deadline, the SDK sends this instead.
     private const NO_DEADLINE = 4294967295;
 
@@ -46,8 +52,9 @@ class JobBuilder
 
     /**
      * @param  \Closure(int, int): list<Row>  $gameplayEvents  gameplay events with the wall in [from, to]
+     * @param  list<array{0: float|int, 1: float|int, 2: string}>  $cities  x, z and id of the cities on the map
      */
-    public function __construct(private readonly Trace $trace, private readonly \Closure $gameplayEvents) {}
+    public function __construct(private readonly Trace $trace, private readonly \Closure $gameplayEvents, private readonly array $cities = []) {}
 
     /**
      * Jobs ended in the events and the jobs still open, without computing them; an open job is left out when nothing could have changed it
@@ -56,7 +63,7 @@ class JobBuilder
      * @param  list<Row>  $events  events after the state
      * @param  int  $persisted  how many of the events go into the returned state (the trace up to them has arrived)
      * @param  State  $state
-     * @return array{jobs: list<array{id: string, end: Row, compute: callable(): Row}>, state: State}
+     * @return array{jobs: list<array{id: string, end: Row, compute: callable(): Row}>, drives: list<Row>, state: State}
      */
     public function jobs(array $events, int $persisted, array $state): array
     {
@@ -65,16 +72,23 @@ class JobBuilder
             $started[$key] = $job;
         }
         $truck = $state['truck'];
+        // States saved before drives were computed have no key; their drives start after the next job.
+        $free = $state['free'] ?? null;
         $touched = [];
         $jobs = [];
+        $drives = [];
         $snapshot = null;
         foreach ($events as $i => $e) {
             if ($i === $persisted) {
-                $snapshot = self::state($started, $truck);
+                $snapshot = self::state($started, $truck, $free);
             }
             $type = $e['type'];
             if ($type === 'truck') {
                 $truck = $e['attrs'] ?? null;
+                if ($free !== null && self::vehicleKey($free['truck']) !== self::vehicleKey($truck)) {
+                    $drives = [...$drives, ...$this->drives($free, self::int($e['wall']) - 1, false)['drives']];
+                    $free = ['from' => self::int($e['wall']), 'truck' => $truck];
+                }
                 foreach ($started as $key => $state) {
                     if (! self::truthy($state['suspended'])) {
                         $started[$key]['truck'] = $e['attrs'] ?? null;
@@ -106,6 +120,10 @@ class JobBuilder
                 $attrs = self::row($e['attrs'] ?? null);
                 $jobId = $e["{$type}_id"] ?? null;
                 $key = self::startKey($type, $jobId, $attrs);
+                if ($free !== null) {
+                    $drives = [...$drives, ...$this->drives($free, self::int($e['wall']) - 1, false)['drives']];
+                    $free = null;
+                }
                 // An external job is suspended by taking another job and resumed later with its own config again.
                 foreach ($started as $otherKey => $other) {
                     if ($otherKey !== $key && $other['config'] === $type && ! self::truthy($other['suspended'])) {
@@ -143,8 +161,20 @@ class JobBuilder
             unset($started[$key]);
             $end = ['wall' => $e['wall'], 'game_time' => $e['game_time'], 'type' => str_ends_with(self::str($e['id'] ?? null), '.cancelled') ? 'cancelled' : 'delivered'];
             $jobs[] = $this->job($config, $jobId, $state, self::row($e[$config]), self::row($e['attrs'] ?? null), $end, $e['truck'] ?? null, self::firstTruthy($e['trailers'] ?? null, []));
+            if ($free === null && array_filter($started, fn ($s) => ! self::truthy($s['suspended'])) === []) {
+                // The trace point at the end belongs to the job.
+                $free = ['from' => self::int($e['wall']) + 1, 'truck' => $truck];
+            }
         }
-        $snapshot ??= self::state($started, $truck);
+        $snapshot ??= self::state($started, $truck, $free);
+        if ($free !== null) {
+            $open = $this->drives($free, self::int($this->trace->last()['wall'] ?? 0), true);
+            $drives = [...$drives, ...$open['drives']];
+            // Drives before the last one ended with a pause and are final; the next run starts after them.
+            if ($open['next_from'] !== null && $snapshot['free'] === $free) {
+                $snapshot['free']['from'] = $open['next_from'];
+            }
+        }
         foreach ($started as $key => $state) {
             if (self::truthy($state['suspended']) && ! isset($touched[$key])) {
                 continue;
@@ -161,21 +191,114 @@ class JobBuilder
             $jobs[] = $this->job(self::str($state['config']), $state['id'], $state, self::row($state['attrs']), [], $end, $state['truck'], $state['trailers']);
         }
 
-        return ['jobs' => $jobs, 'state' => $snapshot];
+        return ['jobs' => $jobs, 'drives' => $drives, 'state' => $snapshot];
     }
 
     /**
      * @param  array<string, Row>  $started
-     * @return State
+     * @param  Free|null  $free
+     * @return array{started: list<array{0: string, 1: Row}>, truck: mixed, free: Free|null}
      */
-    private static function state(array $started, mixed $truck): array
+    private static function state(array $started, mixed $truck, ?array $free): array
     {
         $list = [];
         foreach ($started as $key => $job) {
             $list[] = [(string) $key, $job];
         }
 
-        return ['started' => $list, 'truck' => $truck];
+        return ['started' => $list, 'truck' => $truck, 'free' => $free];
+    }
+
+    /**
+     * Drives outside jobs from $free['from'] up to $until, split at pauses of the trace; the shortest ones are left out.
+     * Each drive gets the gameplay events since the end of the previous part of the trace, so that none falls in between.
+     *
+     * @param  Free  $free
+     * @return array{drives: list<Row>, next_from: int|null}
+     */
+    private function drives(array $free, int $until, bool $open): array
+    {
+        $segments = [];
+        $previous = null;
+        foreach ($this->trace->between($free['from'], $until) as $p) {
+            if ($previous === null || self::int($p['wall']) - $previous > self::DRIVE_PAUSE_S) {
+                $segments[] = [];
+            }
+            $segments[array_key_last($segments)][] = $p;
+            $previous = self::int($p['wall']);
+        }
+        $truck = $free['truck'] === null ? null : self::row($free['truck']);
+        $hasTruck = $truck !== null && $truck !== [];
+        $drives = [];
+        $segmentEnd = fn (int $i) => self::int($segments[$i][count($segments[$i]) - 1]['wall']);
+        foreach ($segments as $i => $segment) {
+            $points = self::withKm($segment, []);
+            $summary = $this->traceSummary($points, null);
+            if ($summary === null || $summary['driven_km'] < self::DRIVE_MIN_KM) {
+                continue;
+            }
+            $first = $points[0];
+            $last = $points[count($points) - 1];
+            $isLast = $i === array_key_last($segments);
+            $incidents = [];
+            $transports = [];
+            foreach (($this->gameplayEvents)($i === 0 ? $free['from'] : $segmentEnd($i - 1) + 1, $isLast ? $until : $segmentEnd($i)) as $e) {
+                if (! str_starts_with(self::str($e['id'] ?? null), 'player.')) {
+                    continue;
+                }
+                $incidents[] = $e;
+                if (in_array($e['id'], ['player.use.ferry', 'player.use.train'], true)) {
+                    $transports[] = self::int($e['wall']);
+                }
+            }
+            $status = $open && $isLast ? 'running' : 'end';
+            // An incident before the first trace point (right after a job) still comes after the start.
+            $start = ['wall' => min([self::int($first['wall']), ...array_map(fn ($e) => self::int($e['wall']), $incidents)]), 'game_time' => $first['game_time']];
+            $timeline = $this->timeline($points, $start, ['wall' => $last['wall'], 'game_time' => $last['game_time'], 'type' => $status, 'deadline' => null], null, $incidents, $transports, [], []);
+            $drives[] = [
+                'id' => (string) self::int($first['wall']),
+                'truck' => $hasTruck ? self::truckId($truck) : null,
+                'truck_name' => $hasTruck ? self::str($truck['brand'] ?? null).' '.self::str($truck['name'] ?? null) : null,
+                'status' => $status === 'end' ? 'finished' : 'running',
+                'km' => $summary['driven_km'],
+                'telemetry' => [
+                    'start' => self::int($first['wall']),
+                    'end' => self::int($last['wall']),
+                    'plate' => $hasTruck ? self::plate($truck) : null,
+                    'src_city' => $this->nearestCity($first),
+                    'dst_city' => $this->nearestCity($last),
+                    'incidents' => array_map(fn ($e) => ['id' => $e['id'], 'attrs' => $e['attrs']], $incidents),
+                    'trace' => $summary,
+                    'timeline' => array_map(fn ($entry) => $entry['type'] === 'start' ? [...$entry, 'type' => 'begin'] : $entry, $timeline),
+                ],
+            ];
+        }
+
+        return ['drives' => $drives, 'next_from' => count($segments) > 1 ? $segmentEnd(count($segments) - 2) + 1 : null];
+    }
+
+    /**
+     * @param  Row  $point
+     */
+    private function nearestCity(array $point): ?string
+    {
+        $nearest = null;
+        $best = INF;
+        foreach ($this->cities as [$x, $z, $id]) {
+            $d = ($x - self::num($point['x'])) ** 2 + ($z - self::num($point['z'])) ** 2;
+            if ($d < $best) {
+                [$nearest, $best] = [$id, $d];
+            }
+        }
+
+        return $nearest;
+    }
+
+    private static function vehicleKey(mixed $truck): string
+    {
+        $truck = self::row($truck);
+
+        return self::str($truck['id'] ?? null).'|'.self::str($truck['license.plate'] ?? null);
     }
 
     /**
@@ -312,9 +435,19 @@ class JobBuilder
      */
     private function jobPoints(int $start, int $end, array $suspensions): array
     {
+        return self::withKm($this->trace->between($start, $end), $suspensions);
+    }
+
+    /**
+     * @param  list<Row>  $trace
+     * @param  list<Row>  $suspensions
+     * @return list<Row>
+     */
+    private static function withKm(array $trace, array $suspensions): array
+    {
         $points = [];
         $km = 0;
-        foreach ($this->trace->between($start, $end) as $p) {
+        foreach ($trace as $p) {
             $wall = self::int($p['wall']);
             if (self::suspendedAt($suspensions, $wall)) {
                 continue;

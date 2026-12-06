@@ -1,5 +1,5 @@
 import { type Format, minutes, percent } from './format';
-import type { BusStop, Job, TimelineEntry, Trailer } from './types';
+import type { BusStop, Drive, Job, TimelineEntry, Trailer } from './types';
 
 const OFFENCES: Record<string, string> = {
 	crash: 'nehoda', avoid_sleeping: 'nedodržení odpočinku', wrong_way: 'jízda v protisměru',
@@ -37,9 +37,9 @@ export const busStops = (j: Job): BusStop[] => {
 };
 export const passengers = (j: Job) => (j.telemetry?.bus?.stages ?? []).reduce((sum, s) => sum + (s.entering ?? 0), 0);
 
-const paid = (j: Job, id: string, field: string) => (j.telemetry?.incidents ?? []).filter(i => i.id === id).reduce((s, i) => s + Number(i.attrs[field]), 0);
-export const fines = (j: Job) => paid(j, 'player.fined', 'fine.amount');
-export const costs = (j: Job) => ({
+const paid = (j: Job | Drive, id: string, field: string) => (j.telemetry?.incidents ?? []).filter(i => i.id === id).reduce((s, i) => s + Number(i.attrs[field]), 0);
+export const fines = (j: Job | Drive) => paid(j, 'player.fined', 'fine.amount');
+export const costs = (j: Job | Drive) => ({
 	fuel: j.telemetry?.trace?.fuel_cost ?? null,
 	fines: fines(j),
 	tolls: paid(j, 'player.tollgate.paid', 'pay.amount'),
@@ -52,6 +52,9 @@ export const profit = (j: Job) => {
 };
 
 export const UNFINISHED = ['running', 'suspended'];
+
+// The last drive stays open on the server until the next trace point or job; without one for 30 min the player stopped playing.
+export const driveRunning = (d: Drive) => d.status === 'running' && Date.now() / 1000 - d.telemetry.end < 1800;
 
 export function incidentRow(i: TimelineEntry, f: Format): [string, string] {
 	const a = i.attrs ?? {};
@@ -98,6 +101,8 @@ export function timelineRow(e: TimelineEntry, f: Format, bus = false): [string, 
 		case 'incident': return incidentRow(e, f);
 		case 'delivered': return ['Doručení', [e.late ? `po termínu ${minutes(e.late)}` : '', rest(e)].filter(Boolean).join(', ')];
 		case 'cancelled': return ['Zrušení', rest(e)];
+		case 'begin': return ['Začátek jízdy', rest(e)];
+		case 'end': return ['Konec jízdy', rest(e)];
 	}
 }
 

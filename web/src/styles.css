@@ -92,6 +92,7 @@ h1.hero { margin-top: 2px; font-size: 40px; letter-spacing: -0.025em; }
 .card-icon.plain { background: var(--line); color: var(--fg-2); }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.toolbar-divider { width: 1px; align-self: stretch; margin: 4px; background: var(--line-strong); }
 .chip { min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 18px; background: transparent; color: var(--fg-2); font-size: 13px; font-weight: 500; }
 .chip.active { border-color: var(--accent); background: rgba(242, 169, 59, 0.12); color: var(--accent); }
 .search { margin-left: auto; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; width: 300px; max-width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; color: var(--muted); }

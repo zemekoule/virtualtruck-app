@@ -56,6 +56,7 @@ class JobComputation
         DB::transaction(function () use ($user, $game) {
             DB::table('game_jobs')->where('user_id', $user->id)->where('game', $game->value)->where('source', 'plugin')->delete();
             DB::table('refuels')->where('user_id', $user->id)->where('game', $game->value)->delete();
+            DB::table('drives')->where('user_id', $user->id)->where('game', $game->value)->delete();
             DB::table('job_computations')->where('user_id', $user->id)->where('game', $game->value)->delete();
         });
     }
@@ -185,7 +186,9 @@ class JobComputation
         }
         $gameplay = fn (int $from, int $to) => array_values(array_map(self::decode(...), DB::table('game_events')->where('user_id', $user->id)->where('game', $game->value)->where('type', 'gameplay')
             ->whereBetween('wall', [gmdate('Y-m-d H:i:s', $from), gmdate('Y-m-d H:i:s', $to)])->orderBy('seq')->pluck('data')->all()));
-        $result = (new JobBuilder($trace, $gameplay))->jobs($events, $persisted, $state);
+        /** @var list<array{0: float|int, 1: float|int, 2: string}> $cities */
+        $cities = self::namesFile($game, 'city_places');
+        $result = (new JobBuilder($trace, $gameplay, $cities))->jobs($events, $persisted, $state);
 
         foreach ($result['jobs'] as $job) {
             $j = ($job['compute'])();
@@ -193,6 +196,14 @@ class JobComputation
                 'user_id' => $user->id, 'game' => $game->value, 'id' => $job['id'], 'source' => 'plugin',
                 ...array_intersect_key($j, array_flip(['kind', 'status', 'game_time', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'xp', 'revenue', 'km', 'truck', 'truck_name', 'mass', 'units'])),
                 'telemetry' => json_encode($j['telemetry'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION),
+            ], ['user_id', 'game', 'id']);
+        }
+        // A running drive may be cut short or gone once the events after its trace arrive; the open drives are all in the result again.
+        DB::table('drives')->where('user_id', $user->id)->where('game', $game->value)->where('status', 'running')->delete();
+        foreach ($result['drives'] as $d) {
+            DB::table('drives')->upsert([
+                'user_id' => $user->id, 'game' => $game->value, ...array_intersect_key($d, array_flip(['id', 'truck', 'truck_name', 'status', 'km'])),
+                'telemetry' => json_encode($d['telemetry'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION),
             ], ['user_id', 'game', 'id']);
         }
 
