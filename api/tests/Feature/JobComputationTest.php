@@ -37,6 +37,7 @@ class JobComputationTest extends TestCase
         mkdir("{$this->namesDir}/eut2", recursive: true);
         file_put_contents("{$this->namesDir}/eut2/fuel_places.json", json_encode([[1000, 0, 'czech', false], [5000, 0, 'czech', true]]));
         file_put_contents("{$this->namesDir}/eut2/fuel_prices.json", json_encode([['id' => 'czech', 'name' => 'Česko', 'price' => 2.0]]));
+        file_put_contents("{$this->namesDir}/eut2/city_places.json", json_encode([[0, 0, 'praha'], [6000, 0, 'brno'], [20000, 0, 'ostrava']]));
         config(['virtualtruck.names_dir' => $this->namesDir]);
     }
 
@@ -140,14 +141,14 @@ class JobComputationTest extends TestCase
     }
 
     /**
-     * @return array{end: int, plate: string|null, trace: array<string, mixed>, timeline: list<array<string, mixed>>}
+     * @return array{end: int, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>}
      */
     private function telemetry(): array
     {
         $telemetry = $this->job()['telemetry'];
         $this->assertIsString($telemetry);
 
-        /** @var array{end: int, plate: string|null, trace: array<string, mixed>, timeline: list<array<string, mixed>>} */
+        /** @var array{end: int, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>} */
         return json_decode($telemetry, true);
     }
 
@@ -377,13 +378,121 @@ class JobComputationTest extends TestCase
         DB::table('refuels')->update(['price' => 9]);
         DB::table('trace_points')->update(['tank_price' => null]);
         DB::table('game_jobs')->insert(['user_id' => $this->user->id, 'game' => 'eut2', 'id' => 'gone', 'source' => 'plugin', 'kind' => 'truck', 'status' => 'running', 'game_time' => 0]);
+        DB::table('drives')->insert(['user_id' => $this->user->id, 'game' => 'eut2', 'id' => '1', 'status' => 'running', 'km' => 5, 'telemetry' => '{}']);
 
         $this->assertSame(0, Artisan::call('jobs:compute', ['--fresh' => true]));
 
         $this->assertSame(['100'], DB::table('game_jobs')->pluck('id')->all());
+        $this->assertSame([(string) self::T], DB::table('drives')->pluck('id')->all());
         $this->assertSame(5000, $this->job()['revenue']);
         $this->assertSame([2.0], DB::table('refuels')->pluck('price')->all());
         $this->assertSame(0, DB::table('trace_points')->whereNull('tank_price')->count());
+    }
+
+    /**
+     * @return list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, plate: string|null, incidents: list<mixed>, timeline: list<array<string, mixed>>}}>
+     */
+    private function drives(): array
+    {
+        /** @var list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, plate: string|null, incidents: list<mixed>, timeline: list<array<string, mixed>>}}> */
+        return DB::table('drives')->orderBy('id')->get()->map(fn (object $d) => [
+            ...(array) $d,
+            'telemetry' => json_decode(is_string($d->telemetry) ? $d->telemetry : '', true),
+        ])->values()->all();
+    }
+
+    /**
+     * After the job delivered at T + 20: a fine at T + 22 and a drive from Brno (x 6000) towards Ostrava.
+     *
+     * @return array{events: list<array<string, mixed>>, trace: list<array<string, mixed>>}
+     */
+    private function driveAfterJob(): array
+    {
+        return [
+            'events' => [
+                ...$this->takeJob(), $this->delivered(20),
+                // Before the first trace point of the drive.
+                ['wall' => self::T + 22, 'game_time' => 1007, 'type' => 'gameplay', 'id' => 'player.fined', 'attrs' => ['fine.offence' => 'red_signal', 'fine.amount' => 360], 'job' => null],
+            ],
+            'trace' => [...$this->trace(), $this->point(25, 6000, 255, 6.5, 1005), $this->point(30, 9000, 250, 9.5, 1006), $this->point(35, 18000, 240, 18.5, 1008)],
+        ];
+    }
+
+    public function test_drives_outside_jobs_with_their_fines(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+
+        $drives = $this->drives();
+        // To the job, then from Brno on, still running.
+        $this->assertSame([(string) self::T, (string) (self::T + 25)], array_column($drives, 'id'));
+        $this->assertSame([['finished', 1.0, 'praha', 'praha'], ['running', 12.0, 'brno', 'ostrava']], array_map(fn ($d) => [$d['status'], $d['km'], $d['telemetry']['src_city'], $d['telemetry']['dst_city']], $drives));
+        $this->assertSame(['man.tgx', 'MAN TGX', '9A5698'], [$drives[1]['truck'], $drives[1]['truck_name'], $drives[1]['telemetry']['plate']]);
+        $this->assertSame([['id' => 'player.fined', 'attrs' => ['fine.offence' => 'red_signal', 'fine.amount' => 360]]], $drives[1]['telemetry']['incidents']);
+        $this->assertSame(['begin', 'incident', 'running'], array_column($drives[1]['telemetry']['timeline'], 'type'));
+        $this->assertSame([], $this->telemetry()['incidents']);
+    }
+
+    public function test_drives_in_batches_are_the_same_as_at_once(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $trace = [...$trace, $this->point(3000, 18000, 240, 18.5, 1100), $this->point(3005, 20000, 235, 20.5, 1101)];
+        $this->send(DataFile::Events, $events);
+        foreach (array_chunk($trace, 2) as $chunk) {
+            $this->send(DataFile::Trace, $chunk);
+            $this->compute();
+        }
+        $inBatches = $this->drives();
+
+        DB::table('drives')->delete();
+        $this->user = User::factory()->create();
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+
+        $this->assertEquals(array_map(fn ($d) => [...$d, 'user_id' => 0], $inBatches), array_map(fn ($d) => [...$d, 'user_id' => 0], $this->drives()));
+    }
+
+    public function test_drive_ends_with_a_pause_and_a_vehicle_change(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $bus = ['brand_id' => 'volvo', 'brand' => 'Volvo', 'id' => 'vehicle.volvo.9700_23', 'name' => '9700', 'license.plate' => '2AE 8321'];
+        $events[] = ['wall' => self::T + 4000, 'game_time' => null, 'type' => 'truck', 'attrs' => $bus];
+        // After a pause longer than 30 min, then in another vehicle.
+        $trace = [...$trace, $this->point(2000, 18000, 240, 18.5, 1100), $this->point(2005, 20000, 235, 20.5, 1101), $this->point(4005, 20000, 500, 100, 1200), $this->point(4010, 23000, 495, 103, 1201)];
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+
+        $drives = $this->drives();
+        $this->assertSame([(string) self::T, (string) (self::T + 25), (string) (self::T + 2000), (string) (self::T + 4005)], array_column($drives, 'id'));
+        $this->assertSame(['finished', 'finished', 'finished', 'running'], array_column($drives, 'status'));
+        $this->assertSame(['man.tgx', 'man.tgx', 'man.tgx', 'volvo.9700_23'], array_column($drives, 'truck'));
+    }
+
+    public function test_running_drive_gone_with_a_job_taken_later_is_removed(): void
+    {
+        $this->send(DataFile::Events, [...$this->takeJob(), $this->delivered(20)]);
+        $this->send(DataFile::Trace, [...$this->trace(), $this->point(25, 6000, 255, 6.5, 1005), $this->point(30, 9000, 250, 9.5, 1006)]);
+        $this->compute();
+        $this->assertSame(['finished', 'running'], DB::table('drives')->orderBy('id')->pluck('status')->all());
+
+        // The job was taken right after the delivery, its event arrives after the trace.
+        $this->send(DataFile::Events, [['wall' => self::T + 21, 'game_time' => 1100, 'type' => 'job', 'job_id' => '200', 'attrs' => $this->jobAttrs()]]);
+        $this->compute();
+
+        $this->assertSame([(string) self::T], DB::table('drives')->pluck('id')->all());
+    }
+
+    public function test_drive_shorter_than_a_km_is_left_out(): void
+    {
+        $this->send(DataFile::Events, [...$this->takeJob(), $this->delivered(20)]);
+        $this->send(DataFile::Trace, [...$this->trace(), $this->point(25, 6500, 255, 6.5, 1005)]);
+        $this->compute();
+
+        $this->assertSame([(string) self::T], DB::table('drives')->pluck('id')->all());
     }
 
     public function test_trace_ends_at_the_priced_points(): void

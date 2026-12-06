@@ -29,6 +29,7 @@ for game in "usa ats" "europe eut2"; do
 	generator footprints -m "$map" -i "$WORK/$dir" -o "$OUT_DIR"
 	python3 "$PROJECT_DIR/tools/extract-parking.py" "$WORK/$dir/$map-pois.json" > "$OUT_DIR/parking-$dir.json"
 	python3 "$PROJECT_DIR/tools/extract-fuel-places.py" "$WORK/$dir" "$map" > "$PROJECT_DIR/names/$dir/fuel_places.json"
+	python3 "$PROJECT_DIR/tools/extract-city-places.py" "$WORK/$dir" "$map" > "$PROJECT_DIR/names/$dir/city_places.json"
 done
 
 # The spritesheet takes the icons of both maps from one directory.

@@ -10,6 +10,7 @@ import { Cargo } from './pages/Cargo';
 import { BusStops } from './pages/BusStops';
 import { Challenges } from './pages/Challenges';
 import { Cities } from './pages/Cities';
+import { DriveDetail } from './pages/DriveDetail';
 import { JobDetail } from './pages/JobDetail';
 import { Jobs } from './pages/Jobs';
 import { Live } from './pages/Live';
@@ -91,6 +92,7 @@ export function App() {
 					<Route path="osobni/:id" element={<JobDetail />} />
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
+					<Route path="autobusy/jizda/:id" element={<DriveDetail />} />
 					<Route path="vyzvy" element={<Challenges />} />
 					<Route path="vyzvy/pas-autobus" element={<Passport key="bus" kind="bus" />} />
 					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />

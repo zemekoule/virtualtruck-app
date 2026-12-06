@@ -24,7 +24,8 @@ const LABEL_CHAR = 6.6;
 
 function segments(entries: TimelineEntry[]) {
 	const first = entries[0], last = entries[entries.length - 1];
-	const loadedAt = (entries.find(e => e.type === 'loaded') ?? entries.find(e => e.type === 'trailer') ?? entries.find(e => e.type === 'departure'))?.game_time ?? first.game_time!;
+	// A drive outside jobs is all without cargo or passengers.
+	const loadedAt = first.type === 'begin' ? Infinity : (entries.find(e => e.type === 'loaded') ?? entries.find(e => e.type === 'trailer') ?? entries.find(e => e.type === 'departure'))?.game_time ?? first.game_time!;
 	const result: { kind: SegmentKind; from: number; to: number }[] = [];
 	const drive = (from: number, to: number) => {
 		if (from < loadedAt) result.push({ kind: 'empty', from, to: Math.min(to, loadedAt) });
@@ -53,7 +54,7 @@ function eventLabel(e: TimelineEntry, f: Format) {
 }
 
 // The job as a bar over game time with an hour axis below and labelled events above.
-export function TimelineChart({ entries, f }: { entries: TimelineEntry[]; f: Format }) {
+export function TimelineChart({ entries, f, bus: busVehicle }: { entries: TimelineEntry[]; f: Format; bus?: boolean }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [W, setW] = useState(0);
 	const id = useId();
@@ -64,7 +65,7 @@ export function TimelineChart({ entries, f }: { entries: TimelineEntry[]; f: For
 	}, []);
 
 	const first = entries[0], last = entries[entries.length - 1];
-	const bus = entries.some(e => e.type === 'departure');
+	const bus = busVehicle ?? entries.some(e => e.type === 'departure');
 	const segmentLabel = (kind: SegmentKind) => (bus && BUS_SEGMENTS[kind]) || SEGMENTS[kind];
 	const valid = !entries.some(e => e.game_time == null) && last.game_time! > first.game_time!;
 	let svg: ReactNode = null, height = 0;

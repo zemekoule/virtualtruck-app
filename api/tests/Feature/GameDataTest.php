@@ -37,15 +37,22 @@ class GameDataTest extends TestCase
         DB::table('game_jobs')->insert(['user_id' => $user->id, 'game' => 'ats', 'id' => '4', 'source' => 'plugin', 'kind' => 'truck', 'status' => 'delivered', 'game_time' => 400]);
         DB::table('depots')->insert([['user_id' => $user->id, 'game' => 'eut2', 'city' => 'praha', 'company' => 'tradeaux'], ['user_id' => $other->id, 'game' => 'eut2', 'city' => 'brno', 'company' => 'posped']]);
         DB::table('cancellations')->insert(['user_id' => $user->id, 'game' => 'eut2', 'job_id' => '1']);
+        self::job($user, '5', 50, ['kind' => 'bus', 'truck' => 'volvo.9700_23']);
+        DB::table('drives')->insert([
+            ['user_id' => $user->id, 'game' => 'eut2', 'id' => '40', 'truck' => 'daf.2021', 'truck_name' => 'DAF NGD', 'status' => 'finished', 'km' => 2.0, 'telemetry' => '{"start":40}'],
+            ['user_id' => $user->id, 'game' => 'eut2', 'id' => '50', 'truck' => 'volvo.9700_23', 'truck_name' => 'Volvo 9700', 'status' => 'finished', 'km' => 12.5, 'telemetry' => '{"start":50}'],
+            ['user_id' => $other->id, 'game' => 'eut2', 'id' => '60', 'truck' => null, 'truck_name' => null, 'status' => 'running', 'km' => 3.0, 'telemetry' => '{"start":60}'],
+        ]);
         DB::table('refuels')->insert(['user_id' => $user->id, 'game' => 'eut2', 'wall' => '2026-11-16 20:38:32', 'last_wall' => '2026-11-16 20:38:42', 'game_time' => 150, 'truck' => 'daf.2021', 'litres' => 361.5, 'country' => 'czech', 'garage' => true, 'price' => 1.76]);
 
         $response = $this->actingAs($user)->getJson('/api/games/eut2')->assertOk();
 
-        $response->assertJsonPath('jobs.*.id', ['save-car-200', '1'])
+        $response->assertJsonPath('jobs.*.id', ['save-car-200', '1', '5'])
             ->assertJsonPath('jobs.0.car', ['rating' => 4])
             ->assertJsonPath('jobs.0.telemetry', null)
             ->assertJsonPath('jobs.1.telemetry', ['start' => 1, 'market' => 'external_contracts'])
             ->assertJsonPath('jobs.1.truck_name', 'DAF NGD')
+            ->assertJsonPath('drives', [['id' => '50', 'truck' => 'volvo.9700_23', 'truck_name' => 'Volvo 9700', 'status' => 'finished', 'km' => 12.5, 'telemetry' => ['start' => 50]]])
             ->assertJsonPath('depots', [['city' => 'praha', 'company' => 'tradeaux']])
             ->assertJsonPath('cancellations', ['1'])
             ->assertJsonPath('refuels', [['wall' => '2026-11-16T20:38:32Z', 'game_time' => 150, 'truck' => 'daf.2021', 'litres' => 361.5, 'country' => 'czech', 'garage' => true, 'price' => 1.76]]);

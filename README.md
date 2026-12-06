@@ -49,7 +49,7 @@ Jména (2–6 minut na hru), přepíše JSON soubory v `names/<hra>/` (náklady 
 python3 page/extract_names.py ats    # nebo eut2
 ```
 
-Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, mimo git), k tomu parkoviště pro stránku „Živě“ (`parking-<hra>.json`, body do 200 m sloučené do jednoho) a pumpy pro cenu paliva (`names/<hra>/fuel_places.json`):
+Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, mimo git), k tomu parkoviště pro stránku „Živě“ (`parking-<hra>.json`, body do 200 m sloučené do jednoho) pumpy pro cenu paliva (`names/<hra>/fuel_places.json`) a města pro pojmenování manipulačních jízd (`names/<hra>/city_places.json`):
 
 ```sh
 make tiles

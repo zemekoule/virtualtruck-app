@@ -8,7 +8,8 @@ export type TimelineEntry = {
 	wall: number;
 	game_time: number | null;
 	km: number;
-	type: 'start' | 'trailer' | 'loaded' | 'break' | 'suspended' | 'damage' | 'incident' | 'delivered' | 'cancelled' | 'running' | 'wait' | 'departure' | 'arrival';
+	// begin and end are the start and end of a drive outside jobs.
+	type: 'start' | 'trailer' | 'loaded' | 'break' | 'suspended' | 'damage' | 'incident' | 'delivered' | 'cancelled' | 'running' | 'wait' | 'departure' | 'arrival' | 'begin' | 'end';
 	minutes?: number | null;
 	rest_stop?: number | null;
 	mandatory_break?: number | null;
@@ -100,6 +101,25 @@ export type Job = {
 
 export type RecordedJob = Job & { telemetry: Telemetry };
 
+// A drive outside jobs (to a stop, a garage, a fuel station…); its id is the wall time of its first trace point.
+export type Drive = {
+	id: string;
+	truck: string | null;
+	status: 'running' | 'finished';
+	km: number;
+	telemetry: {
+		start: number;
+		end: number;
+		plate: string | null;
+		// The nearest cities on the map to its start and end.
+		src_city: string | null;
+		dst_city: string | null;
+		incidents: { id: string; attrs: Record<string, string | number> }[];
+		trace: TraceSummary;
+		timeline: TimelineEntry[];
+	};
+};
+
 // Home is the capital the challenge counts from, kept as it was at acceptance.
 export type Challenge = { accepted_at: string; level: number; home: string | null };
 
@@ -108,6 +128,7 @@ export type NameKind = 'companies' | 'cities' | 'cargo' | 'trucks';
 export type GameData = {
 	game: GameId;
 	jobs: Job[];
+	drives: Drive[];
 	depots: Record<string, string[]>;
 	names: Record<NameKind, Record<string, string>>;
 	refuels: Refuel[];
