@@ -100,7 +100,8 @@ export type Job = {
 
 export type RecordedJob = Job & { telemetry: Telemetry };
 
-export type Challenge = { accepted_at: string; level: number };
+// Home is the capital the challenge counts from, kept as it was at acceptance.
+export type Challenge = { accepted_at: string; level: number; home: string | null };
 
 export type NameKind = 'companies' | 'cities' | 'cargo' | 'trucks';
 

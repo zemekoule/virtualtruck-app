@@ -1,4 +1,5 @@
 import busStopCities from '../../names/eut2/bus_stop_cities.json';
+import capitals from '../../names/eut2/capitals.json';
 import { passengers } from './jobText';
 import { busVisits, countedJobs, countryList, type Visit } from './passport/stamps';
 import type { GameData, Job } from './types';
@@ -11,7 +12,11 @@ export const CHALLENGE_TITLES: Record<string, string> = {
 	'pas-autobus': 'Pas – autobusy',
 	'zastavky-autobus': 'Všechny zastávky',
 	'cestujici-autobus': 'Cestující',
+	'hlavni-mesta-autobus': 'Hlavní města',
 };
+
+// Country → its capital, only countries whose capital is in the game (not the United Kingdom).
+export const CAPITAL_OF: Record<string, string> = Object.fromEntries(capitals.map(c => [c.id, c.city]));
 
 // Targets of the levels of the passenger challenge, the API knows only their count.
 export const PASSENGER_LEVELS = [1000, 5000, 10000, 25000, 50000, 100000];
@@ -35,6 +40,32 @@ export function passengerProgress(data: GameData) {
 	// When the line that reached the target ended.
 	const reached = (t: number) => lines.find(l => l.total >= t)?.job.telemetry!.end;
 	return { lines, total, level, target, done: total >= target, last: level === PASSENGER_LEVELS.length, reached };
+}
+
+const isLine = (job: Job, from: string, to: string) => job.telemetry?.market === 'company_job' && job.src_city === from && job.dst_city === to;
+
+// A line from home to a capital and, as the very next bus job, a delivered line back home.
+export function capitalsProgress(data: GameData) {
+	const home = data.challenges['hlavni-mesta-autobus'].home!;
+	const targets = Object.values(CAPITAL_OF).filter(c => c !== home);
+	const done = new Map<string, { there: Job; back: Job }>();
+	let waiting: { city: string; there: Job } | undefined;
+	for (const job of countedJobs(data.jobs, 'bus', acceptedAt(data, 'hlavni-mesta-autobus'))) {
+		if (waiting) {
+			if (isLine(job, waiting.city, home)) {
+				if (job.status === 'delivered') {
+					done.set(waiting.city, { there: waiting.there, back: job });
+					waiting = undefined;
+					continue;
+				}
+				// The line back is still on its way.
+				if (job.status === 'running' || job.status === 'suspended') continue;
+			}
+			waiting = undefined;
+		}
+		if (job.status === 'delivered' && job.dst_city && targets.includes(job.dst_city) && !done.has(job.dst_city) && isLine(job, home, job.dst_city)) waiting = { city: job.dst_city, there: job };
+	}
+	return { home, targets, done, waiting };
 }
 
 // The stop a line starts at does not count.
