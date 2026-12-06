@@ -16,6 +16,7 @@ import { Fuel } from './pages/Fuel';
 import { Refuels } from './pages/Refuels';
 import { Settings } from './pages/Settings';
 import { Overview } from './pages/Overview';
+import { Passengers } from './pages/Passengers';
 import { Passport } from './pages/Passport';
 import { Stats } from './pages/Stats';
 import { themeOf } from './themes';
@@ -93,6 +94,7 @@ export function App() {
 					<Route path="vyzvy/pas-autobus" element={<Passport key="bus" kind="bus" />} />
 					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />
 					<Route path="vyzvy/zastavky-autobus" element={<BusStops />} />
+					<Route path="vyzvy/cestujici-autobus" element={<Passengers />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

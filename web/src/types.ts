@@ -100,6 +100,8 @@ export type Job = {
 
 export type RecordedJob = Job & { telemetry: Telemetry };
 
+export type Challenge = { accepted_at: string; level: number };
+
 export type NameKind = 'companies' | 'cities' | 'cargo' | 'trucks';
 
 export type GameData = {
@@ -108,8 +110,8 @@ export type GameData = {
 	depots: Record<string, string[]>;
 	names: Record<NameKind, Record<string, string>>;
 	refuels: Refuel[];
-	// Accepted challenges: id → ISO time of acceptance, the challenge counts only what happened after it.
-	challenges: Record<string, string>;
+	// Accepted challenges by id; the challenge counts only what happened after the first acceptance.
+	challenges: Record<string, Challenge>;
 };
 
 // Found by sync.py in the trace; price per litre in the game's currency, with the own garage discount.

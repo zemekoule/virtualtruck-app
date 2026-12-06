@@ -1,4 +1,4 @@
-import type { GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
+import type { Challenge, GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
 
 export class Unauthenticated extends Error {
 	constructor() {
@@ -22,7 +22,7 @@ async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
 	if (response.status === 401) throw new Unauthenticated();
 	if (response.status === 429) throw new Error('Příliš mnoho pokusů, zkus to znovu za minutu.');
 	const text = await response.text();
-	if (!response.ok) throw new Error(response.status === 422 ? validationMessage(text) : `${response.status} ${text}`);
+	if (!response.ok) throw new Error([409, 422].includes(response.status) ? validationMessage(text) : `${response.status} ${text}`);
 	return text ? JSON.parse(text) : (null as T);
 }
 
@@ -86,7 +86,7 @@ export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.m
 
 export async function loadGame(game: GameId): Promise<GameData> {
 	const [{ jobs, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
-		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, string> }>(`games/${game}`),
+		api<{ jobs: (Job & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, Challenge> }>(`games/${game}`),
 		names(game, 'companies'),
 		names(game, 'cities'),
 		names(game, 'cargo'),
@@ -115,7 +115,7 @@ export async function loadGame(game: GameId): Promise<GameData> {
 export const setCancelledByHand = (game: GameId, id: string, cancelled: boolean) =>
 	api(`games/${game}/cancellations/${encodeURIComponent(id)}`, { method: cancelled ? 'PUT' : 'DELETE' });
 
-export const acceptChallenge = (game: GameId, id: string) => api(`games/${game}/challenges/${id}`, { method: 'PUT' });
+export const acceptChallenge = (game: GameId, id: string, level = 1) => api(`games/${game}/challenges/${id}`, { method: 'PUT', body: JSON.stringify({ level }) });
 
 export const latestTracePoint = async (game: GameId) => (await api<{ point: TracePoint | null }>(`games/${game}/position`)).point;
 

@@ -1,0 +1,20 @@
+.ticket-total .stub > div { text-align: center; }
+.ticket-total .total { font: 700 30px/1 Rajdhani, sans-serif; }
+.ticket-total .total span { margin-left: 6px; font: 500 13px Inter, sans-serif; color: var(--muted); }
+.ticket-total .bar { position: relative; }
+.ticket-total .bar i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line-strong); }
+.ticket-total .meta { display: flex; justify-content: space-between; gap: 12px; }
+.next-level { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+
+.levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 28px 0 32px; }
+.level { position: relative; padding: 14px 12px 36px; border-top: 4px solid var(--line-strong); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.55); text-align: center; }
+.level .n { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.level .t { font: 700 26px/1.15 Rajdhani, sans-serif; color: var(--fg-2); }
+.level .d { font-size: 12px; color: var(--muted); }
+.level.done { border-top-color: var(--good); }
+.level.done .t { color: var(--good); }
+.level.current { border-top-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.level.current .t { color: var(--accent); }
+.level.future { opacity: 0.45; }
+.level .valid-stamp { left: 50%; right: auto; bottom: 8px; translate: -50% 0; font-size: 12px; white-space: nowrap; }
+.level.current .valid-stamp { border-color: var(--accent); color: var(--accent); transform: none; }

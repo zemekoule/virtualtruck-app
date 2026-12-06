@@ -25,7 +25,7 @@ export function BusStops() {
 			<h1>Všechny zastávky</h1>
 			<p className="muted lead">
 				Dojeď s autobusem na zastávku v každém městě, kde jezdí linky (mimo Británii). Počítá se jen dokončená linka a zastávka, kde linka začíná, se nepočítá.
-				{' '}{accepted ? `Počítají se zakázky převzaté od ${wallTime(Date.parse(accepted) / 1000)}.` : 'Počítají se jen zakázky převzaté po přijetí výzvy.'}
+				{' '}{accepted ? `Počítají se zakázky převzaté od ${wallTime(Date.parse(accepted.accepted_at) / 1000)}.` : 'Počítají se jen zakázky převzaté po přijetí výzvy.'}
 			</p>
 			{!accepted && <div className="lead"><AcceptChallenge id="zastavky-autobus" /></div>}
 			<div className="ticket-total">
