@@ -11,13 +11,25 @@ use Illuminate\Support\Facades\DB;
 
 class ChallengeController extends Controller
 {
-    private const CHALLENGES = ['eut2' => ['pas-autobus', 'pas-kamion', 'zastavky-autobus']];
+    /** Challenge id → number of its levels. */
+    private const CHALLENGES = ['eut2' => ['pas-autobus' => 1, 'pas-kamion' => 1, 'zastavky-autobus' => 1, 'cestujici-autobus' => 6]];
 
     public function store(Request $request, Game $game, string $challenge): Response
     {
-        abort_unless(in_array($challenge, self::CHALLENGES[$game->value] ?? [], true), 404);
-        // Accepting again keeps the first time, the challenge counts from it.
-        DB::table('challenges')->insertOrIgnore(['user_id' => $this->user($request)->id, 'game' => $game->value, 'challenge' => $challenge, 'accepted_at' => now()]);
+        $levels = self::CHALLENGES[$game->value][$challenge] ?? null;
+        abort_if($levels === null, 404);
+        $request->validate(['level' => ['sometimes', 'integer', 'min:1', "max:{$levels}"]]);
+        $level = $request->integer('level', 1);
+        $key = ['user_id' => $this->user($request)->id, 'game' => $game->value, 'challenge' => $challenge];
+
+        if ($level === 1) {
+            // Accepting again keeps the first time, the challenge counts from it.
+            DB::table('challenges')->insertOrIgnore([...$key, 'accepted_at' => now()]);
+        } else {
+            // Only the next level, so a repeated request does not skip one; whether the previous one is done only the web knows.
+            DB::table('challenges')->where($key)->where('level', $level - 1)->update(['level' => $level]);
+            abort_unless(DB::table('challenges')->where($key)->where('level', $level)->exists(), 409, 'Tuhle úroveň teď přijmout nejde, obnov stránku.');
+        }
 
         return response()->noContent();
     }

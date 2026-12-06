@@ -55,7 +55,7 @@ export function Passport({ kind }: { kind: PassportKind }) {
 	const [stamped, setStamped] = useState(0);
 	const [sound, setSound] = useState(readSound);
 
-	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs, kind, accepted ? Date.parse(accepted) / 1000 : Infinity) : [], [data, kind, accepted]);
+	const all = useMemo(() => data.game === 'eut2' ? countryList(data.jobs, kind, accepted ? Date.parse(accepted.accepted_at) / 1000 : Infinity) : [], [data, kind, accepted]);
 	const shown = all.filter(c => (!dlc || c.dlcs.includes(dlc)) && (status === 'all' || (status === 'got') === !!c.first));
 	const pageCount = 1 + Math.max(1, Math.ceil(shown.length / PER_PAGE));
 	const spreads = Math.ceil(pageCount / 2);
@@ -174,7 +174,7 @@ export function Passport({ kind }: { kind: PassportKind }) {
 			<div className="passport-head">
 				<div>
 					<h1>{k.title}</h1>
-					<p className="muted lead">{k.rule} {accepted ? `Počítají se zakázky převzaté od ${wallTime(Date.parse(accepted) / 1000)}.` : 'Počítají se jen zakázky převzaté po přijetí výzvy.'}</p>
+					<p className="muted lead">{k.rule} {accepted ? `Počítají se zakázky převzaté od ${wallTime(Date.parse(accepted.accepted_at) / 1000)}.` : 'Počítají se jen zakázky převzaté po přijetí výzvy.'}</p>
 				</div>
 				{!accepted && <AcceptChallenge id={k.challenge} />}
 				<div className="passport-progress">

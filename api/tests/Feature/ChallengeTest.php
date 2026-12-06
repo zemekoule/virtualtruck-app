@@ -33,8 +33,48 @@ class ChallengeTest extends TestCase
         $this->putJson('/api/games/eut2/challenges/pas-kamion')->assertNoContent();
         $this->putJson('/api/games/eut2/challenges/zastavky-autobus')->assertNoContent();
 
-        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['pas-autobus' => '2026-11-28T10:00:00Z', 'pas-kamion' => '2026-11-29T10:00:00Z', 'zastavky-autobus' => '2026-11-29T10:00:00Z']);
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', [
+            'pas-autobus' => ['accepted_at' => '2026-11-28T10:00:00Z', 'level' => 1],
+            'pas-kamion' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1],
+            'zastavky-autobus' => ['accepted_at' => '2026-11-29T10:00:00Z', 'level' => 1],
+        ]);
         $this->getJson('/api/games/ats')->assertJsonPath('challenges', []);
+    }
+
+    public function test_accepts_the_next_level_and_keeps_the_first_time(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->putJson('/api/games/eut2/challenges/cestujici-autobus', ['level' => 2])->assertConflict()->assertJsonPath('message', 'Tuhle úroveň teď přijmout nejde, obnov stránku.');
+
+        $this->travelTo(CarbonImmutable::parse('2026-12-01 10:00:00', 'UTC'));
+        $this->putJson('/api/games/eut2/challenges/cestujici-autobus')->assertNoContent();
+        $this->travelTo(CarbonImmutable::parse('2026-12-04 10:00:00', 'UTC'));
+        $this->putJson('/api/games/eut2/challenges/cestujici-autobus', ['level' => 2])->assertNoContent();
+        $this->putJson('/api/games/eut2/challenges/cestujici-autobus', ['level' => 2])->assertNoContent();
+
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', ['cestujici-autobus' => ['accepted_at' => '2026-12-01T10:00:00Z', 'level' => 2]]);
+    }
+
+    /** @return array<string, array{string, mixed, int}> */
+    public static function rejectedLevels(): array
+    {
+        return [
+            'skips a level' => ['cestujici-autobus', 3, 409],
+            'above the last one' => ['cestujici-autobus', 7, 422],
+            'not a number' => ['cestujici-autobus', 'dva', 422],
+            'challenge without levels' => ['pas-autobus', 2, 422],
+        ];
+    }
+
+    #[DataProvider('rejectedLevels')]
+    public function test_rejects_a_level_that_is_not_the_next_one(string $challenge, mixed $level, int $status): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->putJson("/api/games/eut2/challenges/{$challenge}")->assertNoContent();
+
+        $this->putJson("/api/games/eut2/challenges/{$challenge}", ['level' => $level])->assertStatus($status);
+
+        $this->assertSame([1], DB::table('challenges')->pluck('level')->map(fn (mixed $l) => is_numeric($l) ? (int) $l : $l)->all());
     }
 
     /** @return array<string, array{string, string}> */
@@ -44,6 +84,7 @@ class ChallengeTest extends TestCase
             'unknown id' => ['eut2', 'narnia'],
             'passport in ATS' => ['ats', 'pas-kamion'],
             'bus stops in ATS' => ['ats', 'zastavky-autobus'],
+            'passengers in ATS' => ['ats', 'cestujici-autobus'],
         ];
     }
 

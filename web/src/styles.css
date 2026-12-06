@@ -73,6 +73,10 @@ h1.hero { margin-top: 2px; font-size: 40px; letter-spacing: -0.025em; }
 .challenges .cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .challenge footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
 .challenge b a { color: inherit; }
+.challenge .bar { flex-basis: 100%; height: 6px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 99px; overflow: hidden; }
+.challenge .bar span { display: block; height: 100%; background: var(--accent); }
+.challenge .bar span.good { background: var(--good); }
+.done-stamp { padding: 1px 8px; border: 2px solid var(--good); border-radius: 4px; color: var(--good); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-6deg); opacity: 0.85; }
 .primary-button { padding: 7px 14px; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; color: #111; font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
 .primary-button:hover { filter: brightness(1.08); }
 .primary-button:disabled { opacity: 0.6; cursor: default; }
