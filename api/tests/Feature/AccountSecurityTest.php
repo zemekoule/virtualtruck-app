@@ -114,6 +114,33 @@ class AccountSecurityTest extends TestCase
             ->assertOk()->assertJsonMissingPath('two_factor_secret')->assertJsonMissingPath('two_factor_recovery_codes')->assertJsonPath('two_factor_confirmed_at', fn ($at) => $at !== null);
     }
 
+    public function test_opening_the_qr_code_from_a_stale_tab_preserves_confirmed_two_factor(): void
+    {
+        $user = User::factory()->create(['password' => 'secret-password']);
+        $staleUser = User::query()->whereKey($user->getKey())->firstOrFail();
+        $this->actingAs($staleUser)->getJson('/api/user')->assertOk()->assertJsonPath('two_factor_confirmed_at', null);
+
+        $this->actingAs($user)->postJson('/api/user/confirm-password', ['password' => 'secret-password'])->assertCreated();
+        $this->postJson('/api/user/two-factor-authentication')->assertOk();
+        $secret = $this->getJson('/api/user/two-factor-secret-key')->assertOk()->json('secretKey');
+        $this->assertIsString($secret);
+        $this->postJson('/api/user/confirmed-two-factor-authentication', [
+            'code' => (new Google2FA)->getCurrentOtp($secret),
+        ])->assertOk();
+        $before = User::query()->whereKey($user->getKey())->firstOrFail();
+
+        // An older bundle still sends force when its tab last saw two-factor as disabled.
+        $this->actingAs($staleUser)->postJson('/api/user/confirm-password', ['password' => 'secret-password'])->assertCreated();
+        $this->postJson('/api/user/two-factor-authentication', ['force' => true])->assertOk();
+        $this->getJson('/api/user/two-factor-qr-code')->assertOk()->assertJsonStructure(['svg', 'url']);
+        $this->getJson('/api/user/two-factor-secret-key')->assertOk()->assertJsonPath('secretKey', $secret);
+        $after = $user->refresh();
+
+        foreach (['two_factor_secret', 'two_factor_recovery_codes', 'two_factor_confirmed_at'] as $field) {
+            $this->assertSame($before->getRawOriginal($field), $after->getRawOriginal($field), $field);
+        }
+    }
+
     public function test_login_with_two_factor_waits_for_the_code(): void
     {
         $user = $this->userWithTwoFactor();
