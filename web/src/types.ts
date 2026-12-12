@@ -122,6 +122,9 @@ export type Drive = {
 
 // Home is the capital the challenge counts from, kept as it was at acceptance.
 export type Challenge = { accepted_at: string; level: number; home: string | null };
+export type BusRideType = 'line' | 'tour' | 'drive';
+export type BusDistanceChallengeRules = { name: string; bus: string | null; level_targets: number[]; ride_types: BusRideType[] };
+export type BusDistanceChallenge = BusDistanceChallengeRules & { id: string; level: number; accepted_at: string | null };
 
 export type NameKind = 'companies' | 'cities' | 'cargo' | 'trucks';
 
@@ -134,6 +137,7 @@ export type GameData = {
 	refuels: Refuel[];
 	// Accepted challenges by id; the challenge counts only what happened after the first acceptance.
 	challenges: Record<string, Challenge>;
+	busDistanceChallenges: BusDistanceChallenge[];
 };
 
 // Found by sync.py in the trace; price per litre in the game's currency, with the own garage discount.

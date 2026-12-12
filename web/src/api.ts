@@ -1,4 +1,4 @@
-import type { Challenge, Drive, GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
+import type { BusDistanceChallenge, BusDistanceChallengeRules, Challenge, Drive, GameData, GameId, Job, NameKind, Refuel, TracePoint } from './types';
 
 export class Unauthenticated extends Error {
 	constructor() {
@@ -84,8 +84,8 @@ const UNFINISHED = ['running', 'suspended'];
 export const canCancelByHand = (j: Job) => (j.kind === 'bus' || !!j.telemetry?.market?.startsWith('external_')) && UNFINISHED.includes(j.status);
 
 export async function loadGame(game: GameId): Promise<GameData> {
-	const [{ jobs, drives, depots, cancellations, refuels, challenges }, companies, cities, cargo] = await Promise.all([
-		api<{ jobs: (Job & { truck_name: string | null })[]; drives: (Drive & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, Challenge> }>(`games/${game}`),
+	const [{ jobs, drives, depots, cancellations, refuels, challenges, bus_distance_challenges }, companies, cities, cargo] = await Promise.all([
+		api<{ jobs: (Job & { truck_name: string | null })[]; drives: (Drive & { truck_name: string | null })[]; depots: { city: string; company: string }[]; cancellations: string[]; refuels: Refuel[]; challenges: Record<string, Challenge>; bus_distance_challenges?: BusDistanceChallenge[] }>(`games/${game}`),
 		names(game, 'companies'),
 		names(game, 'cities'),
 		names(game, 'cargo'),
@@ -98,6 +98,7 @@ export async function loadGame(game: GameId): Promise<GameData> {
 		names: { companies, cities, cargo, trucks: {} },
 		refuels,
 		challenges,
+		busDistanceChallenges: bus_distance_challenges ?? [],
 	};
 	// The game sends the truck name only with a job, so a truck is named after its latest job (jobs come newest first).
 	for (const j of [...jobs, ...drives]) if (j.truck && j.truck_name) data.names.trucks[j.truck] ??= j.truck_name;
@@ -116,6 +117,12 @@ export const setCancelledByHand = (game: GameId, id: string, cancelled: boolean)
 	api(`games/${game}/cancellations/${encodeURIComponent(id)}`, { method: cancelled ? 'PUT' : 'DELETE' });
 
 export const acceptChallenge = (game: GameId, id: string, level = 1) => api(`games/${game}/challenges/${id}`, { method: 'PUT', body: JSON.stringify({ level }) });
+export const saveBusDistanceChallenge = (id: string, rules: BusDistanceChallengeRules) =>
+	api(`games/eut2/bus-distance-challenges/${id}`, { method: 'PUT', body: JSON.stringify(rules) });
+export const acceptBusDistanceChallenge = (id: string) =>
+	api(`games/eut2/bus-distance-challenges/${id}/accept`, { method: 'PUT' });
+export const advanceBusDistanceChallenge = (id: string, level: number) =>
+	api(`games/eut2/bus-distance-challenges/${id}/level`, { method: 'PUT', body: JSON.stringify({ level }) });
 
 export const latestTracePoint = async (game: GameId) => (await api<{ point: TracePoint | null }>(`games/${game}/position`)).point;
 

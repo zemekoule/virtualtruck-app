@@ -38,6 +38,16 @@ class GameDataController extends Controller
                 'level' => is_numeric($c->level) ? (int) $c->level : 1,
                 'home' => $c->home,
             ])->all(),
+            'bus_distance_challenges' => $game === Game::Eut2
+                ? DB::table('bus_distance_challenges')->where('user_id', $user->id)->orderByDesc('accepted_at')->orderBy('id')
+                    ->get(['id', 'name', 'bus', 'level_targets', 'ride_types', 'level', 'accepted_at'])->map(fn (object $c) => [
+                        ...((array) $c),
+                        'level_targets' => self::decoded($c->level_targets),
+                        'ride_types' => self::decoded($c->ride_types),
+                        'level' => is_numeric($c->level) ? (int) $c->level : 1,
+                        'accepted_at' => is_string($c->accepted_at) ? CarbonImmutable::parse($c->accepted_at, 'UTC')->toIso8601ZuluString() : null,
+                    ])
+                : [],
             'refuels' => $rows('refuels')->orderByDesc('wall')->get(['wall', 'game_time', 'truck', 'litres', 'country', 'garage', 'price'])->map(fn (object $r) => [
                 ...(array) $r,
                 'wall' => CarbonImmutable::parse(is_string($r->wall) ? $r->wall : '', 'UTC')->toIso8601ZuluString(),

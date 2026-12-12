@@ -18,6 +18,7 @@ const MARKETS: Record<string, [string, string]> = {
 };
 const CAR_MARKETS: Record<string, string> = { quick_job: 'rychlá zakázka', dispatch_job: 'dispečink' };
 const BUS_MARKETS: Record<string, string> = { company_job: 'linka', tourist_job: 'zájezd' };
+export const busJobRideType = (j: Job) => j.telemetry?.market === 'tourist_job' ? 'tour' : 'line';
 
 export const market = (j: Job): [string, string] => {
 	const m = j.telemetry?.market;
