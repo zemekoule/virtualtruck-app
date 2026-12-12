@@ -68,8 +68,7 @@ export const updatePassword = (current_password: string, password: string, passw
 	api('user/password', { method: 'PUT', body: JSON.stringify({ current_password, password, password_confirmation }) });
 // Changes of two-factor authentication need a recently confirmed password.
 export const confirmPassword = (password: string) => post('user/confirm-password', { password });
-// Forced, so a setup left unfinished gets a new secret.
-export const enableTwoFactor = () => post('user/two-factor-authentication', { force: true });
+export const enableTwoFactor = () => post('user/two-factor-authentication');
 export const twoFactorSetup = () => Promise.all([api<{ svg: string }>('user/two-factor-qr-code'), api<{ secretKey: string }>('user/two-factor-secret-key')])
 	.then(([qr, key]) => ({ svg: qr.svg, secretKey: key.secretKey }));
 export const confirmTwoFactor = (code: string) => post('user/confirmed-two-factor-authentication', { code });

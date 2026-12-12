@@ -55,17 +55,29 @@ export function TwoFactor() {
 		setError('');
 		action().catch((e: Error) => setError(e.message)).finally(() => setBusy(false));
 	};
-	// Every change asks for the password, a forgotten open session must not be enough to switch it off.
+	// Confirm the password before changing two-factor settings or revealing the setup key.
 	const withPassword = (action: () => Promise<unknown>) => run(() => confirmPassword(password).then(() => setPassword('')).then(action));
+	const showSetup = () => twoFactorSetup().then(setup => setStep({ kind: 'setup', ...setup }));
 	const showCodes = () => recoveryCodes().then(codes => { setCopied(false); setStep({ kind: 'codes', codes }); });
 
-	const enable = (e: FormEvent) => {
+	const openSetup = (e: FormEvent) => {
 		e.preventDefault();
-		withPassword(() => enableTwoFactor().then(twoFactorSetup).then(s => setStep({ kind: 'setup', ...s })));
+		withPassword(() => enableTwoFactor().then(showSetup));
 	};
 	const confirm = (e: FormEvent) => {
 		e.preventDefault();
-		run(() => confirmTwoFactor(code.trim()).then(() => { setCode(''); setEnabled(true); }).then(showCodes));
+		if (enabled) return;
+		run(() => confirmTwoFactor(code.trim()).then(() => {
+			setCode('');
+			setEnabled(true);
+			setStep({ kind: 'idle' });
+			return showCodes();
+		}));
+	};
+	const closeSetup = () => {
+		setCode('');
+		setError('');
+		setStep({ kind: 'idle' });
 	};
 	const copy = (codes: string[]) => navigator.clipboard.writeText(codes.join('\n')).then(() => setCopied(true), () => setError('Kopírování se nepovedlo, označ kódy a zkopíruj je ručně.'));
 
@@ -74,14 +86,14 @@ export function TwoFactor() {
 	if (step.kind === 'setup') {
 		return (
 			<form className="form" onSubmit={confirm}>
-				<p>Naskenuj kód v aplikaci pro ověřování (Google Authenticator, Microsoft Authenticator, 1Password…) a opiš kód, který ukáže.</p>
+				<p>V ověřovací aplikaci, například Google Authenticatoru, přidej účet naskenováním QR kódu. {!enabled && 'Potom sem opiš kód z aplikace.'}</p>
 				<img className="qr" alt="QR kód pro aplikaci" src={`data:image/svg+xml;utf8,${encodeURIComponent(step.svg)}`} />
 				<p className="muted">Nebo zadej klíč ručně: <code>{step.secretKey}</code></p>
-				<label>Kód z aplikace<input autoComplete="one-time-code" inputMode="numeric" required autoFocus {...input(code, setCode)} /></label>
+				{!enabled && <label>Kód z aplikace<input autoComplete="one-time-code" inputMode="numeric" required autoFocus {...input(code, setCode)} /></label>}
 				{error && <p className="bad">{error}</p>}
 				<div className="buttons">
-					<button type="submit" className="link-button" disabled={busy}>Zapnout</button>
-					<button type="button" className="text-button" onClick={() => { setStep({ kind: 'idle' }); setError(''); }}>Zrušit</button>
+					{!enabled && <button type="submit" className="link-button" disabled={busy}>Zapnout</button>}
+					<button type="button" className={enabled ? 'link-button' : 'text-button'} disabled={busy} onClick={closeSetup}>{enabled ? 'Hotovo' : 'Zrušit'}</button>
 				</div>
 			</form>
 		);
@@ -102,20 +114,21 @@ export function TwoFactor() {
 	}
 
 	return (
-		<form className="form" onSubmit={enabled ? e => e.preventDefault() : enable}>
+		<form className="form" onSubmit={openSetup}>
 			<p className="muted">
 				{enabled
 					? 'Zapnuto: při přihlášení zadáváš kromě hesla i kód z aplikace.'
-					: 'Vypnuto. Po zapnutí zadáš při přihlášení kromě hesla i kód z aplikace v telefonu. Plugin to neovlivní, posílá data s tokenem.'}
+					: 'Vypnuto. Zadej heslo a zobraz QR kód pro ověřovací aplikaci. Ověření zapneš potvrzením kódu z aplikace. Plugin to neovlivní.'}
 			</p>
 			<label>Heslo<input type="password" autoComplete="current-password" required {...input(password, setPassword)} /></label>
 			{error && <p className="bad">{error}</p>}
 			{enabled ? (
 				<div className="buttons">
+					<button type="submit" className="link-button" disabled={busy}>Zobrazit QR kód</button>
 					<button type="button" className="link-button" disabled={busy || !password} onClick={() => withPassword(() => regenerateRecoveryCodes().then(showCodes))}>Nové záložní kódy</button>
 					<button type="button" className="link-button" disabled={busy || !password} onClick={() => withPassword(() => disableTwoFactor().then(() => setEnabled(false)))}>Vypnout</button>
 				</div>
-			) : <button type="submit" className="link-button" disabled={busy}>Zapnout</button>}
+			) : <button type="submit" className="link-button" disabled={busy}>Zobrazit QR kód</button>}
 		</form>
 	);
 }
