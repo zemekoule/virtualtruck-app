@@ -3,6 +3,7 @@ import { AcceptChallenge } from '../AcceptChallenge';
 import { capitalsProgress, PASSENGER_LEVELS, passengerProgress } from '../challenges';
 import { fmt, useGame, wallTime } from '../format';
 import { BusIcon, TruckIcon } from '../icons';
+import { BusDistanceChallenges } from './BusDistanceChallenges';
 
 const GROUPS = [
 	{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: 'pas-kamion', title: 'Pas', text: 'Razítko za první naložení nebo doručení nákladu v každé zemi Evropy.' }] },
@@ -42,7 +43,8 @@ export function Challenges() {
 	return (
 		<main className="page">
 			<h1>Výzvy</h1>
-			<p className="muted lead">Výzva se plní zakázkami, které převezmeš po jejím přijetí. Dřívější ani právě rozjetá zakázka se nepočítá.</p>
+			<p className="muted lead">Výzva se plní zakázkami a jízdami zahájenými po jejím přijetí. Dřívější ani právě rozjeté se nepočítají.</p>
+			<BusDistanceChallenges />
 			{GROUPS.map(g => (
 				<section key={g.title} className="challenges">
 					<h2>{g.title}</h2>

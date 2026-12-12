@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\BusDistanceChallengeController;
 use App\Http\Controllers\CancellationController;
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\GameDataController;
@@ -25,6 +26,9 @@ Route::middleware('auth:web')->group(function () {
     Route::get('/games/{game}', [GameDataController::class, 'show']);
     Route::get('/games/{game}/position', [GameDataController::class, 'position']);
     Route::put('/games/{game}/challenges/{challenge}', [ChallengeController::class, 'store']);
+    Route::put('/games/{game}/bus-distance-challenges/{id}', [BusDistanceChallengeController::class, 'store'])->whereUuid('id');
+    Route::put('/games/{game}/bus-distance-challenges/{id}/accept', [BusDistanceChallengeController::class, 'accept'])->whereUuid('id');
+    Route::put('/games/{game}/bus-distance-challenges/{id}/level', [BusDistanceChallengeController::class, 'advance'])->whereUuid('id');
     Route::put('/games/{game}/cancellations/{jobId}', [CancellationController::class, 'store']);
     Route::delete('/games/{game}/cancellations/{jobId}', [CancellationController::class, 'destroy']);
     Route::get('/tokens', [TokenController::class, 'index']);

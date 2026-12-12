@@ -8,6 +8,7 @@ import { GAMES } from './nav';
 import { Capitals } from './pages/Capitals';
 import { Cargo } from './pages/Cargo';
 import { BusStops } from './pages/BusStops';
+import { BusDistanceChallengeDetail } from './pages/BusDistanceChallenges';
 import { Challenges } from './pages/Challenges';
 import { Cities } from './pages/Cities';
 import { DriveDetail } from './pages/DriveDetail';
@@ -94,6 +95,7 @@ export function App() {
 					<Route path="autobusy/:id" element={<JobDetail />} />
 					<Route path="autobusy/jizda/:id" element={<DriveDetail />} />
 					<Route path="vyzvy" element={<Challenges />} />
+					<Route path="vyzvy/vlastni/:id" element={<BusDistanceChallengeDetail />} />
 					<Route path="vyzvy/pas-autobus" element={<Passport key="bus" kind="bus" />} />
 					<Route path="vyzvy/pas-kamion" element={<Passport key="truck" kind="truck" />} />
 					<Route path="vyzvy/zastavky-autobus" element={<BusStops />} />

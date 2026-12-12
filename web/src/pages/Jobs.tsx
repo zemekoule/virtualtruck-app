@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { fmt, percent, wallTime, useGame } from '../format';
 import { SearchIcon } from '../icons';
-import { busStops, driveRunning, fines, isExternal, market, passengers, stars, UNFINISHED } from '../jobText';
+import { busJobRideType, busStops, driveRunning, fines, isExternal, market, passengers, stars, UNFINISHED } from '../jobText';
 import { Stat } from '../Stat';
-import type { Drive, GameData, JobKind, RecordedJob } from '../types';
+import type { BusRideType, Drive, GameData, JobKind, RecordedJob } from '../types';
 
 type Row = { job: RecordedJob; drive?: never } | { drive: Drive; job?: never };
 
@@ -16,8 +16,7 @@ const FILTERS = [
 ] as const;
 
 const BUS_TYPES = [['line', 'Linky'], ['tour', 'Zájezdy'], ['drive', 'Manipulační']] as const;
-type BusType = (typeof BUS_TYPES)[number][0];
-const busType = (r: Row): BusType => r.drive ? 'drive' : r.job.telemetry.market === 'tourist_job' ? 'tour' : 'line';
+const busType = (r: Row): BusRideType => r.drive ? 'drive' : busJobRideType(r.job);
 
 const STATUS: Record<string, [string, string]> = {
 	running: ['Probíhá', 'accent'], suspended: ['Probíhá', 'accent'], cancelled: ['Zrušena', 'bad'],
@@ -36,7 +35,7 @@ const refueled = (data: GameData, d: Drive) => data.refuels
 export function Jobs({ kind }: { kind: JobKind }) {
 	const { data, f } = useGame();
 	const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>('all');
-	const [types, setTypes] = useState<BusType[]>(['line', 'tour', 'drive']);
+	const [types, setTypes] = useState<BusRideType[]>(['line', 'tour', 'drive']);
 	const [query, setQuery] = useState('');
 	const jobs = data.jobs.filter((j): j is RecordedJob => !!j.telemetry && j.kind === kind);
 	const drives = kind === 'bus' ? data.drives : [];
@@ -60,7 +59,7 @@ export function Jobs({ kind }: { kind: JobKind }) {
 		.filter(r => kind !== 'bus' || types.includes(busType(r)));
 	if (kind === 'bus') rows.sort((a, b) => (b.job ?? b.drive).telemetry.end - (a.job ?? a.drive).telemetry.end);
 	const shown = rows.filter(r => test(r) && matches(r));
-	const toggle = (type: BusType) => setTypes(types.includes(type) ? types.filter(t => t !== type) : [...types, type]);
+	const toggle = (type: BusRideType) => setTypes(types.includes(type) ? types.filter(t => t !== type) : [...types, type]);
 
 	return (
 		<main className="page">
