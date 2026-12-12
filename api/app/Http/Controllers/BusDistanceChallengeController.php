@@ -39,7 +39,7 @@ class BusDistanceChallengeController extends Controller
             'ride_types.*.*' => 'Vyber platné typy jízd bez opakování.',
         ]);
 
-        $targets = array_map(intval(...), $request->array('level_targets'));
+        $targets = array_map(fn (mixed $target) => is_numeric($target) ? (int) $target : 0, $request->array('level_targets'));
         foreach ($targets as $index => $target) {
             if ($index > 0 && $target <= $targets[$index - 1]) {
                 throw ValidationException::withMessages(['level_targets' => 'Každá další úroveň musí mít vyšší cíl než předchozí.']);
