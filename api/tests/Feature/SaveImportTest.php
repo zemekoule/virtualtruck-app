@@ -12,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SaveImportTest extends TestCase
@@ -177,14 +178,31 @@ class SaveImportTest extends TestCase
         $this->assertSame(0, DB::table('game_jobs')->count());
     }
 
-    public function test_rejects_a_save_with_an_incomplete_job(): void
+    #[DataProvider('incompleteJobs')]
+    public function test_rejects_a_save_with_an_incomplete_job(string $line, string $unit): void
     {
-        $incomplete = str_replace(' params[2]: "company.volatile.posped.brno"'."\n", '', self::SAVE);
+        $incomplete = str_replace($line."\n", '', self::SAVE);
         $this->assertNotSame(self::SAVE, $incomplete);
 
         $this->upload($incomplete)->assertUnprocessable()
-            ->assertJsonPath('message', 'V savu je neúplná zakázka (delivery_log_entry bez času, odkud nebo kam), save se neimportoval.');
+            ->assertJsonPath('message', "V savu je neúplná zakázka ({$unit} bez času, trasy, nákladu nebo výdělku), save se neimportoval.");
         $this->assertSame(0, DB::table('game_jobs')->count());
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function incompleteJobs(): array
+    {
+        return [
+            'time' => [' params[0]: 100', 'delivery_log_entry'],
+            'destination' => [' params[2]: "company.volatile.posped.brno"', 'delivery_log_entry'],
+            'cargo' => [' params[3]: cargo.apples', 'delivery_log_entry'],
+            'revenue' => [' params[5]: 5000', 'delivery_log_entry'],
+            'car time' => [' end_time: 300', 'car_job_log_entry'],
+            'car destination' => [' destination: "company.volatile.posped.brno"', 'car_job_log_entry'],
+            'car reward' => [' reward: 900', 'car_job_log_entry'],
+        ];
     }
 
     public function test_a_failing_tool_is_not_reported_as_a_bad_save(): void

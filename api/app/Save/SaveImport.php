@@ -128,8 +128,8 @@ class SaveImport
             if (($p[1] ?? '') === '') {
                 continue;
             }
-            // Stored once under its id, an incomplete job would stay even after importing a good save.
-            self::requireComplete(is_numeric($p[0] ?? null) && ($p[2] ?? '') !== '', 'delivery_log_entry');
+            // Stored once under its id, an incomplete job would stay even after importing a good save; the matching needs cargo and revenue too.
+            self::requireComplete(is_numeric($p[0] ?? null) && ($p[2] ?? '') !== '' && ($p[3] ?? '') !== '' && is_numeric($p[5] ?? null), 'delivery_log_entry');
             [$srcCompany, $srcCity] = self::place($p[1]);
             [$dstCompany, $dstCity] = self::place($p[2] ?? '');
             $jobs[] = [
@@ -161,7 +161,7 @@ class SaveImport
                 $p[$name] = trim($value, '"');
             }
             $v = fn (string $name) => $p[$name] ?? '';
-            self::requireComplete(is_numeric($v('end_time')) && $v('source') !== '' && $v('destination') !== '', 'car_job_log_entry');
+            self::requireComplete(is_numeric($v('end_time')) && $v('source') !== '' && $v('destination') !== '' && is_numeric($v('reward')), 'car_job_log_entry');
             [$srcCompany, $srcCity] = self::place($v('source'));
             [$dstCompany, $dstCity] = self::place($v('destination'));
             $jobs[] = [
@@ -203,7 +203,7 @@ class SaveImport
     private static function requireComplete(bool $complete, string $unit): void
     {
         if (! $complete) {
-            throw new InvalidSaveException("V savu je neúplná zakázka ({$unit} bez času, odkud nebo kam), save se neimportoval.");
+            throw new InvalidSaveException("V savu je neúplná zakázka ({$unit} bez času, trasy, nákladu nebo výdělku), save se neimportoval.");
         }
     }
 
