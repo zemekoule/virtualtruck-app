@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Telemetry;
 
 /**
- * Jobs from the plugin events and trace, ported 1:1 from telemetry_jobs() in page/build.py.
+ * Jobs from the plugin events and trace.
  *
  * Works through the events incrementally: the jobs started and not yet ended (and the current truck) are kept as a state between the runs.
  *
@@ -816,7 +816,7 @@ class JobBuilder
         ];
     }
 
-    /** Falsy as in build.py (Python): null, false, 0, 0.0, '' and [], unlike PHP the string '0' is truthy. */
+    /** Falsy as in Python, which this was ported from: null, false, 0, 0.0, '' and [], unlike PHP the string '0' is truthy. */
     private static function truthy(mixed $value): bool
     {
         return ! ($value === null || $value === false || $value === 0 || $value === 0.0 || $value === '' || $value === []);

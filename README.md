@@ -7,8 +7,7 @@ Aplikace virtuální spedice [virtualtruck](https://virtualtruck.online) pro Ame
 - `api/` – Laravel s MariaDB: přihlášení, příjem dat z pluginu, výpočet zakázek a tankování.
 - `web/` – stránka (Vite + React + TS), čte z API po přihlášení.
 - `names/<hra>/` – jména firem, měst a nákladů, pumpy a ceny paliva vytažené z archivů her.
-- `tools/` – nástroje pro mapu (dlaždice z instalace hry), `tools/trucksim-maps` je submodul s parserem a stylem mapy.
-- `page/`, `supabase/` – původní stránka nad Supabase, po přechodu na API se smaže.
+- `tools/` – vytažení jmen z archivů her a nástroje pro mapu (dlaždice z instalace hry), `tools/trucksim-maps` je submodul s parserem a stylem mapy.
 
 ## Lokální vývoj
 
@@ -46,7 +45,7 @@ Totéž (testy na MariaDB, build `web/` se submodulem a patchem, `npm audit` bal
 Jména (2–6 minut na hru), přepíše JSON soubory v `names/<hra>/` (náklady česky) a `cargo_defs.json` pro stránku „Náklady“:
 
 ```sh
-python3 page/extract_names.py ats    # nebo eut2
+python3 tools/extract_names.py ats    # nebo eut2
 ```
 
 Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, mimo git), k tomu parkoviště pro stránku „Živě“ (`parking-<hra>.json`, body do 200 m sloučené do jednoho) pumpy pro cenu paliva (`names/<hra>/fuel_places.json`) a města pro pojmenování manipulačních jízd (`names/<hra>/city_places.json`):

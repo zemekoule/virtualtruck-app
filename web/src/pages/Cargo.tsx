@@ -4,7 +4,7 @@ import { fmt, useGame } from '../format';
 import { Stat } from '../Stat';
 import type { GameId } from '../types';
 
-// Written by page/extract_names.py from the game archives (base game and owned DLC).
+// Written by tools/extract_names.py from the game archives (base game and owned DLC).
 const CARGO_DEFS: Record<GameId, string[]> = { ats: atsCargo, eut2: eut2Cargo };
 
 export function Cargo() {
