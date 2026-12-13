@@ -88,10 +88,19 @@ export function Settings() {
 	);
 }
 
-const SAVE_DIRS: Record<GameId, string> = {
-	eut2: '~/Library/Application Support/Euro Truck Simulator 2/profiles/<profil>/save/<save>/game.sii',
-	ats: '~/Library/Application Support/American Truck Simulator/profiles/<profil>/save/<save>/game.sii',
-};
+const GAME_DIRS: Record<GameId, string> = { eut2: 'Euro Truck Simulator 2', ats: 'American Truck Simulator' };
+const PROFILE_KEY = 'virtualtruck.saveProfile';
+
+// The game names the profile folder after the profile name in hexadecimal UTF-8 bytes (andros → 616E64726F73).
+const profileFolder = (name: string) => [...new TextEncoder().encode(name)].map(b => b.toString(16).padStart(2, '0').toUpperCase()).join('');
+
+function readProfile() {
+	try {
+		return localStorage.getItem(PROFILE_KEY) ?? '';
+	} catch {
+		return '';
+	}
+}
 
 function SaveImport() {
 	const game = useParams().game as GameId;
@@ -100,6 +109,25 @@ function SaveImport() {
 	const [busy, setBusy] = useState(false);
 	const [result, setResult] = useState<SaveImportResult>();
 	const [error, setError] = useState('');
+	const [profile, setProfile] = useState(readProfile);
+	const [copied, setCopied] = useState(false);
+	const path = `~/Library/Application Support/${GAME_DIRS[game]}/profiles/${profile.trim() ? profileFolder(profile.trim()) : '<profil>'}/save/autosave/game.sii`;
+
+	const changeProfile = (value: string) => {
+		setProfile(value);
+		setCopied(false);
+		try {
+			localStorage.setItem(PROFILE_KEY, value);
+		} catch { /* the name then lasts only until reload */ }
+	};
+	const copy = () => {
+		if (!profile.trim()) {
+			setError('Nejdřív napiš jméno profilu.');
+			return;
+		}
+		setError('');
+		navigator.clipboard.writeText(path).then(() => setCopied(true), () => setError('Kopírování se nepovedlo, označ cestu a zkopíruj ji ručně.'));
+	};
 
 	const submit = (e: FormEvent) => {
 		e.preventDefault();
@@ -118,7 +146,13 @@ function SaveImport() {
 
 	return (
 		<form className="form" onSubmit={submit}>
-			<p className="muted">Doplní zakázky, které plugin nezaznamenal, a depa této hry. Vyber <code>game.sii</code> z posledního savu, třeba <code>{SAVE_DIRS[game]}</code> (ve Finderu ⌘⇧G). Import jde pustit kdykoli znovu.</p>
+			<p className="muted">Doplní zakázky, které plugin nezaznamenal, a depa této hry. Import jde pustit kdykoli znovu.</p>
+			<label>Jméno profilu ve hře
+				<input value={profile} onChange={e => changeProfile(e.target.value)} placeholder="např. andros" disabled={busy} />
+			</label>
+			<p className="muted">Cesta k poslednímu automatickému savu (ostatní savy jsou ve vedlejších složkách <code>save/</code>). Zkopíruj ji, ve výběru souboru stiskni ⌘⇧G, vlož ji a potvrď.</p>
+			<pre className="config path">{path}</pre>
+			<button type="button" className="link-button" onClick={copy}>{copied ? 'Zkopírováno' : 'Zkopírovat cestu'}</button>
 			<label>Save
 				<input type="file" accept=".sii" onChange={e => {
 					setFile(e.target.files?.[0]);
