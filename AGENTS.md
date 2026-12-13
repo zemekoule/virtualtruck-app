@@ -64,8 +64,10 @@ doplň kontrolu dotčených obrazovek v obou hrách.
 - `GET /api/ingest/{game}/{file}` vrací `last_seq`. POST přijímá JSON
   s `seq` prvního řádku od jedničky a seznamem `lines` o nejvýše 1 000 položkách.
   Pořadí je samostatné pro uživatele, hru a každý ze souborů `events` a `trace`.
-- `wall` je celé číslo v sekundách. `game_time` může chybět nebo být null.
-  Událost vyžaduje `type`. Zachovej výjimky pro prázdné řetězce a mezery
+- `wall` je celé číslo v sekundách. Událost vyžaduje `type`. Validace v `RawData`
+  připouští chybějící klíč `game_time` i hodnotu `null`. `JobBuilder` a `TankPrices`
+  ale čtou klíč přímo z uloženého JSON. Při testování výpočtů ověř oba případy
+  zvlášť. Zachovej výjimky pro prázdné řetězce a mezery
   v [bootstrapu](api/bootstrap/app.php). Validace obálky neověřuje veškeré atributy SDK.
 - Shodný překryv se přeskočí. Mezera nebo rozdílný řádek pod stejným číslem
   vrací 409 a `last_seq`. Ověř opakování po ztrátě odpovědi. Neopravuj
@@ -86,7 +88,13 @@ a přepočítává odvozená data všech uživatelů a her. Nespouštěj jej př
 
 - `JobBuilder::jobs` spojuje konfigurace a koncové události. Zachovej
   podporu starších záznamů bez ID, přerušení WoT, rozjeté jízdy i jízdy
-  mimo zakázky. `computeJob` odlišuje skutečné km od plánovaných.
+  mimo zakázky.
+- Pro stav `delivered` počítá `computeJob` zaokrouhlené `km` z `distance.km`.
+  Jen když tento klíč chybí, použije `planned_distance.km`. Pokud chybí oba
+  klíče nebo má `distance.km` hodnotu `null`, výsledkem je nula.
+  U ostatních stavů je `km` vždy `null`. Ujetou vzdálenost
+  `telemetry.trace.driven_km` počítá `JobBuilder` zvlášť z rozdílů hodnot
+  `odometer` mezi body stopy. Bez bodů je celé `telemetry.trace` rovno `null`.
 - Telemetrická pole podkládej SDK. Nedoplňuj údaje založené na neověřených
   předpokladech, třeba den v týdnu z `game.time`. Odvozené metriky dokumentuj
   jako výpočty. `wall` ukládej v UTC, `game_time` jsou herní minuty.
