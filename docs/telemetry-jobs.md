@@ -21,7 +21,7 @@ Jak `api/app/Telemetry/JobBuilder.php` a `TankPrices.php` skládají zakázky z 
 
 ## Palivo a zisk
 
-- Cena paliva v zakázce (`fuel_cost`): průměrná nákupní cena paliva v nádrži, zvlášť pro každé vozidlo.
+- Cena paliva v zakázce (`fuel_cost`): průměrná nákupní cena paliva v nádrži, zvlášť pro každé vozidlo. Jen u zakázek převzatých od 2026-11-16 (`FUEL_COST_SINCE`), starší jen naplní hodnotu paliva v nádrži.
 - Tankování = nárůst paliva ve stopě na místě do 500 m od pumpy z mapy (`names/<hra>/fuel_places.json` z `tools/extract-fuel-places.py`, generuje `make-tiles.sh`).
 - Pumpa v garáži je v mapě obyčejná `gas_ico` z prefabu `garage_player` (ETS2 238 = počet garáží, ATS 124), bod garáže (`garage_large_ico`) je od ní ~35 m. Tankovat jde jen ve vlastní garáži, proto u ní cena se slevou (`fuel_discount_in_garage`).
 - Palivo, se kterým vůz začíná (nový vůz má plnou nádrž), má cenu pumpy v zemi, kde vůz poprvé jede (země podle nejbližší pumpy z mapy, bez slevy garáže).
