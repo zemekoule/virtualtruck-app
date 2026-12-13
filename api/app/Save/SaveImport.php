@@ -18,33 +18,43 @@ class SaveImport
     {
         $rows = fn (string $table) => DB::table($table)->where('user_id', $user->id)->where('game', $game->value);
         $imported = $rows('game_jobs')->where('source', 'save')->pluck('id')->flip();
-        // Counted, so two equal jobs (same route, cargo and revenue) recorded by the plugin skip only two equal jobs of the save.
+        // Delivery times of the jobs the plugin recorded, by route, cargo and revenue.
         $recorded = [];
-        foreach ($rows('game_jobs')->where('source', 'plugin')->where('status', 'delivered')->get(['kind', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'revenue']) as $job) {
+        foreach ($rows('game_jobs')->where('source', 'plugin')->where('status', 'delivered')->get(['kind', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'revenue', 'game_time']) as $job) {
             /** @var array<string, mixed> $row */
             $row = (array) $job;
-            $key = self::key($row);
-            $recorded[$key] = ($recorded[$key] ?? 0) + 1;
+            $recorded[self::key($row)][] = is_numeric($row['game_time']) ? (int) $row['game_time'] : 0;
         }
         $truckNames = $rows('game_jobs')->whereNotNull('truck_name')->pluck('truck_name', 'truck')
             ->union($rows('drives')->whereNotNull('truck_name')->pluck('truck_name', 'truck'));
 
         $sii = str_replace("\r\n", "\n", $sii);
-        $new = [];
+        $candidates = [];
         foreach ([...self::jobs($sii), ...self::carJobs($sii)] as $job) {
             // Two jobs of one kind are never delivered in the same game minute.
             $id = "save-{$job['kind']}-{$job['game_time']}";
             // An imported job must not use up the match of an equal job the plugin recorded later.
-            if ($imported->has($id)) {
-                continue;
+            if (! $imported->has($id)) {
+                $candidates[self::key($job)][$id] = $job;
             }
-            $key = self::key($job);
-            if (($recorded[$key] ?? 0) > 0) {
-                $recorded[$key]--;
-
-                continue;
+        }
+        $matched = 0;
+        $new = [];
+        foreach ($candidates as $key => $jobs) {
+            // A job the plugin recorded is the equal job of the save delivered closest to it.
+            foreach ($recorded[$key] ?? [] as $time) {
+                $closest = null;
+                foreach ($jobs as $id => $job) {
+                    if ($closest === null || abs($job['game_time'] - $time) < abs($jobs[$closest]['game_time'] - $time)) {
+                        $closest = $id;
+                    }
+                }
+                if ($closest !== null) {
+                    unset($jobs[$closest]);
+                    $matched++;
+                }
             }
-            if (! isset($new[$id])) {
+            foreach ($jobs as $id => $job) {
                 $new[$id] = [
                     ...$job,
                     'user_id' => $user->id, 'game' => $game->value, 'id' => $id, 'source' => 'save',
@@ -66,7 +76,7 @@ class SaveImport
             }
         });
 
-        return ['imported' => count($new), 'imported_before' => $imported->count(), 'plugin_not_in_save' => array_sum($recorded), 'depots' => count($depots)];
+        return ['imported' => count($new), 'imported_before' => $imported->count(), 'plugin_not_in_save' => array_sum(array_map('count', $recorded)) - $matched, 'depots' => count($depots)];
     }
 
     /**

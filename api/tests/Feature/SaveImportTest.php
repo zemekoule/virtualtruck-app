@@ -136,6 +136,16 @@ class SaveImportTest extends TestCase
         $this->assertSame(['save-car-300', 'save-truck-100', 'save-truck-200'], DB::table('game_jobs')->where('source', 'save')->orderBy('id')->pluck('id')->all());
     }
 
+    public function test_a_plugin_job_matches_the_equal_job_of_the_save_delivered_closest_to_it(): void
+    {
+        // The plugin recorded only the later of two equal jobs (route, cargo, revenue).
+        GameDataTest::job($this->user, '1794897126', 401, ['src_company' => 'tradeaux', 'src_city' => 'prague', 'dst_company' => 'posped', 'dst_city' => 'brno', 'cargo' => 'apples', 'revenue' => 5000]);
+        $later = str_replace("}\n}\n", "}\ndelivery_log_entry : _nameless.5 {\n params: 24\n params[0]: 400\n params[1]: \"company.volatile.tradeaux.prague\"\n params[2]: \"company.volatile.posped.brno\"\n params[3]: cargo.apples\n params[5]: 5000\n}\n}\n", self::SAVE);
+
+        $this->upload($later)->assertOk()->assertJsonPath('imported', 3)->assertJsonPath('plugin_not_in_save', 0);
+        $this->assertSame(['save-car-300', 'save-truck-100', 'save-truck-200'], DB::table('game_jobs')->where('source', 'save')->orderBy('id')->pluck('id')->all());
+    }
+
     public function test_reads_windows_line_endings(): void
     {
         $this->upload(str_replace("\n", "\r\n", self::SAVE))->assertOk()->assertJsonPath('imported', 3)->assertJsonPath('depots', 2);
