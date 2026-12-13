@@ -44,6 +44,8 @@ jobs:
           php-version: '8.5'
           extensions: pdo_mysql
           coverage: none
+      # Converts saves in the save import (SaveFile), built into the image elsewhere.
+      - run: cargo install decrypt_truck --version 1.3.6 --locked
       - run: composer install --no-interaction --no-progress
       - run: composer audit
       - run: cp .env.example .env && php artisan key:generate

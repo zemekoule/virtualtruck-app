@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { createToken, deleteToken, tokens, type Token } from '../api';
-import { wallTime } from '../format';
+import { useParams } from 'react-router';
+import { createToken, deleteToken, importSave, tokens, type SaveImportResult, type Token } from '../api';
+import type { GameId } from '../types';
+import { useGame, wallTime } from '../format';
 import { HomeCountry, PasswordChange, ThemeChoice, TwoFactor } from './Account';
 
 const time = (iso: string | null) => iso ? wallTime(Date.parse(iso) / 1000) : 'nikdy';
@@ -49,6 +51,8 @@ export function Settings() {
 			<PasswordChange />
 			<h2>Dvoufázové ověření</h2>
 			<TwoFactor />
+			<h2>Import ze savu</h2>
+			<SaveImport />
 			<h2>Tokeny pro plugin</h2>
 			<p className="muted lead">Plugin posílá data s tokenem ze souboru <code>~/Library/Application Support/virtualtruck/config</code>. Token smí jen posílat data, číst je nebo vytvořit další token nejde.</p>
 			{error && <p className="bad">{error}</p>}
@@ -81,5 +85,43 @@ export function Settings() {
 				<button type="submit" className="link-button" disabled={busy}>Vytvořit token</button>
 			</form>
 		</main>
+	);
+}
+
+const SAVE_DIRS: Record<GameId, string> = {
+	eut2: '~/Library/Application Support/Euro Truck Simulator 2/profiles/<profil>/save/<save>/game.sii',
+	ats: '~/Library/Application Support/American Truck Simulator/profiles/<profil>/save/<save>/game.sii',
+};
+
+function SaveImport() {
+	const game = useParams().game as GameId;
+	const { reload } = useGame();
+	const [file, setFile] = useState<File>();
+	const [busy, setBusy] = useState(false);
+	const [result, setResult] = useState<SaveImportResult>();
+	const [error, setError] = useState('');
+
+	const submit = (e: FormEvent) => {
+		e.preventDefault();
+		if (!file) return;
+		setBusy(true);
+		setError('');
+		setResult(undefined);
+		importSave(game, file).then(r => {
+			setResult(r);
+			reload();
+		}, (e: Error) => setError(e.message)).finally(() => setBusy(false));
+	};
+
+	return (
+		<form className="form" onSubmit={submit}>
+			<p className="muted">Doplní zakázky, které plugin nezaznamenal, a depa této hry. Vyber <code>game.sii</code> z posledního savu, třeba <code>{SAVE_DIRS[game]}</code> (ve Finderu ⌘⇧G). Import jde pustit kdykoli znovu.</p>
+			<label>Save
+				<input type="file" accept=".sii" required onChange={e => setFile(e.target.files?.[0])} disabled={busy} />
+			</label>
+			<button type="submit" className="link-button" disabled={busy || !file}>{busy ? 'Importuji…' : 'Importovat'}</button>
+			{error && <p className="bad">{error}</p>}
+			{result && <p className="muted">Přidáno {result.imported} zakázek (dřív importovaných {result.imported_before}), v savu je {result.depots} dep.</p>}
+		</form>
 	);
 }
