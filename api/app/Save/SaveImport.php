@@ -124,8 +124,9 @@ class SaveImport
             foreach ($m as [, $i, $value]) {
                 $p[(int) $i] = trim($value, '"');
             }
-            // Entries without a route (freerm) are not jobs.
-            if (($p[1] ?? '') === '') {
+            // Entries with an empty route (freerm) are not jobs; a missing one is an incomplete entry.
+            self::requireComplete(array_key_exists(1, $p), 'delivery_log_entry');
+            if ($p[1] === '') {
                 continue;
             }
             // Stored once under its id, an incomplete job would stay even after importing a good save; the matching needs cargo and revenue too.
@@ -161,7 +162,7 @@ class SaveImport
                 $p[$name] = trim($value, '"');
             }
             $v = fn (string $name) => $p[$name] ?? '';
-            self::requireComplete(is_numeric($v('end_time')) && $v('source') !== '' && $v('destination') !== '' && is_numeric($v('reward')), 'car_job_log_entry');
+            self::requireComplete(is_numeric($v('end_time')) && $v('source') !== '' && $v('destination') !== '' && is_numeric($v('reward')) && $v('type') !== '', 'car_job_log_entry');
             [$srcCompany, $srcCity] = self::place($v('source'));
             [$dstCompany, $dstCity] = self::place($v('destination'));
             $jobs[] = [

@@ -195,6 +195,7 @@ class SaveImportTest extends TestCase
     public static function incompleteJobs(): array
     {
         return [
+            'source' => [' params[1]: "company.volatile.tradeaux.prague"', 'delivery_log_entry'],
             'time' => [' params[0]: 100', 'delivery_log_entry'],
             'destination' => [' params[2]: "company.volatile.posped.brno"', 'delivery_log_entry'],
             'cargo' => [' params[3]: cargo.apples', 'delivery_log_entry'],
@@ -202,6 +203,7 @@ class SaveImportTest extends TestCase
             'car time' => [' end_time: 300', 'car_job_log_entry'],
             'car destination' => [' destination: "company.volatile.posped.brno"', 'car_job_log_entry'],
             'car reward' => [' reward: 900', 'car_job_log_entry'],
+            'car type' => [' type: finished_job', 'car_job_log_entry'],
         ];
     }
 
