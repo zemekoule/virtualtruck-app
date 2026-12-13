@@ -29,17 +29,22 @@ class SaveImport
         $truckNames = $rows('game_jobs')->whereNotNull('truck_name')->pluck('truck_name', 'truck')
             ->union($rows('drives')->whereNotNull('truck_name')->pluck('truck_name', 'truck'));
 
+        $sii = str_replace("\r\n", "\n", $sii);
         $new = [];
         foreach ([...self::jobs($sii), ...self::carJobs($sii)] as $job) {
+            // Two jobs of one kind are never delivered in the same game minute.
+            $id = "save-{$job['kind']}-{$job['game_time']}";
+            // An imported job must not use up the match of an equal job the plugin recorded later.
+            if ($imported->has($id)) {
+                continue;
+            }
             $key = self::key($job);
             if (($recorded[$key] ?? 0) > 0) {
                 $recorded[$key]--;
 
                 continue;
             }
-            // Two jobs of one kind are never delivered in the same game minute.
-            $id = "save-{$job['kind']}-{$job['game_time']}";
-            if (! $imported->has($id) && ! isset($new[$id])) {
+            if (! isset($new[$id])) {
                 $new[$id] = [
                     ...$job,
                     'user_id' => $user->id, 'game' => $game->value, 'id' => $id, 'source' => 'save',

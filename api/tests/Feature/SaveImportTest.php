@@ -125,6 +125,22 @@ class SaveImportTest extends TestCase
         $this->assertSame(3, DB::table('game_jobs')->count());
     }
 
+    public function test_an_imported_job_does_not_use_up_the_match_of_a_later_plugin_job(): void
+    {
+        $this->upload(self::SAVE)->assertOk()->assertJsonPath('imported', 3);
+        // The plugin recorded an equal job (route, cargo, revenue) delivered later, also in the save.
+        GameDataTest::job($this->user, '1794897126', 401, ['src_company' => 'tradeaux', 'src_city' => 'prague', 'dst_company' => 'posped', 'dst_city' => 'brno', 'cargo' => 'apples', 'revenue' => 5000]);
+        $later = str_replace("}\n}\n", "}\ndelivery_log_entry : _nameless.5 {\n params: 24\n params[0]: 400\n params[1]: \"company.volatile.tradeaux.prague\"\n params[2]: \"company.volatile.posped.brno\"\n params[3]: cargo.apples\n params[5]: 5000\n}\n}\n", self::SAVE);
+
+        $this->upload($later)->assertOk()->assertJsonPath('imported', 0);
+        $this->assertSame(['save-car-300', 'save-truck-100', 'save-truck-200'], DB::table('game_jobs')->where('source', 'save')->orderBy('id')->pluck('id')->all());
+    }
+
+    public function test_reads_windows_line_endings(): void
+    {
+        $this->upload(str_replace("\n", "\r\n", self::SAVE))->assertOk()->assertJsonPath('imported', 3)->assertJsonPath('depots', 2);
+    }
+
     public function test_waits_for_the_job_computation_before_matching(): void
     {
         $this->mock(JobComputation::class)->shouldReceive('run')->once()
