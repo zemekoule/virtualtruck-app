@@ -6,6 +6,7 @@ Aplikace virtuální spedice [virtualtruck](https://virtualtruck.online) pro Ame
 
 - `api/` – Laravel s MariaDB: přihlášení, příjem dat z pluginu, výpočet zakázek a tankování.
 - `web/` – stránka (Vite + React + TS), čte z API po přihlášení.
+- `docs/` – co víme o savu, datech pluginu, mapě a jménech z archivů her.
 - `names/<hra>/` – jména firem, měst a nákladů, pumpy a ceny paliva vytažené z archivů her.
 - `tools/` – vytažení jmen z archivů her a nástroje pro mapu (dlaždice z instalace hry), `tools/trucksim-maps` je submodul s parserem a stylem mapy.
 
