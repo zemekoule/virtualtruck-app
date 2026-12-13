@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useParams } from 'react-router';
 import { currentUser, loadGame, logout, Unauthenticated, type User } from './api';
 import { AuthContext, useAuth } from './auth';
@@ -32,12 +32,19 @@ function GameLayout() {
 	const game = useParams().game as GameId;
 	const auth = useAuth();
 	const [state, setState] = useState<{ game: GameId; data?: GameData; error?: string }>({ game });
+	// A reload of a game the user has left since (e.g. after a save import) must not replace the shown one.
+	const shown = useRef(game);
+	useEffect(() => {
+		shown.current = game;
+	}, [game]);
 	const load = useCallback((fresh: boolean) => {
 		if (fresh || !cache.has(game)) cache.set(game, loadGame(game));
-		cache.get(game)!.then(data => setState({ game, data }), (e: Error) => {
+		cache.get(game)!.then(data => {
+			if (shown.current === game) setState({ game, data });
+		}, (e: Error) => {
 			cache.delete(game);
 			if (e instanceof Unauthenticated) return auth.logout();
-			setState({ game, error: e.message });
+			if (shown.current === game) setState({ game, error: e.message });
 		});
 	}, [game, auth]);
 	useEffect(() => load(false), [load]);

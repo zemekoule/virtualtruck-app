@@ -86,6 +86,10 @@ Ručně (`--fresh` spočítá zakázky znovu ze všech událostí, např. po ru�
 docker compose run --rm api php artisan jobs:compute [--fresh]
 ```
 
+### Import ze savu
+
+Zakázky, které plugin nezaznamenal (např. z doby před pluginem), a depa jsou jen v savu. `POST /api/games/<hra>/save` s `game.sii` v poli `save` (formulář v Nastavení stránky) je doplní: zakázku, kterou už zaznamenal plugin (stejná trasa, náklad a výdělek), přeskočí, dřív importované nechá a depa přidá. Save čte nástroj `decrypt_truck` (crate [decrypt_truck](https://crates.io/crates/decrypt_truck), v obrazu `docker/php/Dockerfile` i `Dockerfile.prod`), zašifrovaný, binární (`g_save_format "0"`) i textový. Nečitelný soubor odmítne s `422`.
+
 ### Čtení dat
 
 Přihlášený uživatel čte jen svoje data:

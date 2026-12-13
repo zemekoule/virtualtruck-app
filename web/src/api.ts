@@ -17,10 +17,11 @@ async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
 	const xsrf = xsrfToken();
 	const response = await fetch(`/api/${path}`, {
 		...options,
-		headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(xsrf ? { 'X-XSRF-TOKEN': xsrf } : {}), ...options.headers },
+		headers: { Accept: 'application/json', ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(xsrf ? { 'X-XSRF-TOKEN': xsrf } : {}), ...options.headers },
 	});
 	if (response.status === 401) throw new Unauthenticated();
 	if (response.status === 429) throw new Error('Příliš mnoho pokusů, zkus to znovu za minutu.');
+	if (response.status === 413) throw new Error('Soubor je příliš velký.');
 	const text = await response.text();
 	if (!response.ok) throw new Error([409, 422].includes(response.status) ? validationMessage(text) : `${response.status} ${text}`);
 	return text ? JSON.parse(text) : (null as T);
@@ -123,6 +124,14 @@ export const acceptBusDistanceChallenge = (id: string) =>
 	api(`games/eut2/bus-distance-challenges/${id}/accept`, { method: 'PUT' });
 export const advanceBusDistanceChallenge = (id: string, level: number) =>
 	api(`games/eut2/bus-distance-challenges/${id}/level`, { method: 'PUT', body: JSON.stringify({ level }) });
+
+export type SaveImportResult = { imported: number; imported_before: number; plugin_not_in_save: number; depots: number };
+
+export const importSave = (game: GameId, file: File) => {
+	const body = new FormData();
+	body.append('save', file);
+	return api<SaveImportResult>(`games/${game}/save`, { method: 'POST', body });
+};
 
 export const latestTracePoint = async (game: GameId) => (await api<{ point: TracePoint | null }>(`games/${game}/position`)).point;
 
