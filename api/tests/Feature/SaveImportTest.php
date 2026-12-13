@@ -177,6 +177,16 @@ class SaveImportTest extends TestCase
         $this->assertSame(0, DB::table('game_jobs')->count());
     }
 
+    public function test_rejects_a_save_with_an_incomplete_job(): void
+    {
+        $incomplete = str_replace(' params[2]: "company.volatile.posped.brno"'."\n", '', self::SAVE);
+        $this->assertNotSame(self::SAVE, $incomplete);
+
+        $this->upload($incomplete)->assertUnprocessable()
+            ->assertJsonPath('message', 'V savu je neúplná zakázka (delivery_log_entry bez času, odkud nebo kam), save se neimportoval.');
+        $this->assertSame(0, DB::table('game_jobs')->count());
+    }
+
     public function test_a_failing_tool_is_not_reported_as_a_bad_save(): void
     {
         config(['virtualtruck.decrypt_truck' => 'decrypt_truck_missing']);
