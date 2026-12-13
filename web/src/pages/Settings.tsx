@@ -103,10 +103,13 @@ function SaveImport() {
 
 	const submit = (e: FormEvent) => {
 		e.preventDefault();
-		if (!file) return;
+		setResult(undefined);
+		if (!file) {
+			setError('Nejdřív vyber soubor game.sii.');
+			return;
+		}
 		setBusy(true);
 		setError('');
-		setResult(undefined);
 		importSave(game, file).then(r => {
 			setResult(r);
 			reload();
@@ -117,9 +120,12 @@ function SaveImport() {
 		<form className="form" onSubmit={submit}>
 			<p className="muted">Doplní zakázky, které plugin nezaznamenal, a depa této hry. Vyber <code>game.sii</code> z posledního savu, třeba <code>{SAVE_DIRS[game]}</code> (ve Finderu ⌘⇧G). Import jde pustit kdykoli znovu.</p>
 			<label>Save
-				<input type="file" accept=".sii" required onChange={e => setFile(e.target.files?.[0])} disabled={busy} />
+				<input type="file" accept=".sii" onChange={e => {
+					setFile(e.target.files?.[0]);
+					setError('');
+				}} disabled={busy} />
 			</label>
-			<button type="submit" className="link-button" disabled={busy || !file}>{busy ? 'Importuji…' : 'Importovat'}</button>
+			<button type="submit" className="link-button" disabled={busy}>{busy ? 'Importuji…' : 'Importovat'}</button>
 			{error && <p className="bad">{error}</p>}
 			{result && <p className="muted">Přidáno {result.imported} zakázek (dřív importovaných {result.imported_before}), v savu je {result.depots} dep.</p>}
 		</form>
