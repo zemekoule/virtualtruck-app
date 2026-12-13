@@ -5,3 +5,5 @@ __pycache__/
 node_modules/
 web/dist/
 web/public/tiles/
+# Left in old clones by the removed page/ (personal save and drive data)
+page/
