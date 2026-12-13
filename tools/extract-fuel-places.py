@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints the fuel pumps from a TruckSim Maps parser output as [x, y, country token, in a player garage], for the fuel prices in build.py."""
+"""Prints the fuel pumps from a TruckSim Maps parser output as [x, y, country token, in a player garage], for the fuel prices of jobs (api/app/Telemetry/TankPrices.php)."""
 
 import json
 import math

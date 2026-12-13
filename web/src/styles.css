@@ -185,7 +185,7 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 	.page, .topbar { padding-left: 16px; padding-right: 16px; }
 }
 
-/* Timeline chart (ported from page/timeline-chart.js). */
+/* Timeline chart. */
 .tl svg { display: block; overflow: visible; font-family: Inter, system-ui, sans-serif; }
 .tl .seg.empty { fill: var(--blue); }
 .tl .seg.drive { fill: var(--accent); }

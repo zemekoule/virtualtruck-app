@@ -1,13 +1,4 @@
-.PHONY: build sync import-save web tiles
-
-build:
-	python3 page/build.py
-
-sync:
-	python3 page/sync.py
-
-import-save:
-	python3 page/import_save.py
+.PHONY: web tiles
 
 web:
 	docker compose up -d web

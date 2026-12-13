@@ -1,4 +1,4 @@
-// The shape of the jobs build.py computes (page/build.py telemetry_job) and import_save.py adds.
+// The shape of the jobs the API computes from the plugin data (JobBuilder) and imports from a save (SaveImport).
 
 export type GameId = 'ats' | 'eut2';
 export type JobKind = 'truck' | 'car' | 'bus';
@@ -140,7 +140,7 @@ export type GameData = {
 	busDistanceChallenges: BusDistanceChallenge[];
 };
 
-// Found by sync.py in the trace; price per litre in the game's currency, with the own garage discount.
+// Found by the API in the trace; price per litre in the game's currency, with the own garage discount.
 export type Refuel = { wall: string; game_time: number | null; truck: string | null; litres: number; country: string; garage: boolean; price: number };
 
 // One line of data/<game>/trace.jsonl written by the plugin (only the fields the page reads).

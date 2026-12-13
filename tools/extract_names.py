@@ -11,7 +11,13 @@ import sys
 import zlib
 from pathlib import Path
 
-from build import GAMES, names_path
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+STEAM_GAMES_DIR = Path.home() / 'Library/Application Support/Steam/steamapps/common'
+# Keys are the game ids the virtualtruck plugin names its data directories after.
+GAMES = {
+    'ats': {'install_dir': STEAM_GAMES_DIR / 'American Truck Simulator'},
+    'eut2': {'install_dir': STEAM_GAMES_DIR / 'Euro Truck Simulator 2'},
+}
 
 # Cargo from the delivery log without a cargo_data definition in the archives; localization keys picked by hand.
 MISSING_CARGO_KEYS = {
@@ -58,6 +64,10 @@ def country_dlcs(city_countries, city_archives):
     for city, country in city_countries.items():
         dlcs.setdefault(country, set()).add(city_archives[city])
     return {country: sorted(found, key=lambda a: (a != 'def', a)) for country, found in dlcs.items()}
+
+
+def names_path(game, kind):
+    return PROJECT_DIR / 'names' / game / f'{kind}.json'
 
 
 def main():

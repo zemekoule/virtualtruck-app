@@ -7,7 +7,7 @@ import { fmt, minutes, plural, useGame, wallClock } from '../format';
 import { GameMap } from '../GameMap';
 import type { GameId, TracePoint } from '../types';
 
-// The plugin writes a trace point every 5 s and sync.py uploads it every 5 s.
+// The plugin writes a trace point every 5 s.
 const POLL_MS = 5000;
 // Straight-line game units per game minute: 20th percentile of 3 h windows of our traces (2026-11-07), so most drives get at least this far.
 const REACH_PER_MINUTE: Record<GameId, number> = { ats: 44, eut2: 32 };

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Telemetry;
 
-/** Rounding and summing like page/build.py (Python) does, so both compute the same numbers. */
+/** Rounding and summing like Python, so jobs keep the numbers the former Python version computed. */
 final class Numbers
 {
     /** Half to even on the exact binary value, e.g. 2.5 → 2, 2.675 → 2.67 (sprintf rounds this way). */

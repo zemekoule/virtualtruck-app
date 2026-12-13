@@ -8,7 +8,7 @@ use App\Enums\Game;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-/** Jobs the plugin did not record and the depots, from the text of a game.sii (ported from page/import_save.py). */
+/** Jobs the plugin did not record and the depots, from the text of a game.sii. */
 class SaveImport
 {
     /**

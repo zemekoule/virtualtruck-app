@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Telemetry;
 
 /**
- * Port of tank_prices() in page/build.py that goes through new trace points only; unlike it, prices the fuel a vehicle starts with.
+ * Fuel prices in the tanks, going through new trace points only.
  *
  * @phpstan-type State array{tanks: array<string, array{litres: float|int, price: float|int|null}>, prev: array{wall: int, odometer: float|int, game_time: int|null}|null, refuel: array{wall: int, last_wall: int, vehicle: string, litres: float|int}|null}
  */
