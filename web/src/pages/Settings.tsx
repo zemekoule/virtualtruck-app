@@ -90,16 +90,23 @@ export function Settings() {
 
 const GAME_DIRS: Record<GameId, string> = { eut2: 'Euro Truck Simulator 2', ats: 'American Truck Simulator' };
 const PROFILE_KEY = 'virtualtruck.saveProfile';
+const STEAM_KEY = 'virtualtruck.saveProfileSteam';
 
 // The game names the profile folder after the profile name in hexadecimal UTF-8 bytes (andros → 616E64726F73).
 const profileFolder = (name: string) => [...new TextEncoder().encode(name)].map(b => b.toString(16).padStart(2, '0').toUpperCase()).join('');
 
-function readProfile() {
+function read(key: string) {
 	try {
-		return localStorage.getItem(PROFILE_KEY) ?? '';
+		return localStorage.getItem(key) ?? '';
 	} catch {
 		return '';
 	}
+}
+
+function store(key: string, value: string) {
+	try {
+		localStorage.setItem(key, value);
+	} catch { /* then it lasts only until reload */ }
 }
 
 function SaveImport() {
@@ -109,16 +116,21 @@ function SaveImport() {
 	const [busy, setBusy] = useState(false);
 	const [result, setResult] = useState<SaveImportResult>();
 	const [error, setError] = useState('');
-	const [profile, setProfile] = useState(readProfile);
+	const [profile, setProfile] = useState(() => read(PROFILE_KEY));
+	// With Steam Cloud on, the game keeps the profile in steam_profiles instead.
+	const [steam, setSteam] = useState(() => read(STEAM_KEY) === '1');
 	const [copied, setCopied] = useState(false);
-	const path = `~/Library/Application Support/${GAME_DIRS[game]}/profiles/${profile.trim() ? profileFolder(profile.trim()) : '<profil>'}/save/autosave/game.sii`;
+	const path = `~/Library/Application Support/${GAME_DIRS[game]}/${steam ? 'steam_profiles' : 'profiles'}/${profile.trim() ? profileFolder(profile.trim()) : '<profil>'}/save/autosave/game.sii`;
 
 	const changeProfile = (value: string) => {
 		setProfile(value);
 		setCopied(false);
-		try {
-			localStorage.setItem(PROFILE_KEY, value);
-		} catch { /* the name then lasts only until reload */ }
+		store(PROFILE_KEY, value);
+	};
+	const changeSteam = (value: boolean) => {
+		setSteam(value);
+		setCopied(false);
+		store(STEAM_KEY, value ? '1' : '');
 	};
 	const copy = () => {
 		if (!profile.trim()) {
@@ -149,6 +161,10 @@ function SaveImport() {
 			<p className="muted">Doplní zakázky, které plugin nezaznamenal, a depa této hry. Import jde pustit kdykoli znovu.</p>
 			<label>Jméno profilu ve hře
 				<input value={profile} onChange={e => changeProfile(e.target.value)} placeholder="např. andros" disabled={busy} />
+			</label>
+			<label className="check">
+				<input type="checkbox" checked={steam} onChange={e => changeSteam(e.target.checked)} disabled={busy} />
+				<span>Profil synchronizovaný přes Steam Cloud (složka <code>steam_profiles</code>)</span>
 			</label>
 			<p className="muted">Cesta k poslednímu automatickému savu (ostatní savy jsou ve vedlejších složkách <code>save/</code>). Zkopíruj ji, ve výběru souboru stiskni ⌘⇧G, vlož ji a potvrď.</p>
 			<pre className="config path">{path}</pre>

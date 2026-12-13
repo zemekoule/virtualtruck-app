@@ -29,8 +29,11 @@ class SaveImport
             ->union($rows('drives')->whereNotNull('truck_name')->pluck('truck_name', 'truck'));
 
         $sii = str_replace("\r\n", "\n", $sii);
+        $jobs = [...self::jobs($sii), ...self::carJobs($sii)];
+        $depots = self::depots($sii);
+        self::checkGame($game, [...array_column($depots, 'city'), ...array_column($jobs, 'src_city'), ...array_column($jobs, 'dst_city')]);
         $candidates = [];
-        foreach ([...self::jobs($sii), ...self::carJobs($sii)] as $job) {
+        foreach ($jobs as $job) {
             // Two jobs of one kind are never delivered in the same game minute.
             $id = "save-{$job['kind']}-{$job['game_time']}";
             // An imported job must not use up the match of an equal job the plugin recorded later.
@@ -63,32 +66,34 @@ class SaveImport
                 ];
             }
         }
-        $depots = self::depots($sii);
-        self::checkGame($game, $depots);
         $depots = array_map(fn (array $d) => ['user_id' => $user->id, 'game' => $game->value, ...$d], $depots);
 
-        DB::transaction(function () use ($new, $depots) {
+        // A concurrent import may have added some of them already.
+        $added = DB::transaction(function () use ($new, $depots) {
+            $added = 0;
             foreach (array_chunk(array_values($new), 500) as $chunk) {
-                DB::table('game_jobs')->insertOrIgnore($chunk);
+                $added += DB::table('game_jobs')->insertOrIgnore($chunk);
             }
             foreach (array_chunk($depots, 500) as $chunk) {
                 DB::table('depots')->insertOrIgnore($chunk);
             }
+
+            return $added;
         });
 
-        return ['imported' => count($new), 'imported_before' => $imported->count(), 'plugin_not_in_save' => array_sum(array_map('count', $recorded)) - $matched, 'depots' => count($depots)];
+        return ['imported' => $added, 'imported_before' => $imported->count(), 'plugin_not_in_save' => array_sum(array_map('count', $recorded)) - $matched, 'depots' => count($depots)];
     }
 
     /**
      * A save of the other game would end up in this one for good; mods add only a few cities.
      *
-     * @param  list<array{city: string, company: string}>  $depots
+     * @param  list<string>  $cities  of the depots and jobs in the save
      */
-    private static function checkGame(Game $game, array $depots): void
+    private static function checkGame(Game $game, array $cities): void
     {
         $path = config()->string('virtualtruck.names_dir')."/{$game->value}/cities.json";
         $known = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-        $cities = array_unique(array_column($depots, 'city'));
+        $cities = array_unique(array_filter($cities, fn (string $c) => $c !== ''));
         $unknown = is_array($known) ? count(array_filter($cities, fn (string $c) => ! array_key_exists($c, $known))) : count($cities);
         if ($unknown * 2 > count($cities)) {
             $name = $game === Game::Eut2 ? 'Euro Truck Simulator 2' : 'American Truck Simulator';

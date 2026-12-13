@@ -168,6 +168,15 @@ class SaveImportTest extends TestCase
         $this->assertSame(0, DB::table('depots')->count());
     }
 
+    public function test_rejects_jobs_of_the_other_game_in_a_save_without_depots(): void
+    {
+        $jobsOnly = preg_replace('/^company : .*?^}\n/ms', '', self::SAVE);
+        $this->assertStringNotContainsString('company : ', (string) $jobsOnly);
+
+        $this->upload((string) $jobsOnly, 'ats')->assertUnprocessable();
+        $this->assertSame(0, DB::table('game_jobs')->count());
+    }
+
     public function test_a_failing_tool_is_not_reported_as_a_bad_save(): void
     {
         config(['virtualtruck.decrypt_truck' => 'decrypt_truck_missing']);
