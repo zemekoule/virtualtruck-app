@@ -94,7 +94,11 @@ a přepočítává odvozená data všech uživatelů a her. Nespouštěj jej př
   klíče nebo má `distance.km` hodnotu `null`, výsledkem je nula.
   U ostatních stavů je `km` vždy `null`. Ujetou vzdálenost
   `telemetry.trace.driven_km` počítá `JobBuilder` zvlášť z rozdílů hodnot
-  `odometer` mezi body stopy. Bez bodů je celé `telemetry.trace` rovno `null`.
+  `odometer` mezi body stopy. `withKm` vynechá body během pozastavení
+  i rozdíl přes pauzu zakázky. Při návratu herního času po načtení savu
+  odstraní pozdější body a vrátí součet k poslednímu ponechanému bodu.
+  Výměnu vozu během zakázky výpočet zvlášť neošetřuje. Bez bodů je
+  celé `telemetry.trace` rovno `null`.
 - Telemetrická pole podkládej SDK. Nedoplňuj údaje založené na neověřených
   předpokladech, třeba den v týdnu z `game.time`. Odvozené metriky dokumentuj
   jako výpočty. `wall` ukládej v UTC, `game_time` jsou herní minuty.
@@ -125,9 +129,10 @@ a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtual
 - Pro párování s dokončenou zakázkou použij druh, firmy, města, výdělek,
   náklad u kamionu a nejbližší herní čas. Importované ID obsahuje druh a čas.
   Zachovej dříve importované řádky a otestuj i pozdější příchod telemetrie.
-- Spárovanou zakázku import přeskočí. U ATS ověř zvlášť, zda se hodnocení
-  auta ze savu skutečně doplní k řádku pluginu. `Jobs.tsx` a detail vyžadují
-  telemetrii, přehled počítá i doručené zakázky pouze ze savu.
+- Spárovanou zakázku import přeskočí. U osobní dopravy v ATS se proto
+  hodnocení a spokojenost zákazníka ze savu ke spárované zakázce z pluginu
+  nepřenesou, přestože je text v `Jobs.tsx` slibuje. Seznam v `Jobs.tsx`
+  a detail vyžadují telemetrii. Přehled počítá i doručené zakázky pouze ze savu.
 
 ## Rozdíly her a web
 
@@ -150,8 +155,11 @@ a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtual
   V souhrnu server převádí rychlost z m/s na km/h.
 - České UI ověř v obou [tématech](web/src/themes/index.ts). Výchozí `classic`
   i světlý `journal` nyní používají `ClassicShell`. Volba je v `users.theme`,
-  CSS omez pomocí `data-theme`. Ocenění navrhuj hravě a ilustrovaně jako pas
-  s razítky. Nové sbírky přidávej jen po samostatném rozhodnutí.
+  CSS omez pomocí `data-theme`.
+- Hráče mají bavit hlavně ocenění a sbírky. Přehledy jízd jsou jen nástroj.
+  Ocenění navrhuj hravě v duchu ilustrovaného pasu s razítky. Vyhni se u nich
+  tabulkám a technickým grafům. Každé další ocenění i nová sbírka vyžadují
+  samostatné rozhodnutí uživatele. Nepřidávej je do zásoby.
 
 ## Herní data a mapa
 
@@ -166,7 +174,8 @@ a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtual
   neaplikuj patch dvakrát a negeneruj v submodulu instrukce. Ověř i úpravy
   parseru. [Vite](web/vite.config.ts) používá aliasy a deduplikaci knihoven.
   [Typové deklarace](web/src/trucksim-maps.d.ts) pokrývají používané rozhraní.
-  TypeScript webu nekontroluje celý zdroj submodulu.
+  TypeScript webu nekontroluje celý zdroj submodulu. Při kontrole přímo
+  v klonu submodulu by nenašel závislosti instalované ve `web/node_modules`.
 - `make tiles` spouští [generování pro obě hry](tools/make-tiles.sh).
   Vyžaduje nvm s Node 24, tippecanoe, lokální parser, generátor a instalace her.
   Neměň výchozí Node. Nepoužívej `npx generator`, může stáhnout jiný balík.
@@ -223,8 +232,10 @@ Tento postup platí i pro změny dokumentace.
 4. Nejdřív commit, potom samostatně kontrola změn a bezpečnosti. Před každým
    PR použij `/code-review` a `/security-review`, jsou-li dostupné. Jinak proveď
    obě kontroly ručně a uveď omezení. Ověř nálezy a ukaž je s opravami a návrhem PR.
-5. Ověř vzdálený repozitář a rozsah souhlasu. Odešli jen pracovní větev.
-   Otevři PR do `main` nebo aktualizuj stávající PR úkolu. Při neúspěchu
+5. Ověř vzdálený repozitář. Push, otevření i aktualizaci PR proveď jen
+   s výslovným souhlasem uživatele pro danou akci, repozitář a větev.
+   Odešli jen pracovní větev. Pokud už pro úkol existuje PR do `main`,
+   aktualizuj ho. Jinak otevři nový PR do `main`. Při neúspěchu
    zachovej práci a popiš přesný stav. Ověř obě větve, seznam souborů a kontroly.
 6. Tělo PR piš česky. Shrň účel, změny, provedené i vynechané kontroly,
    dopady na ETS2, ATS a další projekty a případné pořadí souvisejících PR.
