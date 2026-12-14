@@ -1,5 +1,3 @@
-<!-- AGENTS-GENERATED-START -->
-
 # VirtualTruck App
 
 Web a API pro jízdy v Euro Truck Simulator 2 (ETS2) a American Truck Simulator
@@ -21,37 +19,20 @@ Při změně kontraktu uveď požadavky na plugin, i když jeho klon nemáš k d
 | Číselníky a mapa | [Jména](docs/names.md), [mapa](docs/map.md), `names/`, `tools/` |
 | Schéma, kontroly a nasazení | `api/database/migrations/`, `api/tests/Feature/`, `.github/workflows/` |
 
-## Vývoj a rychlá kontrola
+## Vývoj a bezpečné testování
 
-Používej Docker Compose z kořene repozitáře. [Compose](compose.yaml)
-spouští PHP 8.5 s Laravel 13, MariaDB 11.4 a web v Node 24.
-Závislosti určují `api/composer.lock` a `web/package-lock.json`.
-Při prvním nastavení dodrž pořadí v části „Lokální vývoj“ v README.
-Nejdřív ověř submodul a patch, místní konfiguraci a cílovou databázi.
-Nečti ani nezveřejňuj tajné hodnoty. Nepřepisuj existující konfiguraci.
+Postup instalace a příkazy jsou v [README](README.md), kontroly PR
+v [CI](.github/workflows/ci.yml). Příkazy Compose spouštěj z kořene aplikace.
 
-| Příkaz z kořene aplikace | Kdy jej použít |
-| --- | --- |
-| `docker compose run --rm api composer install` | Připravené lokální prostředí, instalace PHP závislostí |
-| `docker compose run --rm web npm ci` | Při prvním vývoji a po změně lockfilu v kontejneru webu |
-| `docker compose up -d` | Spuštění připravené sestavy |
-| `docker compose run --rm api php artisan test` | PHPUnit, pro testy importu je v obrazu CLI `decrypt_truck` |
-| `docker compose run --rm api vendor/bin/pint --test` | Formát PHP bez oprav |
-| `docker compose run --rm api vendor/bin/phpstan analyse --memory-limit=1G` | Larastan na úrovni max |
-| `docker compose run --rm api composer audit` | Síťová kontrola PHP závislostí |
-| `docker compose run --rm web npx tsc` | Typy webu po instalaci lokálních závislostí |
-| `docker compose run --rm web npm run build` | TypeScript a Vite s připraveným mapovým submodulem |
-
-Pro session otevři `http://localhost:5180`. Vite posílá `/api` na službu API.
-Samostatné API je na portu 8100. Build ověř v kontejneru `web`, který má
-vlastní závislosti pro Linux. Hostitelská verze MapLibre se může lišit.
-
-[CI](.github/workflows/ci.yml) na PR, na `main` a každý týden testuje API
-na MariaDB. [PHPUnit](api/phpunit.xml) lokálně přednastavuje SQLite v paměti.
-Při změně SQL ověř MariaDB. CI webu používá `npm ci`, `npm audit --omit=dev --audit-level=high`,
-`npx tsc`, aplikaci patche a `npx vite build` v `web/`. Samostatný testovací
-ani lint skript webu v [package.json](web/package.json) není. U změn UI
-doplň kontrolu dotčených obrazovek v obou hrách.
+- [PHPUnit](api/phpunit.xml) lokálně přednastavuje SQLite v paměti
+  (`:memory:`). Před testy ověř skutečné připojení. **Nikdy netestuj nad
+  vývojovou databází `virtualtruck`.** `RefreshDatabase` může smazat data
+  z pluginu. MariaDB ověřuje CI na PR v samostatné databázi.
+- Typy i build webu ověř v kontejneru `web`. [Compose](compose.yaml)
+  používá svazek `web_node_modules`. Na hostiteli se mohou verze závislostí
+  včetně MapLibre lišit. Před buildem ověř submodul a patch.
+- Při průzkumu nespouštěj `jobs:compute --fresh`. Odstraňuje a přepočítává
+  odvozená data všech uživatelů a her.
 
 ## API a databáze
 
@@ -64,11 +45,9 @@ doplň kontrolu dotčených obrazovek v obou hrách.
 - `GET /api/ingest/{game}/{file}` vrací `last_seq`. POST přijímá JSON
   s `seq` prvního řádku od jedničky a seznamem `lines` o nejvýše 1 000 položkách.
   Pořadí je samostatné pro uživatele, hru a každý ze souborů `events` a `trace`.
-- `wall` je celé číslo v sekundách. Událost vyžaduje `type`. Validace v `RawData`
-  připouští chybějící klíč `game_time` i hodnotu `null`. `JobBuilder` a `TankPrices`
-  ale čtou klíč přímo z uloženého JSON. Při testování výpočtů ověř oba případy
+- Pro události i stopu otestuj chybějící `game_time` a explicitní `null`
   zvlášť. Zachovej výjimky pro prázdné řetězce a mezery
-  v [bootstrapu](api/bootstrap/app.php). Validace obálky neověřuje veškeré atributy SDK.
+  v [bootstrapu](api/bootstrap/app.php).
 - Shodný překryv se přeskočí. Mezera nebo rozdílný řádek pod stejným číslem
   vrací 409 a `last_seq`. Ověř opakování po ztrátě odpovědi. Neopravuj
   nesoulad mazáním historie. Ruční `ingest:import` načítá úplné řádky od
@@ -79,26 +58,12 @@ doplň kontrolu dotčených obrazovek v obou hrách.
 
 ## Výpočet jízdy a času
 
-Po uložení dávky odloží `IngestController` výpočet až za odpověď.
-`JobComputation::run` zamyká uživatele a hru a zpracovává přírůstky.
-Zachovej návaznost `job_state`, `tank_state` a sekvencí v `job_computations`.
-Události předbíhající stopu se znovu zpracují. Porovnej výsledek po dávkách
-s výpočtem nad celým syntetickým vstupem. `jobs:compute --fresh` odstraňuje
-a přepočítává odvozená data všech uživatelů a her. Nespouštěj jej při průzkumu.
-
-- `JobBuilder::jobs` spojuje konfigurace a koncové události. Zachovej
-  podporu starších záznamů bez ID, přerušení WoT, rozjeté jízdy i jízdy
-  mimo zakázky.
-- Pro stav `delivered` počítá `computeJob` zaokrouhlené `km` z `distance.km`.
-  Jen když tento klíč chybí, použije `planned_distance.km`. Pokud chybí oba
-  klíče nebo má `distance.km` hodnotu `null`, výsledkem je nula.
-  U ostatních stavů je `km` vždy `null`. Ujetou vzdálenost
-  `telemetry.trace.driven_km` počítá `JobBuilder` zvlášť z rozdílů hodnot
-  `odometer` mezi body stopy. `withKm` vynechá body během pozastavení
-  i rozdíl přes pauzu zakázky. Při návratu herního času po načtení savu
-  odstraní pozdější body a vrátí součet k poslednímu ponechanému bodu.
-  Výměnu vozu během zakázky výpočet zvlášť neošetřuje. Bez bodů je
-  celé `telemetry.trace` rovno `null`.
+- Při změně `JobComputation::run` zachovej zámek pro uživatele a hru,
+  návaznost sekvencí, `job_state` a `tank_state`. Porovnej výpočet po dávkách
+  s celým syntetickým vstupem, včetně pozdní stopy a starších řádků bez ID.
+- V `JobBuilder::computeJob` a `withKm` rozliš `km` zakázky od
+  `telemetry.trace.driven_km`. V [JobComputationTest](api/tests/Feature/JobComputationTest.php)
+  ověř chybějící vzdálenost, pozastavení WoT, návrat času i jízdu mimo zakázku.
 - Telemetrická pole podkládej SDK. Nedoplňuj údaje založené na neověřených
   předpokladech, třeba den v týdnu z `game.time`. Odvozené metriky dokumentuj
   jako výpočty. `wall` ukládej v UTC, `game_time` jsou herní minuty.
@@ -106,13 +71,11 @@ a přepočítává odvozená data všech uživatelů a her. Nespouštěj jej př
 - `TankPrices::add` odhaduje tankování z nárůstu paliva, tachometru, času
   a polohy vůči čerpadlu. Ověř rozdělení tankování mezi dávky, ceny v garáži,
   chybějící definice a skok času po načtení savu.
-- Pro autobus pochází konečná spokojenost z `bus_job.completed` →
-  `passenger.satisfaction` → `telemetry.bus.satisfaction`. Kanál průběžného
-  průměru v SDK 1.17 plugin 3.1.0 neodebírá. [Pravidla spokojenosti](docs/bus-satisfaction.md)
-  jsou z definic hry. Neodhaduj z nich chybějící telemetrii.
-- Od pluginu 3.1.0 existuje `bus_job.cancelled`. Ruční zrušení platí
-  pro rozpracované či pozastavené autobusy a WoT, včetně starších dat.
-  Ověř `CancellationController` a `canCancelByHand` společně.
+- Průběžnou spokojenost cestujících plugin zatím neposílá.
+  Ověř [SDK pluginu](https://github.com/zemekoule/virtualtruck-plugin/blob/main/SDK.md)
+  a [pravidla spokojenosti](docs/bus-satisfaction.md). Chybějící údaje neodhaduj.
+- Ruční zrušení autobusové zakázky a WoT ověř v `CancellationController`
+  a `canCancelByHand`, včetně starších dat a `bus_job.cancelled`.
 
 ## Import savu přes Nastavení
 
@@ -122,17 +85,10 @@ a přepočítává odvozená data všech uživatelů a her. Nespouštěj jej př
 souboru (422). Při změně dekodéru porovnej verze v CI a obou Dockerfile
 a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtualtruck-planner).
 
-- [SaveImport](api/app/Save/SaveImport.php) čte `delivery_log_entry`,
-  `car_job_log_entry` a depa. Autobusový deník zatím vynechává.
-  `checkGame` odmítne většinu neznámých měst. Prázdný seznam ani shoda
-  přesně poloviny jednoznačně hru nepotvrzují.
-- Pro párování s dokončenou zakázkou použij druh, firmy, města, výdělek,
-  náklad u kamionu a nejbližší herní čas. Importované ID obsahuje druh a čas.
-  Zachovej dříve importované řádky a otestuj i pozdější příchod telemetrie.
-- Spárovanou zakázku import přeskočí. U osobní dopravy v ATS se proto
-  hodnocení a spokojenost zákazníka ze savu ke spárované zakázce z pluginu
-  nepřenesou, přestože je text v `Jobs.tsx` slibuje. Seznam v `Jobs.tsx`
-  a detail vyžadují telemetrii. Přehled počítá i doručené zakázky pouze ze savu.
+Při změně [SaveImport](api/app/Save/SaveImport.php) ověř `key` a `checkGame`
+v [SaveImportTest](api/tests/Feature/SaveImportTest.php). Zahrň opakovaný import,
+obě pořadí příchodu savu a telemetrie, podobné zakázky a hodnocení aut v ATS.
+Zachovej dříve importované řádky. Porovnej seznam, detail a přehled zakázek.
 
 ## Rozdíly her a web
 
@@ -158,8 +114,8 @@ a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtual
   CSS omez pomocí `data-theme`.
 - Hráče mají bavit hlavně ocenění a sbírky. Přehledy jízd jsou jen nástroj.
   Ocenění navrhuj hravě v duchu ilustrovaného pasu s razítky. Vyhni se u nich
-  tabulkám a technickým grafům. Každé další ocenění i nová sbírka vyžadují
-  samostatné rozhodnutí uživatele. Nepřidávej je do zásoby.
+  tabulkám a technickým grafům. Každé další ocenění vyžaduje samostatné
+  rozhodnutí uživatele. Nepřidávej ocenění do zásoby.
 
 ## Herní data a mapa
 
@@ -171,7 +127,7 @@ a kompatibilitu s knihovnou v [plánovači](https://github.com/zemekoule/virtual
   města mají vlastní seznamy mimo tento generátor.
 - `tools/trucksim-maps` je cizí GPL-3.0 submodul. Ověř revizi a porovnej
   lokální změny s [patchem](tools/trucksim-maps.patch). Nezahazuj změny,
-  neaplikuj patch dvakrát a negeneruj v submodulu instrukce. Ověř i úpravy
+  neaplikuj patch dvakrát a submodul bez pokynu neupravuj. Ověř i úpravy
   parseru. [Vite](web/vite.config.ts) používá aliasy a deduplikaci knihoven.
   [Typové deklarace](web/src/trucksim-maps.d.ts) pokrývají používané rozhraní.
   TypeScript webu nekontroluje celý zdroj submodulu. Při kontrole přímo
@@ -201,49 +157,14 @@ a API jedním obrazem a dlaždice připojuje zvlášť pouze pro čtení.
 Návrat k předchozímu obrazu nevrací databázi. Zajisti kompatibilitu nového
 schématu i s předchozí verzí aplikace, rušení sloupců rozděl do více vydání.
 
-## Postup při změně
-
-- Před významnou změnou navrhni plán. Zjisti, kdo data vytváří a kdo je čte.
-  Zachovej kompatibilitu se staršími daty, případné výjimky prober předem.
-- U společného kódu ověř ETS2 i ATS. U specializované funkce prověř i to,
-  co se stane při použití s druhou hrou. Neodvozuj podporu z názvu souboru.
-- Rozliš implementaci, pozorování ve hře a hypotézu. Ověřená pozorování
-  zaznamenej s hrou, verzí a rozsahem ověření do příslušné dokumentace.
-- Měň jen soubory úkolu. Bez výslovného zadání neupravuj další repozitáře.
-  Chybí-li související projekt, uveď, co v něm zbývá zkontrolovat.
-- Proveď relevantní kontroly a aktualizuj dotčenou dokumentaci. V závěru
-  odděl provedené testy od doporučených a shrň dopady na obě hry i další projekty.
-
 ## Git a pull requesty
 
-Tento postup platí i pro změny dokumentace.
-
-1. Před prvním zápisem ověř kořen a stav repozitáře, příslušnost souborů,
-   cílovou větev `main` a aktuální vzdálenou revizi. Zachovej cizí změny.
-   Vytvoř samostatnou pracovní větev z aktuálního `main` nebo ověř existující
-   větev téhož úkolu. Pokud to bezpečně nejde, v tomto repozitáři nezapisuj.
-2. Nikdy nezapisuj přímo do cílové větve. Chráněná `main` vyžaduje PR i pro
-   správce a při 0 požadovaných schváleních. Neobcházej ani nevypínej ochranu.
-   Přímý push do `main`, smazání `main`, force push a přepis historie jsou zakázané.
-3. Každý dotčený repozitář má vlastní větev, commity a PR. Po kontrolách
-   projdi rozdíl včetně nových souborů a přidej jmenovitě jen schválené cesty.
-   Vynech vnořené repozitáře, lokální data a tajné údaje. Ověř identitu autora.
-   Commity i název PR piš anglicky podle Conventional Commits.
-4. Nejdřív commit, potom samostatně kontrola změn a bezpečnosti. Před každým
-   PR použij `/code-review` a `/security-review`, jsou-li dostupné. Jinak proveď
-   obě kontroly ručně a uveď omezení. Ověř nálezy a ukaž je s opravami a návrhem PR.
-5. Ověř vzdálený repozitář. Push, otevření i aktualizaci PR proveď jen
-   s výslovným souhlasem uživatele pro danou akci, repozitář a větev.
-   Odešli jen pracovní větev. Pokud už pro úkol existuje PR do `main`,
-   aktualizuj ho. Jinak otevři nový PR do `main`. Při neúspěchu
-   zachovej práci a popiš přesný stav. Ověř obě větve, seznam souborů a kontroly.
-6. Tělo PR piš česky. Shrň účel, změny, provedené i vynechané kontroly,
-   dopady na ETS2, ATS a další projekty a případné pořadí souvisejících PR.
-   Do veřejných PR nevkládej soukromé odkazy ani interní údaje.
-7. Připrav předání pro nezávislý audit před sloučením. Nezapínej automatické
-   sloučení. Samotné schválení práce ani nulový počet recenzí neopravňují ke sloučení.
-   Teprve na výslovný pokyn ke konkrétnímu PR znovu ověř cíl a kontroly
-   a použij výhradně **Squash and merge**. GitHub po sloučení automaticky
-   smaže vzdálenou pracovní větev. Lokální větev bez pokynu nemaž.
-
-<!-- AGENTS-GENERATED-END -->
+- Ověř stav a aktuální `main`. Pracuj na samostatné větvi. Do chráněné
+  `main` patří změny včetně dokumentace jen přes PR, i pro správce.
+  Neobcházej ochranu, nepoužívej force push, nepřepisuj historii a nemaž `main`.
+- Commity a název PR piš anglicky podle Conventional Commits, tělo PR česky.
+  Zahrň jen soubory úkolu. Chraň místní data a soukromé údaje.
+- Push pracovní větve, otevření či aktualizaci PR, sloučení a vytvoření
+  značky proveď jen na výslovný pokyn pro danou akci a cíl. Nezapínej
+  automatické sloučení. Před sloučením ověř cíl a kontroly konkrétního PR.
+  Použij jen **Squash and merge**.
