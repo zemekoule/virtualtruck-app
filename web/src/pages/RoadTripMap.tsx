@@ -1,13 +1,14 @@
 import { fromAtsCoordsToWgs84 } from '@truckermudgeon/map/projections';
 import type { FeatureCollection } from 'geojson';
 import { useMemo, useState } from 'react';
-import { Layer, Source } from 'react-map-gl/maplibre';
+import { Layer, Marker, Source } from 'react-map-gl/maplibre';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { fmt, plural, useGame, wallClock } from '../format';
 import { GameMap } from '../GameMap';
 import { BackIcon } from '../icons';
 import { driveRunning, fines } from '../jobText';
-import { dayText, jumpM, placesOf, placeText, roadTripDays, selectedDays } from '../roadTrip';
+import { placeKind, PlaceList } from '../places';
+import { dayText, jumpM, placesOf, roadTripDays, selectedDays } from '../roadTrip';
 import { useTheme } from '../themes';
 
 const COLORS = ['#f2a93b', '#4f8fe8', '#3fae6b', '#e0604f', '#9d7bea', '#2fa8b5', '#d667a5', '#a9893f'];
@@ -26,12 +27,13 @@ export function RoadTripMap() {
 		return roadTripDays(data.drives).filter(d => wanted.includes(d.id)).map((d, i) => ({ ...d, color: COLORS[i % COLORS.length] }));
 	}, [data.drives, ids]);
 	const routes = useMemo(() => days.flatMap(({ drives, color }) => drives.filter(d => d.telemetry.trace.path.length > 1).map(d => ({ path: d.telemetry.trace.path, color, jumpM: jumpM(d) }))), [days]);
-	const places = useMemo<FeatureCollection>(() => ({
+	const places = useMemo(() => days.flatMap(({ drives, color }) => drives.flatMap(d => (d.places ?? []).flatMap(p => p.x === undefined || p.y === undefined ? [] : [{
+		name: p.name, key: `${d.id} ${p.id} ${p.x} ${p.y}`, color, kind: placeKind(p), lonLat: fromAtsCoordsToWgs84([p.x, p.y]),
+	}]))), [days]);
+	const names = useMemo<FeatureCollection>(() => ({
 		type: 'FeatureCollection',
-		features: days.flatMap(({ drives, color }) => drives.flatMap(d => (d.places ?? []).flatMap(p => p.x === undefined || p.y === undefined ? [] : [{
-			type: 'Feature' as const, properties: { name: placeText(p), color }, geometry: { type: 'Point' as const, coordinates: fromAtsCoordsToWgs84([p.x, p.y]) },
-		}]))),
-	}), [days]);
+		features: places.map(p => ({ type: 'Feature', properties: { name: p.name }, geometry: { type: 'Point', coordinates: p.lonLat } })),
+	}), [places]);
 	const { mapMode } = useTheme();
 	const [padding] = useState(mapPadding);
 	const halo = mapMode === 'dark' ? '#0d1014' : '#ffffff';
@@ -45,10 +47,14 @@ export function RoadTripMap() {
 	return (
 		<div className={`map-page${routes.length ? '' : ' no-map'}`}>
 			{routes.length > 0 && <GameMap key={ids} game={data.game} routes={routes} fitTo={fitTo} padding={padding}>
-				<Source id="places" type="geojson" data={places}>
-					<Layer id="places-dot" type="circle" paint={{ 'circle-radius': 6, 'circle-color': halo, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 3.5 }} />
-					<Layer id="places-name" type="symbol" layout={{ 'text-field': ['get', 'name'], 'text-font': ['Klokantech Noto Sans Bold'], 'text-size': 13, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.9, 'text-justify': 'auto' }} paint={{ 'text-color': mapMode === 'dark' ? '#ffffff' : '#292524', 'text-halo-color': halo, 'text-halo-width': 2 }} />
+				<Source id="places" type="geojson" data={names}>
+					<Layer id="places-name" type="symbol" layout={{ 'text-field': ['get', 'name'], 'text-font': ['Klokantech Noto Sans Bold'], 'text-size': 13, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.5, 'text-justify': 'auto' }} paint={{ 'text-color': mapMode === 'dark' ? '#ffffff' : '#292524', 'text-halo-color': halo, 'text-halo-width': 2 }} />
+					{/* Invisible icons of the markers' size, MapLibre does not keep names off HTML markers. */}
+					<Layer id="places-space" type="symbol" layout={{ 'icon-image': 'viewpoint', 'icon-size': 2, 'icon-padding': 0, 'icon-allow-overlap': true }} paint={{ 'icon-opacity': 0 }} />
 				</Source>
+				{places.map(({ key, color, kind: { name, Icon }, lonLat: [longitude, latitude] }) => (
+					<Marker key={key} longitude={longitude} latitude={latitude}><span className="place-marker" style={{ borderColor: color }} title={name}><Icon /></span></Marker>
+				))}
 			</GameMap>}
 			<aside className="panel">
 				<Link to={`${back}?dny=${ids}`} className="back"><BackIcon />Road trip</Link>
@@ -68,7 +74,7 @@ export function RoadTripMap() {
 									{f.vehicle(d.truck, d.telemetry.plate)} · {f.dist(d.km)} {f.units.distance}
 									{fines(d) > 0 && <span className="bad"> · pokuty {f.money(fines(d))}</span>}
 								</div>
-								{!!d.places?.length && <div className="drive-places">{placesOf([d]).map(placeText).join(', ')}</div>}
+								{!!d.places?.length && <PlaceList places={placesOf([d])} />}
 							</div>
 						))}
 					</section>
