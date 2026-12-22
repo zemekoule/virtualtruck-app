@@ -137,6 +137,55 @@ class GameDataTest extends TestCase
         $this->getJson('/api/games/eut2')->assertOk()->assertJsonMissingPath('drives.0.places');
     }
 
+    /**
+     * @return array<string, array{list<array{0: mixed, 1: mixed, 2?: int}>, list<string>, list<string>, 3?: list<array{int, string}>}> photos with the time of the event when it differs, places of the later and of the earlier drive, events before the photos
+     */
+    public static function atlasPhotos(): array
+    {
+        $name = 'Muzeum Červené řeky';
+
+        return [
+            'between points of the trace' => [[[1503, 'ok_redriver']], [], [$name]],
+            'recorded long after the photo' => [[[1503, 'ok_redriver', 9000]], [], [$name]],
+            'in a pause after the last point' => [[[2003, 'ok_redriver']], [], [$name]],
+            'after the last drive' => [[[3003, 'ok_redriver', 3005]], [$name], []],
+            'after the last drive, recorded later' => [[[3003, 'ok_redriver', 3014]], [], []],
+            'between drives, recorded later' => [[[2003, 'ok_redriver', 9000]], [], []],
+            'after a change of the vehicle' => [[[3003, 'ok_redriver']], [], [], [[3002, 'truck']]],
+            'on a drive in another vehicle' => [[[3009, 'ok_redriver']], [], []],
+            'before the first drive' => [[[999, 'ok_redriver']], [], []],
+            'later than its record' => [[[1503, 'ok_redriver', 1502]], [], []],
+            'again on a later drive' => [[[2500, 'ok_redriver'], [1503, 'ok_redriver']], [$name], [$name]],
+            'without a position' => [[[1503, 'ne_montera']], [], ['Prodejna sportovních potřeb v Sidney']],
+            'in the order of photos and visits' => [[[1700, 'ok_redriver'], [1400, 'ok_3sticks']], [], ['Památník Three Sticks', 'Řeka Ouachita', $name], [[1500, 'atlas_visit']]],
+            'unknown landmark or time' => [[[1503, 'nowhere'], [1503, null], [null, 'ok_redriver', 1503], ['1503', 'ok_redriver', 1503]], [], []],
+        ];
+    }
+
+    /**
+     * @param  list<array{0: mixed, 1: mixed, 2?: int}>  $photos
+     * @param  list<string>  $later
+     * @param  list<string>  $earlier
+     * @param  list<array{int, string}>  $events
+     */
+    #[DataProvider('atlasPhotos')]
+    public function test_photographed_landmark_belongs_to_the_drive_on_which_the_photo_was_taken(array $photos, array $later, array $earlier, array $events = []): void
+    {
+        $user = User::factory()->create();
+        foreach (['1000' => [1000, 2000], '2004' => [2004, 3000]] as $id => [$start, $end]) {
+            DB::table('drives')->insert(['user_id' => $user->id, 'game' => 'ats', 'id' => $id, 'truck' => 'ford.f150_23', 'status' => 'finished', 'km' => 2.0, 'telemetry' => json_encode(['start' => $start, 'end' => $end])]);
+        }
+        app(RawData::class)->store($user, Game::Ats, DataFile::Events, 1, [
+            ...array_map(fn (array $e) => ['wall' => $e[0], 'type' => $e[1], 'id' => '66779A4B9D0B0000'], $events),
+            ...array_map(fn (array $p) => ['wall' => $p[2] ?? $p[0], 'game_time' => null, 'type' => 'atlas_photo', 'id' => $p[1], 'photo' => 'ats_19700101_000000_00.png', 'photo_wall' => $p[0]], $photos),
+        ]);
+        app(RawData::class)->store($user, Game::Ats, DataFile::Trace, 1, [['wall' => 2000], ['wall' => 3000], ['wall' => 3008]]);
+
+        $this->actingAs($user)->getJson('/api/games/ats')->assertOk()
+            ->assertJsonPath('drives.0.places.*.name', $later)
+            ->assertJsonPath('drives.1.places.*.name', $earlier);
+    }
+
     public function test_every_place_of_a_board_visited_on_a_drive_is_returned(): void
     {
         $user = User::factory()->create();

@@ -1,4 +1,4 @@
-import type { AtlasPlace, Drive } from './types';
+import type { Drive } from './types';
 
 export type RoadTripDay = { id: string; drives: Drive[] };
 
@@ -24,8 +24,6 @@ export const selectedDays = (search: URLSearchParams) => (search.get('dny') ?? '
 
 // Further than the car could drive between two points of the path, which has fewer points the longer the drive is.
 export const jumpM = ({ telemetry: { start, end, trace } }: Drive) => Math.max(1000, 1.5 * (end - start) / trace.path.length * trace.max_kmh / 3.6);
-
-export const placeText = (p: AtlasPlace) => p.id.startsWith('touristbs.') ? `${p.name} (tabule)` : p.name;
 
 // A place can be visited again after loading an older save, the Route 66 board stands in more places.
 export const placesOf = (drives: Drive[]) => [...new Map(drives.flatMap(d => d.places ?? []).map(p => [p.id, p])).values()];

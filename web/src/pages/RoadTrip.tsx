@@ -2,7 +2,8 @@ import { Link, Navigate, useSearchParams } from 'react-router';
 import { fmt, plural, useGame } from '../format';
 import { driveRunning, fines } from '../jobText';
 import { PersonalNav } from '../PersonalNav';
-import { dayText, placesOf, placeText, roadTripDays, selectedDays } from '../roadTrip';
+import { PlaceLegend, PlaceList } from '../places';
+import { dayText, placesOf, roadTripDays, selectedDays } from '../roadTrip';
 
 export function RoadTrip() {
 	const { data, f } = useGame();
@@ -44,7 +45,7 @@ export function RoadTrip() {
 									</td>
 									<td>
 										{[...new Set(drives.map(d => `${f.city(d.telemetry.src_city)} → ${f.city(d.telemetry.dst_city)}`))].join(' · ')}
-										{places.length > 0 && <div className="sub">{places.map(placeText).join(', ')}</div>}
+										{places.length > 0 && <PlaceList places={places} />}
 									</td>
 									<td className="muted-strong">{[...new Set(drives.map(d => f.truck(d.truck)))].join(', ')}</td>
 									<td className="num">{f.dist(drives.reduce((s, d) => s + d.km, 0))}</td>
@@ -57,6 +58,7 @@ export function RoadTrip() {
 					</tbody>
 				</table>
 			</div>
+			{data.drives.some(d => d.places?.length) && <PlaceLegend />}
 		</main>
 	);
 }

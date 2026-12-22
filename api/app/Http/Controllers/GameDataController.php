@@ -16,6 +16,9 @@ class GameDataController extends Controller
 {
     private const JOB_COLUMNS = ['id', 'kind', 'status', 'game_time', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'xp', 'revenue', 'km', 'truck', 'truck_name', 'mass', 'units', 'car', 'telemetry'];
 
+    // The plugin records a photo within a second or two, a new start of the game takes longer than this.
+    private const PHOTO_DELAY_S = 10;
+
     public function show(Request $request, Game $game): JsonResponse
     {
         $user = $this->user($request);
@@ -80,29 +83,40 @@ class GameDataController extends Controller
     private static function withPlaces(array $drives, \Closure $rows): array
     {
         /** @var list<array{telemetry: array{start: int, end: int}}> $drives */
-        /** @var array<string, array{id: string, name: string, x: int, y: int}> $atlas */
+        /** @var array<string, array{id: string, name: string, x?: int, y?: int}> $atlas */
         $atlas = JobComputation::namesFile(Game::Ats, 'atlas');
+        $visits = [];
+        foreach ($rows('game_events')->whereIn('type', ['atlas_visit', 'atlas_photo'])->orderBy('seq')->pluck('data', 'seq') as $seq => $data) {
+            /** @var array{wall: int, type: string, id?: mixed, photo_wall?: mixed} $event */
+            $event = self::decoded($data);
+            $photo = $event['type'] === 'atlas_photo';
+            $id = is_string($event['id'] ?? null) ? $event['id'] : '';
+            $key = $photo ? "landmarks.{$id}" : $id;
+            $wall = $photo ? $event['photo_wall'] ?? null : $event['wall'];
+            if (isset($atlas[$key]) && is_int($wall) && $wall <= $event['wall']) {
+                // Nothing says whether an older photo was taken in the same game after the last point, the plugin may have been missing then.
+                $visits[] = ['wall' => $wall, 'seq' => $photo && $event['wall'] - $wall > self::PHOTO_DELAY_S ? null : $seq, 'key' => $key];
+            }
+        }
+        usort($visits, fn (array $a, array $b) => $a['wall'] <=> $b['wall']);
         $places = [];
         $until = [];
-        foreach ($rows('game_events')->where('type', 'atlas_visit')->orderBy('seq')->pluck('data', 'seq') as $seq => $data) {
-            /** @var array{wall: int, id?: mixed} $visit */
-            $visit = self::decoded($data);
-            $uid = $visit['id'] ?? null;
-            if (! is_string($uid) || ! isset($atlas[$uid])) {
-                continue;
-            }
+        foreach ($visits as $visit) {
             $drive = collect($drives)->search(fn (array $d) => $d['telemetry']['start'] <= $visit['wall']);
             if ($drive === false) {
                 continue;
             }
             $end = $drives[$drive]['telemetry']['end'];
             if ($visit['wall'] > $end) {
+                if ($visit['seq'] === null) {
+                    continue;
+                }
                 $until[$drive] ??= self::lastsUntil($end, $rows);
-                if (gmdate('Y-m-d H:i:s', $visit['wall']) >= $until[$drive]['wall'] || $seq > $until[$drive]['seq']) {
+                if (gmdate('Y-m-d H:i:s', $visit['wall']) >= $until[$drive]['wall'] || $visit['seq'] > $until[$drive]['seq']) {
                     continue;
                 }
             }
-            $places[$drive][$uid] = $atlas[$uid];
+            $places[$drive][$visit['key']] = $atlas[$visit['key']];
         }
 
         return array_map(fn (array $d, int $i) => [...$d, 'places' => array_values($places[$i] ?? [])], $drives, array_keys($drives));
