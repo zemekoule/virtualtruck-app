@@ -166,6 +166,7 @@ a.day-name, span.day-name { display: inline-block; }
 .panel .road-trip-day h2 { display: flex; align-items: center; gap: 8px; }
 .road-trip-day h2 > :last-child { margin-left: auto; text-transform: none; }
 .road-trip-drive { margin-bottom: 10px; }
+.drive-places { margin-top: 2px; color: var(--fg-2); font-size: 12.5px; }
 .legs { display: flex; flex-direction: column; gap: 8px; }
 .legs div { display: grid; grid-template-columns: 22px 1fr auto auto; align-items: center; gap: 10px; color: var(--fg-2); }
 .legs b { color: var(--fg); font-weight: 600; }

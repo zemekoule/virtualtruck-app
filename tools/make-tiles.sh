@@ -31,6 +31,7 @@ for game in "usa ats" "europe eut2"; do
 	python3 "$PROJECT_DIR/tools/extract-fuel-places.py" "$WORK/$dir" "$map" > "$PROJECT_DIR/names/$dir/fuel_places.json"
 	python3 "$PROJECT_DIR/tools/extract-city-places.py" "$WORK/$dir" "$map" > "$PROJECT_DIR/names/$dir/city_places.json"
 done
+python3 "$PROJECT_DIR/tools/extract-atlas-places.py" "$WORK/ats" > "$PROJECT_DIR/names/ats/atlas.json"
 
 # The spritesheet takes the icons of both maps from one directory.
 mkdir -p "$WORK/all/icons"

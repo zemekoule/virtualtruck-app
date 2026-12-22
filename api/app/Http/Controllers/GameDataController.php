@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Enums\Game;
 use App\Telemetry\JobComputation;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,19 +21,24 @@ class GameDataController extends Controller
         $user = $this->user($request);
         $rows = fn (string $table) => DB::table($table)->where('user_id', $user->id)->where('game', $game->value);
 
+        // The web shows only the drives of buses in ETS2 and cars in ATS; SDK does not tell them from a truck, a vehicle that drove a bus job is a bus.
+        $drives = $rows('drives')->whereIn('truck', $game === Game::Ats
+            ? JobComputation::namesFile($game, 'cars')
+            : $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->select('truck'))->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
+                ...(array) $d,
+                'telemetry' => self::decoded($d->telemetry),
+            ])->all();
+        if ($game === Game::Ats) {
+            $drives = self::withPlaces($drives, $rows);
+        }
+
         return response()->json([
             'jobs' => $rows('game_jobs')->orderByDesc('game_time')->orderBy('id')->get(self::JOB_COLUMNS)->map(fn (object $j) => [
                 ...(array) $j,
                 'car' => self::decoded($j->car),
                 'telemetry' => self::decoded($j->telemetry),
             ]),
-            // The web shows only the drives of buses in ETS2 and cars in ATS; SDK does not tell them from a truck, a vehicle that drove a bus job is a bus.
-            'drives' => $rows('drives')->whereIn('truck', $game === Game::Ats
-                ? JobComputation::namesFile($game, 'cars')
-                : $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->select('truck'))->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
-                    ...(array) $d,
-                    'telemetry' => self::decoded($d->telemetry),
-                ]),
+            'drives' => $drives,
             'depots' => $rows('depots')->orderBy('city')->orderBy('company')->get(['city', 'company']),
             'cancellations' => $rows('cancellations')->orderBy('job_id')->pluck('job_id'),
             // An object even when empty, the web reads it by challenge id.
@@ -64,6 +70,57 @@ class GameDataController extends Controller
         $data = DB::table('trace_points')->where('user_id', $this->user($request)->id)->where('game', $game->value)->orderByDesc('seq')->value('data');
 
         return response()->json(['point' => self::decoded($data)]);
+    }
+
+    /**
+     * @param  array<mixed>  $drives  the latest first
+     * @param  \Closure(string): Builder  $rows
+     * @return list<array<string, mixed>>
+     */
+    private static function withPlaces(array $drives, \Closure $rows): array
+    {
+        /** @var list<array{telemetry: array{start: int, end: int}}> $drives */
+        /** @var array<string, array{id: string, name: string, x: int, y: int}> $atlas */
+        $atlas = JobComputation::namesFile(Game::Ats, 'atlas');
+        $places = [];
+        $until = [];
+        foreach ($rows('game_events')->where('type', 'atlas_visit')->orderBy('seq')->pluck('data', 'seq') as $seq => $data) {
+            /** @var array{wall: int, id?: mixed} $visit */
+            $visit = self::decoded($data);
+            $uid = $visit['id'] ?? null;
+            if (! is_string($uid) || ! isset($atlas[$uid])) {
+                continue;
+            }
+            $drive = collect($drives)->search(fn (array $d) => $d['telemetry']['start'] <= $visit['wall']);
+            if ($drive === false) {
+                continue;
+            }
+            $end = $drives[$drive]['telemetry']['end'];
+            if ($visit['wall'] > $end) {
+                $until[$drive] ??= self::lastsUntil($end, $rows);
+                if (gmdate('Y-m-d H:i:s', $visit['wall']) >= $until[$drive]['wall'] || $seq > $until[$drive]['seq']) {
+                    continue;
+                }
+            }
+            $places[$drive][$uid] = $atlas[$uid];
+        }
+
+        return array_map(fn (array $d, int $i) => [...$d, 'places' => array_values($places[$i] ?? [])], $drives, array_keys($drives));
+    }
+
+    /**
+     * The trace has a point every 5 s and none in a pause, so a drive lasts until the next point or change of the vehicle or job.
+     *
+     * @param  \Closure(string): Builder  $rows
+     * @return array{wall: string, seq: int} the time of the point and the sequence of the change
+     */
+    private static function lastsUntil(int $end, \Closure $rows): array
+    {
+        $after = gmdate('Y-m-d H:i:s', $end);
+        $wall = $rows('trace_points')->where('wall', '>', $after)->min('wall');
+        $seq = $rows('game_events')->where('wall', '>', $after)->whereIn('type', ['start', 'truck', 'job', 'car_job', 'bus_job'])->min('seq');
+
+        return ['wall' => is_string($wall) ? $wall : '9999', 'seq' => is_numeric($seq) ? (int) $seq : PHP_INT_MAX];
     }
 
     private static function decoded(mixed $value): mixed
