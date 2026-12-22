@@ -135,7 +135,8 @@ Zachovej dříve importované řádky. Porovnej seznam, detail a přehled zakáz
 - `make tiles` spouští [generování pro obě hry](tools/make-tiles.sh).
   Vyžaduje nvm s Node 24, tippecanoe, lokální parser, generátor a instalace her.
   Neměň výchozí Node. Nepoužívej `npx generator`, může stáhnout jiný balík.
-  Ověř dlaždice a parkoviště mimo Git i změny `fuel_places` a `city_places`.
+  Ověř dlaždice a parkoviště mimo Git i změny `fuel_places`, `city_places`
+  a `names/ats/atlas.json` ([atlas](docs/tourist-atlas.md)).
 - [GameMap](web/src/GameMap.tsx) promítá herní `x,z` podle hry. Parser je
   značí `x,y`. Měřítko světa se mění. Z mapových jednotek neodvozuj ujeté km.
   Na stránce [Živě](web/src/pages/Live.tsx) ověř poslední bod a parkoviště

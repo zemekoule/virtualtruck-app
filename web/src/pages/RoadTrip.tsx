@@ -2,7 +2,7 @@ import { Link, Navigate, useSearchParams } from 'react-router';
 import { fmt, plural, useGame } from '../format';
 import { driveRunning, fines } from '../jobText';
 import { PersonalNav } from '../PersonalNav';
-import { dayText, roadTripDays, selectedDays } from '../roadTrip';
+import { dayText, placesOf, placeText, roadTripDays, selectedDays } from '../roadTrip';
 
 export function RoadTrip() {
 	const { data, f } = useGame();
@@ -29,11 +29,12 @@ export function RoadTrip() {
 			<div className="table-wrap">
 				<table className="jobs">
 					<thead>
-						<tr><th><span className="sr-only">Vybrat</span></th><th>Den</th><th>Trasy</th><th>Auto</th><th className="num">{f.units.distance}</th><th className="num">Pokuty</th></tr>
+						<tr><th><span className="sr-only">Vybrat</span></th><th>Den</th><th>Trasy a objevená místa</th><th>Auto</th><th className="num">{f.units.distance}</th><th className="num">Objevy</th><th className="num">Pokuty</th></tr>
 					</thead>
 					<tbody>
 						{days.map(({ id, drives }) => {
 							const fined = drives.reduce((s, d) => s + fines(d), 0);
+							const places = placesOf(drives);
 							return (
 								<tr key={id}>
 									<td className="check"><input type="checkbox" checked={selected.includes(id)} onChange={() => toggle(id)} aria-label={dayText(id)} /></td>
@@ -41,14 +42,18 @@ export function RoadTrip() {
 										<Link to={`mapa?dny=${id}`} className="route day-name">{dayText(id)}</Link>
 										{drives.some(driveRunning) && <div><span className="pill accent">Probíhá</span></div>}
 									</td>
-									<td>{[...new Set(drives.map(d => `${f.city(d.telemetry.src_city)} → ${f.city(d.telemetry.dst_city)}`))].join(' · ')}</td>
+									<td>
+										{[...new Set(drives.map(d => `${f.city(d.telemetry.src_city)} → ${f.city(d.telemetry.dst_city)}`))].join(' · ')}
+										{places.length > 0 && <div className="sub">{places.map(placeText).join(', ')}</div>}
+									</td>
 									<td className="muted-strong">{[...new Set(drives.map(d => f.truck(d.truck)))].join(', ')}</td>
 									<td className="num">{f.dist(drives.reduce((s, d) => s + d.km, 0))}</td>
+									<td className="num strong">{places.length || ''}</td>
 									<td className="num bad">{fined ? f.money(fined) : ''}</td>
 								</tr>
 							);
 						})}
-						{!days.length && <tr><td colSpan={6} className="muted">Zatím žádná jízda autem mimo zakázku.</td></tr>}
+						{!days.length && <tr><td colSpan={7} className="muted">Zatím žádná jízda autem mimo zakázku.</td></tr>}
 					</tbody>
 				</table>
 			</div>

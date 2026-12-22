@@ -472,6 +472,23 @@ class JobComputationTest extends TestCase
         $this->assertSame(['man.tgx', 'man.tgx', 'man.tgx', 'volvo.9700_23'], array_column($drives, 'truck'));
     }
 
+    public function test_visits_of_the_atlas_do_not_change_jobs_and_drives(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $visit = fn (int $offset) => ['wall' => self::T + $offset, 'game_time' => 1001, 'type' => 'atlas_visit', 'id' => '66779A4B9D0B0000'];
+        $computed = fn () => [DB::table('game_jobs')->orderBy('id')->get()->toArray(), $this->drives()];
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+        $before = $computed();
+        $this->assertNotSame([], $before[1]);
+
+        $this->send(DataFile::Events, [$visit(1), $visit(26), $visit(9000)]);
+        $this->compute();
+
+        $this->assertEquals($before, $computed());
+    }
+
     public function test_running_drive_gone_with_a_job_taken_later_is_removed(): void
     {
         $this->send(DataFile::Events, [...$this->takeJob(), $this->delivered(20)]);

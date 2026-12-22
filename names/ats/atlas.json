@@ -1,0 +1,2444 @@
+{
+ "66778FDAEE8B0000": {
+  "id": "pointsoi.poi_ar1_01",
+  "name": "El Dorado",
+  "x": 16526,
+  "y": 30634
+ },
+ "667791E71D0B0000": {
+  "id": "pointsoi.poi_ar1_02",
+  "name": "Bayou Bartholomew",
+  "x": 20855,
+  "y": 31220
+ },
+ "667793E3048B0000": {
+  "id": "pointsoi.poi_ar1_03",
+  "name": "Delta Rhythm & Bayous Highway",
+  "x": 21906,
+  "y": 28346
+ },
+ "6677968FCC8B0000": {
+  "id": "pointsoi.poi_ar1_04",
+  "name": "Železniční muzeum v Arkansasu",
+  "x": 21256,
+  "y": 25586
+ },
+ "66779A4B9D0B0000": {
+  "id": "pointsoi.poi_ar1_05",
+  "name": "Řeka Ouachita",
+  "x": 18609,
+  "y": 29766
+ },
+ "63FCC54FD0A40000": {
+  "id": "pointsoi.poi_ca1_01",
+  "name": "Alcatraz",
+  "x": -114916,
+  "y": -10449
+ },
+ "63FCD870B6A40000": {
+  "id": "pointsoi.poi_ca1_02",
+  "name": "Treasure Island",
+  "x": -113765,
+  "y": -9508
+ },
+ "63FCE2BD18A40001": {
+  "id": "pointsoi.poi_ca1_03",
+  "name": "Město surfařů",
+  "x": -115128,
+  "y": -3400
+ },
+ "63FD007CE5A40001": {
+  "id": "pointsoi.poi_ca1_04",
+  "name": "Madonna Inn",
+  "x": -113915,
+  "y": -3637
+ },
+ "63F7972BE2240000": {
+  "id": "pointsoi.poi_ca3_01",
+  "name": "Tioga Road",
+  "x": -102472,
+  "y": -6596
+ },
+ "63F7AE6DA6A40000": {
+  "id": "pointsoi.poi_ca3_02",
+  "name": "Jezero Mono",
+  "x": -100739,
+  "y": -6748
+ },
+ "63F7CC226AA40000": {
+  "id": "pointsoi.poi_ca3_03",
+  "name": "Jezero Tahoe",
+  "x": -103696,
+  "y": -10789
+ },
+ "63F7D2B944240001": {
+  "id": "pointsoi.poi_ca3_04",
+  "name": "Národní les Eldorado",
+  "x": -107342,
+  "y": -11948
+ },
+ "63F7DB55D5240002": {
+  "id": "pointsoi.poi_ca3_05",
+  "name": "Hotel Inn at Benton Hot Springs",
+  "x": -99298,
+  "y": -5188
+ },
+ "6411852C25240001": {
+  "id": "pointsoi.poi_ca4_01",
+  "name": "Lone Pine",
+  "x": -98468,
+  "y": 1885
+ },
+ "6411F65E87240001": {
+  "id": "pointsoi.poi_ca4_02",
+  "name": "Národní park Death Valley",
+  "x": -96472,
+  "y": 3929
+ },
+ "641200BA17A40001": {
+  "id": "pointsoi.poi_ca4_03",
+  "name": "Vyhlídka Otce Crowleyho",
+  "x": -95539,
+  "y": 3751
+ },
+ "641204F960A40002": {
+  "id": "pointsoi.poi_ca4_04",
+  "name": "Valley Wells v Mohavské poušti",
+  "x": -91952,
+  "y": 10803
+ },
+ "64121B4C08A40001": {
+  "id": "pointsoi.poi_ca4_05",
+  "name": "Indiánská rezervace u řeky Colorado",
+  "x": -85851,
+  "y": 18974
+ },
+ "665AC24C4A050001": {
+  "id": "pointsoi.poi_co1_01",
+  "name": "Národní les Uncompahgre",
+  "x": -52178,
+  "y": 1337
+ },
+ "665AC751AA850000": {
+  "id": "pointsoi.poi_co1_02",
+  "name": "Důl Yankee Girl",
+  "x": -52043,
+  "y": 3877
+ },
+ "665ADE533D050000": {
+  "id": "pointsoi.poi_co1_03",
+  "name": "Chimney Rock",
+  "x": -56638,
+  "y": 6957
+ },
+ "665AFA8162050000": {
+  "id": "pointsoi.poi_co1_04",
+  "name": "Grand Valley",
+  "x": -52228,
+  "y": -5700
+ },
+ "665B0847F7050000": {
+  "id": "pointsoi.poi_co1_05",
+  "name": "Durango",
+  "x": -52855,
+  "y": 5567
+ },
+ "666D0DE4F40B0001": {
+  "id": "pointsoi.poi_ia2_01",
+  "name": "Skála svobody v okrese Cerro Gordo",
+  "x": 9975,
+  "y": -24043
+ },
+ "666D1065AA8B0001": {
+  "id": "pointsoi.poi_ia2_02",
+  "name": "Muzeum traktorů a motorů",
+  "x": 14414,
+  "y": -21114
+ },
+ "666D1648920B0001": {
+  "id": "pointsoi.poi_ia2_03",
+  "name": "Loď William M. Black",
+  "x": 21533,
+  "y": -20197
+ },
+ "666D1849608B0001": {
+  "id": "pointsoi.poi_ia2_04",
+  "name": "Památník veteránů",
+  "x": 16970,
+  "y": -18518
+ },
+ "666D1A13180B0001": {
+  "id": "pointsoi.poi_ia2_05",
+  "name": "Jeskyně Panny Marie Milosrdné",
+  "x": 19494,
+  "y": -11491
+ },
+ "64119DEBBE8B0001": {
+  "id": "pointsoi.poi_id1_01",
+  "name": "Řeka Salmon",
+  "x": -79837,
+  "y": -44569
+ },
+ "6411A043398B0001": {
+  "id": "pointsoi.poi_id1_02",
+  "name": "Národní les Boise",
+  "x": -79891,
+  "y": -39767
+ },
+ "6411F088550B0001": {
+  "id": "pointsoi.poi_id1_03",
+  "name": "Horseshoe Bend",
+  "x": -80869,
+  "y": -37581
+ },
+ "6411F26EB30B0001": {
+  "id": "pointsoi.poi_id1_04",
+  "name": "Toll Gate",
+  "x": -77906,
+  "y": -33297
+ },
+ "6411F4E8D10B0001": {
+  "id": "pointsoi.poi_id1_05",
+  "name": "Castle Rock",
+  "x": -76958,
+  "y": -33444
+ },
+ "6411F7FEDE8B0001": {
+  "id": "pointsoi.poi_id1_06",
+  "name": "Indiánská rezervace Duck Valley",
+  "x": -83512,
+  "y": -27252
+ },
+ "64120FFCD10B0001": {
+  "id": "pointsoi.poi_id2_01",
+  "name": "Bison Jump",
+  "x": -73131,
+  "y": -38443
+ },
+ "641212984A0B0001": {
+  "id": "pointsoi.poi_id2_02",
+  "name": "Grand View Canyon",
+  "x": -71770,
+  "y": -37138
+ },
+ "64121849E98B0001": {
+  "id": "pointsoi.poi_id2_03",
+  "name": "Opuštěná města Mackay",
+  "x": -70667,
+  "y": -34838
+ },
+ "665D5D738A850000": {
+  "id": "pointsoi.poi_ks1_01",
+  "name": "Colby",
+  "x": -22380,
+  "y": -3625
+ },
+ "665D6D3C46850000": {
+  "id": "pointsoi.poi_ks1_02",
+  "name": "Větrný projekt Buffalo Dunes",
+  "x": -22081,
+  "y": 7574
+ },
+ "665D72524A050000": {
+  "id": "pointsoi.poi_ks1_03",
+  "name": "Nádraží v Dodge City",
+  "x": -17489,
+  "y": 6179
+ },
+ "665D7743A5050000": {
+  "id": "pointsoi.poi_ks1_04",
+  "name": "Výstaviště v okrese Decatur",
+  "x": -19759,
+  "y": -5179
+ },
+ "665D7E36B7850000": {
+  "id": "pointsoi.poi_ks1_05",
+  "name": "Hays",
+  "x": -14991,
+  "y": 1028
+ },
+ "66754C55B00B0001": {
+  "id": "pointsoi.poi_la1_01",
+  "name": "Přepad Morganza",
+  "x": 20919,
+  "y": 44808
+ },
+ "6675511D238B0000": {
+  "id": "pointsoi.poi_la1_02",
+  "name": "Plantáž Oak Alley",
+  "x": 25080,
+  "y": 49411
+ },
+ "665D8D9387850000": {
+  "id": "pointsoi.poi_mo1_01",
+  "name": "Jezero Ozarks",
+  "x": 14083,
+  "y": 4464
+ },
+ "665D914631050000": {
+  "id": "pointsoi.poi_mo1_02",
+  "name": "Přehrada Bagnell",
+  "x": 14934,
+  "y": 4592
+ },
+ "665D94A086050000": {
+  "id": "pointsoi.poi_mo1_03",
+  "name": "Rolla Stonehenge",
+  "x": 18849,
+  "y": 5821
+ },
+ "665DA1B0B2850000": {
+  "id": "pointsoi.poi_mo1_04",
+  "name": "Národní les Marka Twaina",
+  "x": 21966,
+  "y": 8322
+ },
+ "665DA620DA850000": {
+  "id": "pointsoi.poi_mo1_05",
+  "name": "Springfieldské podzemí",
+  "x": 14074,
+  "y": 9618
+ },
+ "6412911DD6240002": {
+  "id": "pointsoi.poi_mt1_01",
+  "name": "Vodopád Kootenai",
+  "x": -71945,
+  "y": -60338
+ },
+ "64129B514FA40002": {
+  "id": "pointsoi.poi_mt1_02",
+  "name": "Berne Roadside Park",
+  "x": -67760,
+  "y": -60806
+ },
+ "6412A27AB3240001": {
+  "id": "pointsoi.poi_mt1_03",
+  "name": "Heavens Peak",
+  "x": -67716,
+  "y": -63055
+ },
+ "6412A8C1B6A40001": {
+  "id": "pointsoi.poi_mt1_04",
+  "name": "Památník Černonožců",
+  "x": -64589,
+  "y": -61447
+ },
+ "6412C80438240001": {
+  "id": "pointsoi.poi_mt2_01",
+  "name": "Souvrství Hell Creek",
+  "x": -41045,
+  "y": -49808
+ },
+ "651510C0C1A40001": {
+  "id": "pointsoi.poi_mt2_02",
+  "name": "Řeka Yellowstone",
+  "x": -35889,
+  "y": -46626
+ },
+ "651515257E240000": {
+  "id": "pointsoi.poi_mt2_03",
+  "name": "Glendisaurus",
+  "x": -33386,
+  "y": -48776
+ },
+ "651518BDEBA40000": {
+  "id": "pointsoi.poi_mt2_04",
+  "name": "Řeka Missouri",
+  "x": -32634,
+  "y": -53022
+ },
+ "6412E653C2240002": {
+  "id": "pointsoi.poi_mt2_05",
+  "name": "Muzeum průkopníků Valley County",
+  "x": -40832,
+  "y": -55301
+ },
+ "65151BB027A40000": {
+  "id": "pointsoi.poi_mt2_06",
+  "name": "Balvan spícího bizona",
+  "x": -43652,
+  "y": -56574
+ },
+ "664A82416D0B0000": {
+  "id": "pointsoi.poi_ne1_01",
+  "name": "Muzeum obchodu s kožešinami",
+  "x": -27041,
+  "y": -22632
+ },
+ "664A8500A28B0002": {
+  "id": "pointsoi.poi_ne1_02",
+  "name": "Ash Hollow",
+  "x": -26614,
+  "y": -15404
+ },
+ "664A8878058B0001": {
+  "id": "pointsoi.poi_ne1_03",
+  "name": "Tábor Clarke Bridge",
+  "x": -29822,
+  "y": -16493
+ },
+ "664A9F95D90B0002": {
+  "id": "pointsoi.poi_ne2_01",
+  "name": "Sandhills",
+  "x": -19069,
+  "y": -17585
+ },
+ "664AA3BE848B0002": {
+  "id": "pointsoi.poi_ne2_02",
+  "name": "Red Cloud",
+  "x": -11134,
+  "y": -6307
+ },
+ "664AA650988B0001": {
+  "id": "pointsoi.poi_ne2_03",
+  "name": "Buffalo Bill Cody",
+  "x": -20236,
+  "y": -12191
+ },
+ "664AAE68610B0001": {
+  "id": "pointsoi.poi_ne2_04",
+  "name": "Strážci prérie",
+  "x": -3742,
+  "y": -19524
+ },
+ "664AB1D9098B0001": {
+  "id": "pointsoi.poi_ne2_05",
+  "name": "Památník Andrewa Jacksona Higginse",
+  "x": -6461,
+  "y": -13734
+ },
+ "666D6CA1E68B0001": {
+  "id": "pointsoi.poi_ok2_01",
+  "name": "Centrum lesního dědictví",
+  "x": 7137,
+  "y": 24966
+ },
+ "666D6E46288B0001": {
+  "id": "pointsoi.poi_ok2_02",
+  "name": "BOK Center",
+  "x": -652,
+  "y": 14829
+ },
+ "666D7267440B0001": {
+  "id": "pointsoi.poi_ok2_03",
+  "name": "Mezinárodní chrám v McAlesteru",
+  "x": 1146,
+  "y": 21759
+ },
+ "666D7466A48B0001": {
+  "id": "pointsoi.poi_ok2_04",
+  "name": "Oblouk Willa Rogerse",
+  "x": 3484,
+  "y": 13447
+ },
+ "63F80739798B0001": {
+  "id": "pointsoi.poi_or1_01",
+  "name": "Vyhlídka Silver Point",
+  "x": -109141,
+  "y": -52651
+ },
+ "63F84633FB8B0001": {
+  "id": "pointsoi.poi_or1_02",
+  "name": "Ophir Wayside",
+  "x": -114702,
+  "y": -40738
+ },
+ "63F84D91A50B0001": {
+  "id": "pointsoi.poi_or1_03",
+  "name": "Vyhlídka Sisters Rock",
+  "x": -115253,
+  "y": -38682
+ },
+ "63F852D45B8B0001": {
+  "id": "pointsoi.poi_or1_04",
+  "name": "Kissing Rock",
+  "x": -115367,
+  "y": -37620
+ },
+ "63FC0B31C48B0001": {
+  "id": "pointsoi.poi_or2_01",
+  "name": "Národní les Malheur",
+  "x": -91570,
+  "y": -41214
+ },
+ "63FC0DFC6C0B0001": {
+  "id": "pointsoi.poi_or2_02",
+  "name": "Přírodní rezervace Badlands",
+  "x": -98199,
+  "y": -40164
+ },
+ "63FC158A7C0B0001": {
+  "id": "pointsoi.poi_or2_03",
+  "name": "Jezero Abert",
+  "x": -99056,
+  "y": -33980
+ },
+ "63FC189CC98B0001": {
+  "id": "pointsoi.poi_or2_04",
+  "name": "Vyhlídková trasa East Steens",
+  "x": -90743,
+  "y": -33991
+ },
+ "63FC1D14FB8B0001": {
+  "id": "pointsoi.poi_or2_05",
+  "name": "Doherty Slide",
+  "x": -96520,
+  "y": -30233
+ },
+ "64019552248B0001": {
+  "id": "pointsoi.poi_or3_01",
+  "name": "Socha Springfield Flame",
+  "x": -107443,
+  "y": -45808
+ },
+ "640197B4FB8B0001": {
+  "id": "pointsoi.poi_or3_02",
+  "name": "Cesta Santiam Wagon Road",
+  "x": -105184,
+  "y": -46049
+ },
+ "63FC32FA870B0001": {
+  "id": "pointsoi.poi_or3_03",
+  "name": "Pamětní silnice veteránů",
+  "x": -95793,
+  "y": -50563
+ },
+ "63FC3641130B0001": {
+  "id": "pointsoi.poi_or3_04",
+  "name": "Vyhlídka Ogden State",
+  "x": -100075,
+  "y": -45975
+ },
+ "6660B9CCD98B0000": {
+  "id": "pointsoi.poi_r66_01",
+  "name": "Začátek stezky",
+  "x": 35607,
+  "y": -19298
+ },
+ "66611FEAE28B0000": {
+  "id": "pointsoi.poi_r66_02",
+  "name": "Route 66 v Chenoa",
+  "x": 32689,
+  "y": -12022
+ },
+ "6661222BEF8B0000": {
+  "id": "pointsoi.poi_r66_03",
+  "name": "Route 66 Bar & Grill",
+  "x": 27045,
+  "y": -2906
+ },
+ "66612B228A0B0002": {
+  "id": "pointsoi.poi_r66_04",
+  "name": "Obchodní stanice Mule",
+  "x": 19981,
+  "y": 5123
+ },
+ "666135EFFF0B0002": {
+  "id": "pointsoi.poi_r66_05",
+  "name": "Nástěnná malba v Galeně",
+  "x": 5605,
+  "y": 11231
+ },
+ "66652F26BE0B0001": {
+  "id": "pointsoi.poi_r66_06",
+  "name": "Čerpací stanice Conoco Tower a kavárna U-Drop Inn",
+  "x": -19994,
+  "y": 20627
+ },
+ "666531060A8B0001": {
+  "id": "pointsoi.poi_r66_07",
+  "name": "Cadillac Ranch",
+  "x": -28622,
+  "y": 20913
+ },
+ "666A53F7D78B0002": {
+  "id": "pointsoi.poi_r66_08",
+  "name": "Motel Blue Swallow",
+  "x": -35450,
+  "y": 20282
+ },
+ "666A645B280B0002": {
+  "id": "pointsoi.poi_r66_09",
+  "name": "Návštěvnické centrum Gallup",
+  "x": -57849,
+  "y": 15791
+ },
+ "666AA226C78B0002": {
+  "id": "pointsoi.poi_r66_10",
+  "name": "Grand Canyon Caverns & Inn",
+  "x": -78677,
+  "y": 12003
+ },
+ "666AAD80810B0000": {
+  "id": "pointsoi.poi_r66_11",
+  "name": "Historic Seligman Sundries",
+  "x": -77063,
+  "y": 12537
+ },
+ "666BB687EE8B0002": {
+  "id": "pointsoi.poi_r66_12",
+  "name": "Barstow",
+  "x": -96484,
+  "y": 11994
+ },
+ "666BB977148B0000": {
+  "id": "pointsoi.poi_r66_13",
+  "name": "Ludlow Café",
+  "x": -93195,
+  "y": 14265
+ },
+ "666BBBAE588B0000": {
+  "id": "pointsoi.poi_r66_14",
+  "name": "Konec Route 66",
+  "x": -105038,
+  "y": 16094
+ },
+ "6514BB0E03240001": {
+  "id": "pointsoi.poi_sd1_01",
+  "name": "Národní les Black Hills",
+  "x": -29176,
+  "y": -27786
+ },
+ "65153CA824240000": {
+  "id": "pointsoi.poi_sd1_02",
+  "name": "Most přes Beaver Creek",
+  "x": -30465,
+  "y": -27084
+ },
+ "65154F870E240001": {
+  "id": "pointsoi.poi_sd1_03",
+  "name": "Tunel Doane Robinsona",
+  "x": -29006,
+  "y": -27530
+ },
+ "651911A020240002": {
+  "id": "pointsoi.poi_sd2_01",
+  "name": "Čtyři velká jezera",
+  "x": -18524,
+  "y": -38617
+ },
+ "6519AF4FE0A40000": {
+  "id": "pointsoi.poi_sd2_02",
+  "name": "Opuštěné město Bangor",
+  "x": -15409,
+  "y": -35772
+ },
+ "666D2E86CB8B0000": {
+  "id": "pointsoi.poi_tx1_01",
+  "name": "Pivovar Steak Ranch",
+  "x": -26123,
+  "y": 20942
+ },
+ "666D3E38570B0000": {
+  "id": "pointsoi.poi_tx1_02",
+  "name": "Socha Texe Randalla",
+  "x": -27514,
+  "y": 22522
+ },
+ "666D436DA90B0000": {
+  "id": "pointsoi.poi_tx1_03",
+  "name": "Potton House",
+  "x": -25591,
+  "y": 37486
+ },
+ "666D4CDDDC0B0000": {
+  "id": "pointsoi.poi_tx1_04",
+  "name": "Muzeum ropy v Permské pánvi",
+  "x": -28352,
+  "y": 38952
+ },
+ "666D5148330B0000": {
+  "id": "pointsoi.poi_tx1_05",
+  "name": "Americké muzeum větrných mlýnů",
+  "x": -26159,
+  "y": 29480
+ },
+ "666D5437BA0B0000": {
+  "id": "pointsoi.poi_tx1_06",
+  "name": "Socha býka v Bovině",
+  "x": -29851,
+  "y": 22796
+ },
+ "666D5670578B0000": {
+  "id": "pointsoi.poi_tx1_07",
+  "name": "Donley County",
+  "x": -21454,
+  "y": 23244
+ },
+ "63FD3819AC8B0001": {
+  "id": "pointsoi.poi_wa1_01",
+  "name": "Historická budova pošty Spojených států",
+  "x": -100764,
+  "y": -66356
+ },
+ "63FD3B89D88B0001": {
+  "id": "pointsoi.poi_wa1_02",
+  "name": "Port Angeles",
+  "x": -102729,
+  "y": -66814
+ },
+ "63FD3E89F18B0001": {
+  "id": "pointsoi.poi_wa1_03",
+  "name": "Půlměsícové jezero",
+  "x": -105385,
+  "y": -67562
+ },
+ "63FD4376250B0001": {
+  "id": "pointsoi.poi_wa1_04",
+  "name": "Pláž Kalaloch",
+  "x": -106849,
+  "y": -64778
+ },
+ "63FD6209C88B0001": {
+  "id": "pointsoi.poi_wa1_05",
+  "name": "Olympijský národní park",
+  "x": -105866,
+  "y": -62836
+ },
+ "63FD657DE50B0001": {
+  "id": "pointsoi.poi_wa1_06",
+  "name": "Greenhead Slough",
+  "x": -106913,
+  "y": -58709
+ },
+ "63FD669EF98B0001": {
+  "id": "pointsoi.poi_wa1_07",
+  "name": "Dabob Bay",
+  "x": -101255,
+  "y": -64922
+ },
+ "6400D5E8830B0001": {
+  "id": "pointsoi.poi_wa2_01",
+  "name": "Mount Rainier",
+  "x": -98379,
+  "y": -57365
+ },
+ "6400DADE3B0B0001": {
+  "id": "pointsoi.poi_wa2_02",
+  "name": "Národní les Wenatchee",
+  "x": -94272,
+  "y": -59954
+ },
+ "6400DC7D0F0B0001": {
+  "id": "pointsoi.poi_wa2_03",
+  "name": "Národní les Mount Baker-Snoqualmie",
+  "x": -96382,
+  "y": -61653
+ },
+ "6401403CC78B0001": {
+  "id": "pointsoi.poi_wa2_04",
+  "name": "Řeka Wenatchee",
+  "x": -93952,
+  "y": -61935
+ },
+ "640143360E0B0001": {
+  "id": "pointsoi.poi_wa2_05",
+  "name": "Vrchol Klawatti",
+  "x": -92199,
+  "y": -66693
+ },
+ "640146392A8B0001": {
+  "id": "pointsoi.poi_wa2_06",
+  "name": "Přehrada Dry Falls",
+  "x": -88367,
+  "y": -60267
+ },
+ "640152F0D78B0001": {
+  "id": "pointsoi.poi_wa2_07",
+  "name": "Vyhlídka na požářiště White Mountain",
+  "x": -85059,
+  "y": -65615
+ },
+ "64015A60790B0001": {
+  "id": "pointsoi.poi_wa3_01",
+  "name": "Vodopády Clear Creek",
+  "x": -97601,
+  "y": -57218
+ },
+ "64015E0CC68B0001": {
+  "id": "pointsoi.poi_wa3_02",
+  "name": "Most přes Selah Creek",
+  "x": -93878,
+  "y": -56983
+ },
+ "653D7537A20B0002": {
+  "id": "pointsoi.poi_wa3_03",
+  "name": "Vinice",
+  "x": -90933,
+  "y": -52971
+ },
+ "6401648E4E0B0001": {
+  "id": "pointsoi.poi_wa3_04",
+  "name": "Most Eda Hendlera",
+  "x": -89497,
+  "y": -52425
+ },
+ "64016664B10B0001": {
+  "id": "pointsoi.poi_wa3_05",
+  "name": "Státní park Lewise a Clarka",
+  "x": -85175,
+  "y": -51989
+ },
+ "640168F58F8B0001": {
+  "id": "pointsoi.poi_wa3_06",
+  "name": "Budova okresního soudu Columbia County",
+  "x": -84754,
+  "y": -52124
+ },
+ "64016B12090B0001": {
+  "id": "pointsoi.poi_wa3_07",
+  "name": "Kmeny původních amerických obyvatel",
+  "x": -83692,
+  "y": -52137
+ },
+ "641705273C240002": {
+  "id": "pointsoi.poi_wy1_02",
+  "name": "Jezero Yellowstone",
+  "x": -57174,
+  "y": -37904
+ },
+ "64173A1D2B240000": {
+  "id": "pointsoi.poi_wy1_03",
+  "name": "Přehrada Buffalo Billa",
+  "x": -53963,
+  "y": -36484
+ },
+ "641740BF18A40000": {
+  "id": "pointsoi.poi_wy1_04",
+  "name": "Colterovo peklo",
+  "x": -53091,
+  "y": -36308
+ },
+ "64174562DDA40000": {
+  "id": "pointsoi.poi_wy1_05",
+  "name": "Crowheart Butte",
+  "x": -53980,
+  "y": -29238
+ },
+ "641760E924A40000": {
+  "id": "pointsoi.poi_wy2_01",
+  "name": "Červený kaňon",
+  "x": -52619,
+  "y": -23784
+ },
+ "641769A391A40000": {
+  "id": "pointsoi.poi_wy2_02",
+  "name": "Mocné přírodní scenérie",
+  "x": -53874,
+  "y": -21365
+ },
+ "641809DBA0A40000": {
+  "id": "pointsoi.poi_wy2_03",
+  "name": "Rock Springs",
+  "x": -53805,
+  "y": -18714
+ },
+ "64177C51C8240000": {
+  "id": "pointsoi.poi_wy2_05",
+  "name": "Lander Cutoff",
+  "x": -60372,
+  "y": -25248
+ },
+ "66778B6C550B0000": {
+  "id": "touristbs.ar1",
+  "name": "Pobřežní nížina",
+  "x": 17397,
+  "y": 32147
+ },
+ "63F849A1FDA40000": {
+  "id": "touristbs.ca1",
+  "name": "Zlatý horizont",
+  "x": -114622,
+  "y": -10209
+ },
+ "63F780CB51240001": {
+  "id": "touristbs.ca3",
+  "name": "Sierra Crossing",
+  "x": -101668,
+  "y": -7891
+ },
+ "6417C3B5B7A40001": {
+  "id": "touristbs.ca4",
+  "name": "Slunce a písek",
+  "x": -93133,
+  "y": 2296
+ },
+ "66665CA5D8850003": {
+  "id": "touristbs.co1",
+  "name": "Západní svah",
+  "x": -51779,
+  "y": 840
+ },
+ "666D06D5038B0000": {
+  "id": "touristbs.ia2",
+  "name": "Driftless Country",
+  "x": 20020,
+  "y": -22657
+ },
+ "64119AE8978B0001": {
+  "id": "touristbs.id1",
+  "name": "Treasure Valley",
+  "x": -80069,
+  "y": -43370
+ },
+ "64122F4E660B0001": {
+  "id": "touristbs.id2",
+  "name": "Údolí Magic Valley",
+  "x": -75104,
+  "y": -29617
+ },
+ "666666034C850001": {
+  "id": "touristbs.ks1",
+  "name": "Vysoké pláně",
+  "x": -21288,
+  "y": -1552
+ },
+ "66754CA08F0B0000": {
+  "id": "touristbs.la1",
+  "name": "Cajunská oblast",
+  "x": 21301,
+  "y": 47233
+ },
+ "66667155C1050000": {
+  "id": "touristbs.mo1",
+  "name": "Ozarkská plošina",
+  "x": 12608,
+  "y": 5792
+ },
+ "64128D57CCA40001": {
+  "id": "touristbs.mt1",
+  "name": "Průsmyk Glacier",
+  "x": -72647,
+  "y": -60706
+ },
+ "651457D061240000": {
+  "id": "touristbs.mt2",
+  "name": "Velké pláně",
+  "x": -45657,
+  "y": -48744
+ },
+ "664A7C54F50B0001": {
+  "id": "touristbs.ne1",
+  "name": "Panhandle",
+  "x": -27480,
+  "y": -16274
+ },
+ "664A8DC8538B0002": {
+  "id": "touristbs.ne2",
+  "name": "Great Platte",
+  "x": -10807,
+  "y": -10320
+ },
+ "666D6376B10B0001": {
+  "id": "touristbs.ok2",
+  "name": "Cross Timbers",
+  "x": 3750,
+  "y": 15343
+ },
+ "63F7F5EE718B0001": {
+  "id": "touristbs.or1",
+  "name": "Pobřeží Tichého oceánu",
+  "x": -106060,
+  "y": -57130
+ },
+ "63FBFCBA748B0001": {
+  "id": "touristbs.or2",
+  "name": "Divoký východ",
+  "x": -91482,
+  "y": -38296
+ },
+ "63FC2B09FB0B0001": {
+  "id": "touristbs.or3",
+  "name": "Ogdenův stát",
+  "x": -105435,
+  "y": -40398
+ },
+ "666128F4860B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": 32426,
+  "y": -17555
+ },
+ "66612F14B38B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": 14308,
+  "y": 9317
+ },
+ "6664CDD6140B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": 5698,
+  "y": 11236
+ },
+ "66651EADBF0B000C": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": -6586,
+  "y": 19132
+ },
+ "666535BBEC8B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": -25922,
+  "y": 21275
+ },
+ "666A83D7FF8B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": -50756,
+  "y": 19131
+ },
+ "666BA7AEA08B0000": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": -70781,
+  "y": 14879
+ },
+ "666BC121250B0005": {
+  "id": "touristbs.r66",
+  "name": "Route 66",
+  "x": -104751,
+  "y": 16066
+ },
+ "6514ABCF94240001": {
+  "id": "touristbs.sd1",
+  "name": "Pohoří Black Hills",
+  "x": -24389,
+  "y": -32716
+ },
+ "6518CD14D2A40001": {
+  "id": "touristbs.sd2",
+  "name": "Velké rozvodí",
+  "x": -17264,
+  "y": -37271
+ },
+ "666D23FA000B0000": {
+  "id": "touristbs.tx1",
+  "name": "Caprock",
+  "x": -30626,
+  "y": 33011
+ },
+ "63FD2EB3E10B0001": {
+  "id": "touristbs.wa1",
+  "name": "Olympijský poloostrov",
+  "x": -105885,
+  "y": -61369
+ },
+ "6400D1EEE20B0001": {
+  "id": "touristbs.wa2",
+  "name": "Heartland",
+  "x": -91402,
+  "y": -57722
+ },
+ "64015682B40B0001": {
+  "id": "touristbs.wa3",
+  "name": "Vinařská oblast",
+  "x": -87317,
+  "y": -50866
+ },
+ "6416916742240001": {
+  "id": "touristbs.wy1",
+  "name": "Stezka Buffalo",
+  "x": -57470,
+  "y": -34174
+ },
+ "64175D9D59A40001": {
+  "id": "touristbs.wy2",
+  "name": "Červená poušť",
+  "x": -50632,
+  "y": -24524
+ },
+ "54EEE51AC18E0001": {
+  "id": "viewpoints.arfayettevil",
+  "name": "Fayetteville",
+  "x": 10392,
+  "y": 15566
+ },
+ "55776AAB550E0000": {
+  "id": "viewpoints.arharrison",
+  "name": "Harrison",
+  "x": 14632,
+  "y": 16281
+ },
+ "502C0AEC2DA00001": {
+  "id": "viewpoints.arhotsprings",
+  "name": "Hot Springs",
+  "x": 13402,
+  "y": 23909
+ },
+ "5333832DA1320001": {
+  "id": "viewpoints.arlakege",
+  "name": "Lake Village",
+  "x": 22282,
+  "y": 30915
+ },
+ "5459802B6E9F0001": {
+  "id": "viewpoints.arlittlerock",
+  "name": "Little Rock",
+  "x": 17482,
+  "y": 21615
+ },
+ "53AC9600D1B20001": {
+  "id": "viewpoints.arlockdam4",
+  "name": "Zdymadlo a přehrada č. 4 poblíž Pine Bluff",
+  "x": 23347,
+  "y": 25134
+ },
+ "54D468E3E50E0001": {
+  "id": "viewpoints.armagnolia",
+  "name": "Magnolia",
+  "x": 12744,
+  "y": 31238
+ },
+ "55275EEAD38E0001": {
+  "id": "viewpoints.arnorfolklk",
+  "name": "Jezero Norfork",
+  "x": 18059,
+  "y": 15819
+ },
+ "545980FA8A9F0001": {
+  "id": "viewpoints.arnuclearone",
+  "name": "Jaderná elektrárna Arkansas Nuclear One",
+  "x": 12366,
+  "y": 19529
+ },
+ "528A58B4B6110001": {
+  "id": "viewpoints.arsmith",
+  "name": "Fort Smith",
+  "x": 8107,
+  "y": 20458
+ },
+ "60518D5CCDC00001": {
+  "id": "viewpoints.azgrand",
+  "name": "Velký kaňon",
+  "x": -73225,
+  "y": 9205
+ },
+ "6042453927400001": {
+  "id": "viewpoints.azhoover",
+  "name": "Hooverova přehrada",
+  "x": -81920,
+  "y": 7220
+ },
+ "6052D5BAE8C00001": {
+  "id": "viewpoints.azwinslow",
+  "name": "Winslow",
+  "x": -66688,
+  "y": 16938
+ },
+ "57ABB6542EAC0000": {
+  "id": "viewpoints.caborax",
+  "name": "Borax",
+  "x": -97765,
+  "y": 10242
+ },
+ "47A8FECC7DC70001": {
+  "id": "viewpoints.caburney",
+  "name": "Vyhlídka na Burney",
+  "x": -116368,
+  "y": -28199
+ },
+ "57AF71C498AC0000": {
+  "id": "viewpoints.cacoronadois",
+  "name": "Ostrov Coronado",
+  "x": -100661,
+  "y": 23695
+ },
+ "528AAE0E702C0000": {
+  "id": "viewpoints.cafresnost",
+  "name": "Fresno",
+  "x": -105852,
+  "y": 716
+ },
+ "52857A2BB02C0002": {
+  "id": "viewpoints.cagoldengate",
+  "name": "Most Golden Gate",
+  "x": -116536,
+  "y": -10784
+ },
+ "5289BCD7792C0000": {
+  "id": "viewpoints.calighthouse",
+  "name": "Santa Cruz - maják",
+  "x": -115330,
+  "y": -3390
+ },
+ "52856EBC652C0000": {
+  "id": "viewpoints.caolmstedpoi",
+  "name": "Yosemite - Olmsted Point",
+  "x": -104504,
+  "y": -6702
+ },
+ "57AF6876032C0000": {
+  "id": "viewpoints.caportoflong",
+  "name": "Přístav Long Beach",
+  "x": -104091,
+  "y": 19192
+ },
+ "47A91AA4F8070001": {
+  "id": "viewpoints.carichmond",
+  "name": "Richmondský most",
+  "x": -114569,
+  "y": -11441
+ },
+ "5284DCE5C7AC0001": {
+  "id": "viewpoints.carockycreek",
+  "name": "CA-1 - Rocky Creek",
+  "x": -114093,
+  "y": 1848
+ },
+ "57B51A775B2C0000": {
+  "id": "viewpoints.casantamonic",
+  "name": "Santa Monica",
+  "x": -104738,
+  "y": 15943
+ },
+ "39DEBDB8A3450000": {
+  "id": "viewpoints.coairport",
+  "name": "Letiště Denver",
+  "x": -35134,
+  "y": -6814
+ },
+ "39E3C3485A850000": {
+  "id": "viewpoints.coeisen",
+  "name": "Eisenhowerův tunel",
+  "x": -43718,
+  "y": -5212
+ },
+ "39DEBF3067450000": {
+  "id": "viewpoints.cofour",
+  "name": "Památník čtyř rohů",
+  "x": -58673,
+  "y": 5785
+ },
+ "39DEBFF828C50000": {
+  "id": "viewpoints.coglenwood",
+  "name": "Kaňon Glenwood",
+  "x": -47795,
+  "y": -6608
+ },
+ "39DEBEA8C1050000": {
+  "id": "viewpoints.cogold",
+  "name": "Zlatý důl Cripple Creek & Victor",
+  "x": -41582,
+  "y": -1349
+ },
+ "39DEC100F1850003": {
+  "id": "viewpoints.comil",
+  "name": "Milionová dálnice",
+  "x": -51870,
+  "y": 2052
+ },
+ "39DEC2B839050000": {
+  "id": "viewpoints.cored",
+  "name": "Most Red Cliff",
+  "x": -45998,
+  "y": -3922
+ },
+ "39E3C44C2F850000": {
+  "id": "viewpoints.corocky",
+  "name": "Silnice ve Skalnatých horách",
+  "x": -42418,
+  "y": -10707
+ },
+ "39DEBB0436C50000": {
+  "id": "viewpoints.cosprings",
+  "name": "Colorado Springs",
+  "x": -39082,
+  "y": -796
+ },
+ "39DEC1D057050000": {
+  "id": "viewpoints.cowolf",
+  "name": "Průmysk Wolf Creek",
+  "x": -49330,
+  "y": 4793
+ },
+ "5B95CE1F53AC0000": {
+  "id": "viewpoints.iaauburn",
+  "name": "Auburn",
+  "x": 5196,
+  "y": -18680
+ },
+ "5542542AB50C0001": {
+  "id": "viewpoints.iaburlington",
+  "name": "Burlington",
+  "x": 20728,
+  "y": -10785
+ },
+ "5B94741C522C0000": {
+  "id": "viewpoints.iacedarrapid",
+  "name": "Cedar Rapids",
+  "x": 17179,
+  "y": -18854
+ },
+ "5B8000ED79AC0000": {
+  "id": "viewpoints.iadavenport",
+  "name": "Davenport",
+  "x": 21843,
+  "y": -15436
+ },
+ "5B4C25D310AC0000": {
+  "id": "viewpoints.iadreamfield",
+  "name": "Dream Field",
+  "x": 20101,
+  "y": -21224
+ },
+ "5BB53B53E32C0001": {
+  "id": "viewpoints.iadubuquedam",
+  "name": "Zdymadlo a přehrada č. 11 poblíž Dubuque",
+  "x": 21237,
+  "y": -22100
+ },
+ "5B7510957F2C0000": {
+  "id": "viewpoints.iaoskaloosa",
+  "name": "Oskaloosa",
+  "x": 14396,
+  "y": -14220
+ },
+ "5B8F70883AAC0000": {
+  "id": "viewpoints.iaspencer",
+  "name": "Spencer",
+  "x": 3908,
+  "y": -23965
+ },
+ "5B562B55F52C0000": {
+  "id": "viewpoints.iatraer",
+  "name": "Traer",
+  "x": 13672,
+  "y": -18864
+ },
+ "5B7642F2B22C0000": {
+  "id": "viewpoints.iawaterloo",
+  "name": "Waterloo",
+  "x": 14700,
+  "y": -21149
+ },
+ "388206B803C70001": {
+  "id": "viewpoints.idboise",
+  "name": "Město Boise",
+  "x": -80101,
+  "y": -35634
+ },
+ "388205C4E4470001": {
+  "id": "viewpoints.idcraters",
+  "name": "Národní památka a přírodní rezervace Craters of the Moon",
+  "x": -71625,
+  "y": -32509
+ },
+ "3882048426C70001": {
+  "id": "viewpoints.idgalena",
+  "name": "Průsmyk Galena",
+  "x": -74663,
+  "y": -36644
+ },
+ "3882093417C70001": {
+  "id": "viewpoints.ididahof",
+  "name": "Město Idaho Falls",
+  "x": -65100,
+  "y": -32558
+ },
+ "3881FDC024870000": {
+  "id": "viewpoints.idkennecott",
+  "name": "Důl Bingham Canyon",
+  "x": -70175,
+  "y": -14945
+ },
+ "3882085CCE870001": {
+  "id": "viewpoints.idmccall",
+  "name": "Městečko McCall",
+  "x": -79301,
+  "y": -42328
+ },
+ "38820A081D870001": {
+  "id": "viewpoints.idmidvale",
+  "name": "Odpočívadlo na Midvale Hill",
+  "x": -82364,
+  "y": -40553
+ },
+ "38820528A3470001": {
+  "id": "viewpoints.idperrine",
+  "name": "Perrineho most",
+  "x": -74988,
+  "y": -30087
+ },
+ "388203E4A5870001": {
+  "id": "viewpoints.idpotato",
+  "name": "Bramborová farma ve Twin Falls",
+  "x": -76516,
+  "y": -28044
+ },
+ "388207643F070001": {
+  "id": "viewpoints.idsandpoint",
+  "name": "Město Sandpoint",
+  "x": -76886,
+  "y": -61686
+ },
+ "3928B018B1070001": {
+  "id": "viewpoints.idtimber",
+  "name": "Oblast těžby dřeva",
+  "x": -80288,
+  "y": -55093
+ },
+ "60D0B084C8300001": {
+  "id": "viewpoints.ilbannermars",
+  "name": "Státní rybářská a přírodní rezervace Banner Marsh",
+  "x": 25096,
+  "y": -9258
+ },
+ "600E8F0BC1300001": {
+  "id": "viewpoints.ilbloomingto",
+  "name": "Bloomington",
+  "x": 31653,
+  "y": -8653
+ },
+ "6061C280B63C0001": {
+  "id": "viewpoints.ilchampaign",
+  "name": "Champaign",
+  "x": 35073,
+  "y": -5714
+ },
+ "607CC6FDC1300000": {
+  "id": "viewpoints.ilchicagodow",
+  "name": "Centrum města Chicago",
+  "x": 34142,
+  "y": -18270
+ },
+ "61B33D3E2C300001": {
+  "id": "viewpoints.ilchicagoriv",
+  "name": "Řeka Chicago",
+  "x": 35620,
+  "y": -19312
+ },
+ "60CC6553DD300001": {
+  "id": "viewpoints.ileaststloui",
+  "name": "East St. Louis",
+  "x": 26213,
+  "y": 1442
+ },
+ "607BC022EB300000": {
+  "id": "viewpoints.ileffingham",
+  "name": "Effingham",
+  "x": 32026,
+  "y": -2041
+ },
+ "60F27147FE300000": {
+  "id": "viewpoints.ilgalena",
+  "name": "Galena",
+  "x": 23189,
+  "y": -19697
+ },
+ "60F59D5B3BB00001": {
+  "id": "viewpoints.illittlegras",
+  "name": "Přehrada Little Grassy Lake",
+  "x": 30218,
+  "y": 6644
+ },
+ "60F1317200B00001": {
+  "id": "viewpoints.illonghollow",
+  "name": "Long Hollow",
+  "x": 24533,
+  "y": -19525
+ },
+ "6077A7A71AB00001": {
+  "id": "viewpoints.ilmarion",
+  "name": "Marion",
+  "x": 32662,
+  "y": 6065
+ },
+ "60F0033B0FB00001": {
+  "id": "viewpoints.ilmerwinpres",
+  "name": "Přírodní rezervace Merwin",
+  "x": 31751,
+  "y": -11491
+ },
+ "60C096E7F0B00001": {
+  "id": "viewpoints.ilpeoria",
+  "name": "Peoria",
+  "x": 26750,
+  "y": -11157
+ },
+ "60F54446F7300001": {
+  "id": "viewpoints.ilquarry",
+  "name": "Marionský lom",
+  "x": 29984,
+  "y": 4287
+ },
+ "60C14BC0EC300001": {
+  "id": "viewpoints.ilquincy",
+  "name": "Quincy",
+  "x": 20841,
+  "y": -6493
+ },
+ "618EF64B07410000": {
+  "id": "viewpoints.ilrandlkdam",
+  "name": "Přehrada Rand Lake",
+  "x": 30686,
+  "y": 3527
+ },
+ "607C51CFD1B00000": {
+  "id": "viewpoints.ilrockford",
+  "name": "Rockford",
+  "x": 28083,
+  "y": -19953
+ },
+ "6076A704DEB00001": {
+  "id": "viewpoints.ilspringfiel",
+  "name": "Springfield",
+  "x": 27112,
+  "y": -5303
+ },
+ "502C759152AC0000": {
+  "id": "viewpoints.kscattlepens",
+  "name": "Ohrady pro skot v Bazaaru",
+  "x": -2299,
+  "y": 4792
+ },
+ "502C97E6802C0000": {
+  "id": "viewpoints.kseldorado",
+  "name": "El Dorado",
+  "x": -3846,
+  "y": 6686
+ },
+ "502C91D5C52C0000": {
+  "id": "viewpoints.ksentrancedo",
+  "name": "Vjezd do Dodge City",
+  "x": -16768,
+  "y": 6169
+ },
+ "502C7D75692C0002": {
+  "id": "viewpoints.ksfarmarea",
+  "name": "Farma a okolí",
+  "x": -2704,
+  "y": 4090
+ },
+ "502CAC5C2EAC0000": {
+  "id": "viewpoints.kshutcheleva",
+  "name": "Sila v Hutchinsonu",
+  "x": -9194,
+  "y": 4531
+ },
+ "505BB70F23AC0000": {
+  "id": "viewpoints.ksjunction",
+  "name": "Centrum města Junction City",
+  "x": -3917,
+  "y": -288
+ },
+ "502CB37394AC0000": {
+  "id": "viewpoints.kskansas",
+  "name": "Kansas City",
+  "x": 6298,
+  "y": -1582
+ },
+ "502CA3C714AC0000": {
+  "id": "viewpoints.ksmonumentro",
+  "name": "Monument Rocks",
+  "x": -21273,
+  "y": 1802
+ },
+ "502CC1F05DAC0000": {
+  "id": "viewpoints.ksmountsunfl",
+  "name": "Mount Sunflower",
+  "x": -25133,
+  "y": -2379
+ },
+ "502C8DF8FBAC0000": {
+  "id": "viewpoints.ksrosalia",
+  "name": "Hranice Butler County",
+  "x": -1844,
+  "y": 6592
+ },
+ "5C4906F5193D0000": {
+  "id": "viewpoints.laatchafalay",
+  "name": "Bažina Atchafalaya",
+  "x": 20902,
+  "y": 47463
+ },
+ "5C6A33DA48BD0000": {
+  "id": "viewpoints.laaveryislan",
+  "name": "Avery Island",
+  "x": 20500,
+  "y": 51778
+ },
+ "5C9EA5C44C3D0005": {
+  "id": "viewpoints.labatonrouge",
+  "name": "Baton Rouge",
+  "x": 24085,
+  "y": 46368
+ },
+ "5CCBCB97ECBD0000": {
+  "id": "viewpoints.lahouma",
+  "name": "Houma",
+  "x": 25066,
+  "y": 52627
+ },
+ "5CBB94A51ABD0000": {
+  "id": "viewpoints.lalakecharle",
+  "name": "Lake Charles",
+  "x": 12848,
+  "y": 48550
+ },
+ "5D7F4165F4BD0001": {
+  "id": "viewpoints.laneworleans",
+  "name": "New Orleans",
+  "x": 29519,
+  "y": 49465
+ },
+ "5E4D7B9930BD0000": {
+  "id": "viewpoints.laoldriverda",
+  "name": "Přehrady Old River",
+  "x": 20803,
+  "y": 42728
+ },
+ "5C6D2A6F62BD0001": {
+  "id": "viewpoints.laponchatrai",
+  "name": "Jezero Pontchartrain",
+  "x": 28676,
+  "y": 46486
+ },
+ "5EBBE93A18BD0000": {
+  "id": "viewpoints.laportfourch",
+  "name": "Port Fourchon",
+  "x": 28557,
+  "y": 53895
+ },
+ "5E12E2E7CABD0000": {
+  "id": "viewpoints.lashreveport",
+  "name": "Shreveport",
+  "x": 11745,
+  "y": 35130
+ },
+ "589D86B2A1170001": {
+  "id": "viewpoints.mocapegirard",
+  "name": "Cape Girardeau",
+  "x": 29724,
+  "y": 7499
+ },
+ "588DADCB4B170000": {
+  "id": "viewpoints.mocolumbia",
+  "name": "Columbia",
+  "x": 15487,
+  "y": 297
+ },
+ "586E155CF3970000": {
+  "id": "viewpoints.mofarms",
+  "name": "Náhorní farmy",
+  "x": 11936,
+  "y": -8828
+ },
+ "5868E0E72F170000": {
+  "id": "viewpoints.mojefferson",
+  "name": "Jefferson City",
+  "x": 17156,
+  "y": 2214
+ },
+ "5893FE7E63170000": {
+  "id": "viewpoints.mojoplin",
+  "name": "Joplin",
+  "x": 7058,
+  "y": 10932
+ },
+ "5888B49331170000": {
+  "id": "viewpoints.mojoseph",
+  "name": "St. Joseph",
+  "x": 4474,
+  "y": -5603
+ },
+ "58B29E8AD7170000": {
+  "id": "viewpoints.mokansasmo",
+  "name": "Kansas City",
+  "x": 8527,
+  "y": -803
+ },
+ "5878CBC19E170000": {
+  "id": "viewpoints.mokirksville",
+  "name": "Kirksville",
+  "x": 14935,
+  "y": -6820
+ },
+ "5899283055170000": {
+  "id": "viewpoints.molouis",
+  "name": "St. Louis",
+  "x": 25532,
+  "y": 1459
+ },
+ "58742FC655970000": {
+  "id": "viewpoints.momaryville",
+  "name": "Maryville",
+  "x": 5305,
+  "y": -7788
+ },
+ "5869FB209D170000": {
+  "id": "viewpoints.monationalfo",
+  "name": "Národní les Marka Twaina",
+  "x": 22053,
+  "y": 7926
+ },
+ "56E21B33A1970000": {
+  "id": "viewpoints.moozark",
+  "name": "Jezera Ozark",
+  "x": 14733,
+  "y": 4699
+ },
+ "586EFA0F8F170000": {
+  "id": "viewpoints.mopoplarbluf",
+  "name": "Poplar Bluff",
+  "x": 24843,
+  "y": 12267
+ },
+ "5873126A3D170000": {
+  "id": "viewpoints.morolla",
+  "name": "Rolla",
+  "x": 18781,
+  "y": 6145
+ },
+ "5879718286970000": {
+  "id": "viewpoints.mosedalia",
+  "name": "Sedalia",
+  "x": 12376,
+  "y": 1767
+ },
+ "58AD4F3266170000": {
+  "id": "viewpoints.mospringfiel",
+  "name": "Springfield",
+  "x": 13195,
+  "y": 9159
+ },
+ "58B3FD7274170000": {
+  "id": "viewpoints.moundergroun",
+  "name": "Podzemí Kansas City",
+  "x": 10147,
+  "y": -1978
+ },
+ "4624624C4F220001": {
+  "id": "viewpoints.mtbillings",
+  "name": "Město Billings",
+  "x": -48760,
+  "y": -42728
+ },
+ "468F2414FE8E0006": {
+  "id": "viewpoints.mtbutte",
+  "name": "Město Butte",
+  "x": -64130,
+  "y": -46178
+ },
+ "468F25B0BB8E0001": {
+  "id": "viewpoints.mtearthquake",
+  "name": "Jezero Earthquake",
+  "x": -61794,
+  "y": -40630
+ },
+ "45B50610D8CE0000": {
+  "id": "viewpoints.mtflatheadlk",
+  "name": "Jezero Flathead",
+  "x": -69039,
+  "y": -56601
+ },
+ "46112688994E0000": {
+  "id": "viewpoints.mtglaciernp",
+  "name": "Národní park Glacier",
+  "x": -65803,
+  "y": -62026
+ },
+ "445D47886F5A0001": {
+  "id": "viewpoints.mtgreatf",
+  "name": "Great Falls",
+  "x": -57493,
+  "y": -54562
+ },
+ "468F280C20CE0000": {
+  "id": "viewpoints.mtlewistown",
+  "name": "Lewistown",
+  "x": -52007,
+  "y": -49434
+ },
+ "45AB0AB43ACE0000": {
+  "id": "viewpoints.mtpeckspillw",
+  "name": "Přepad přehrady Fort Peck",
+  "x": -37565,
+  "y": -52728
+ },
+ "45AEDB4C6B4E0000": {
+  "id": "viewpoints.mtsignalpeak",
+  "name": "Uhelný důl Signal Peak",
+  "x": -46821,
+  "y": -45633
+ },
+ "46A6BB54CA0E0000": {
+  "id": "viewpoints.mtthompsonf",
+  "name": "Thompson Falls (vzpomínka na 18 WoS)",
+  "x": -73498,
+  "y": -56622
+ },
+ "47CE6E30E80E0001": {
+  "id": "viewpoints.mtyellowston",
+  "name": "Yellowstonský národní park",
+  "x": -59809,
+  "y": -38540
+ },
+ "52FDDED27D2C0000": {
+  "id": "viewpoints.nearchway",
+  "name": "Great Platte River Road Archway Monument",
+  "x": -13110,
+  "y": -10120
+ },
+ "52FD9BE56F2C0004": {
+  "id": "viewpoints.nebrownville",
+  "name": "Brownville Boat",
+  "x": 1526,
+  "y": -7721
+ },
+ "52EED8199C2C0000": {
+  "id": "viewpoints.necarhenge",
+  "name": "Carhenge",
+  "x": -28183,
+  "y": -19553
+ },
+ "52EECE14E1AC0000": {
+  "id": "viewpoints.nechimney",
+  "name": "Chimney Rock",
+  "x": -30913,
+  "y": -16853
+ },
+ "52EEFC00E5AC0002": {
+  "id": "viewpoints.negoldentwr",
+  "name": "Golden Spike Tower",
+  "x": -21204,
+  "y": -13286
+ },
+ "52EEF95E6EAC0000": {
+  "id": "viewpoints.nelakemccona",
+  "name": "Jezero McConaughy",
+  "x": -24481,
+  "y": -14814
+ },
+ "52FDB59B4D2C0000": {
+  "id": "viewpoints.nescottsbluf",
+  "name": "Scotts Bluff National Monument",
+  "x": -33100,
+  "y": -17278
+ },
+ "52E8D0BDB62C0000": {
+  "id": "viewpoints.nescotttwr",
+  "name": "Scott Lookout Tower",
+  "x": -17598,
+  "y": -16841
+ },
+ "52EEA9994DAC0003": {
+  "id": "viewpoints.neus20overlo",
+  "name": "Scénický výhled z US 20",
+  "x": -31680,
+  "y": -22484
+ },
+ "3A99E6907E470001": {
+  "id": "viewpoints.nm64rest",
+  "name": "Odpočívadlo na US 64",
+  "x": -40494,
+  "y": 11901
+ },
+ "60E53F461B1A0000": {
+  "id": "viewpoints.nm66w",
+  "name": "Odpočívadlo na Route 66w",
+  "x": -42301,
+  "y": 20250
+ },
+ "6061C3338B400001": {
+  "id": "viewpoints.nmalbuq",
+  "name": "Albuquerque",
+  "x": -49583,
+  "y": 19453
+ },
+ "3A9A030C0DC70001": {
+  "id": "viewpoints.nmlincoln",
+  "name": "Historický Lincolnův památník",
+  "x": -43542,
+  "y": 29342
+ },
+ "3A8FC848E6470000": {
+  "id": "viewpoints.nmroswell",
+  "name": "Město Roswell",
+  "x": -39715,
+  "y": 29774
+ },
+ "3A8FE0DC9B470001": {
+  "id": "viewpoints.nmsanta",
+  "name": "Město Santa Fe",
+  "x": -44364,
+  "y": 15685
+ },
+ "3A909C0C73070001": {
+  "id": "viewpoints.nmus82",
+  "name": "Odpočívadlo na US 82",
+  "x": -44381,
+  "y": 31271
+ },
+ "3A902360BB070001": {
+  "id": "viewpoints.nmus84",
+  "name": "Odpočívadlo na US 84",
+  "x": -45869,
+  "y": 13857
+ },
+ "3A9A438CCEC70001": {
+  "id": "viewpoints.nmvaughn",
+  "name": "Město Vaughn",
+  "x": -42435,
+  "y": 23038
+ },
+ "60E5451ECD1A0000": {
+  "id": "viewpoints.nmwelcome",
+  "name": "Odpočívadlo u arizonského návštěvnického centra",
+  "x": -59941,
+  "y": 15987
+ },
+ "4D563ACC704E0003": {
+  "id": "viewpoints.okardmore",
+  "name": "Ardmore",
+  "x": -3332,
+  "y": 23634
+ },
+ "4D55EE3CE84E0000": {
+  "id": "viewpoints.okbeaversben",
+  "name": "Státní park Beavers Bend",
+  "x": 6489,
+  "y": 24383
+ },
+ "4D55E87CFC8E0000": {
+  "id": "viewpoints.okboise",
+  "name": "Boise City",
+  "x": -29157,
+  "y": 11531
+ },
+ "4D55E52C2E4E0000": {
+  "id": "viewpoints.okglossmount",
+  "name": "Státní park Gloss Mountain",
+  "x": -12295,
+  "y": 15014
+ },
+ "4D55EB78730E0000": {
+  "id": "viewpoints.oklawton",
+  "name": "Továrna na pneumatiky v Lawtonu",
+  "x": -12802,
+  "y": 23614
+ },
+ "4D5645588F4E0000": {
+  "id": "viewpoints.okmcalester",
+  "name": "McAlester",
+  "x": 1015,
+  "y": 21773
+ },
+ "4D55E3582E8E0000": {
+  "id": "viewpoints.okoklahoma",
+  "name": "Oklahoma City",
+  "x": -6445,
+  "y": 19114
+ },
+ "4D565000474E0000": {
+  "id": "viewpoints.okspillway",
+  "name": "Přepad jezera Hugo",
+  "x": 2978,
+  "y": 26786
+ },
+ "4D55E10C96CE0000": {
+  "id": "viewpoints.oktulsa",
+  "name": "Tulsa",
+  "x": -1243,
+  "y": 16103
+ },
+ "4D55E5F42F0E0001": {
+  "id": "viewpoints.okwoodward",
+  "name": "Woodward",
+  "x": -15149,
+  "y": 14232
+ },
+ "3B1F219820470001": {
+  "id": "viewpoints.or395",
+  "name": "Vyhlídka na US 395",
+  "x": -91694,
+  "y": -45643
+ },
+ "3AB451CCBAC70001": {
+  "id": "viewpoints.orastoria",
+  "name": "Most mezi Astorií a Meglerem",
+  "x": -106945,
+  "y": -57412
+ },
+ "3B48C8C08E070001": {
+  "id": "viewpoints.orbiggs",
+  "name": "Biggs Junction",
+  "x": -95785,
+  "y": -50792
+ },
+ "3AB4C0C054870001": {
+  "id": "viewpoints.ordalles",
+  "name": "Město The Dalles",
+  "x": -98587,
+  "y": -50720
+ },
+ "3AAF88B063870001": {
+  "id": "viewpoints.orlighthouse",
+  "name": "Maják Yaquina Head",
+  "x": -110952,
+  "y": -50915
+ },
+ "3AB4A460BA470001": {
+  "id": "viewpoints.ornewport",
+  "name": "Most přes zátoku Yaquina v Newportu",
+  "x": -110891,
+  "y": -48760
+ },
+ "3B1EF5A03F870001": {
+  "id": "viewpoints.orpaper",
+  "name": "Oregonská papírna",
+  "x": -106260,
+  "y": -43773
+ },
+ "3B4D2AE8C8070001": {
+  "id": "viewpoints.orport",
+  "name": "Portlandská loděnice",
+  "x": -105138,
+  "y": -54256
+ },
+ "3B1ED3B06D070001": {
+  "id": "viewpoints.orsequoia",
+  "name": "Sekvojový les na US 199",
+  "x": -115181,
+  "y": -34398
+ },
+ "3AAFBA24C1070001": {
+  "id": "viewpoints.orthor",
+  "name": "Thorova studna",
+  "x": -112343,
+  "y": -46039
+ },
+ "624648566BAC0000": {
+  "id": "viewpoints.sdbadlands",
+  "name": "Národní park Badlands",
+  "x": -25033,
+  "y": -26509
+ },
+ "6231A81F69AC0000": {
+  "id": "viewpoints.sdchamberlai",
+  "name": "Chamberlainské návštěvnické centrum",
+  "x": -12923,
+  "y": -26876
+ },
+ "6333EE7F8AAC0000": {
+  "id": "viewpoints.sdcorn",
+  "name": "Aréna Corn Palace",
+  "x": -7904,
+  "y": -27763
+ },
+ "62F56163F92C0001": {
+  "id": "viewpoints.sddeadwood",
+  "name": "Deadwood",
+  "x": -31287,
+  "y": -31615
+ },
+ "621D73FF1BAC0000": {
+  "id": "viewpoints.sdf",
+  "name": "Park v Sioux Falls",
+  "x": -3805,
+  "y": -25826
+ },
+ "62314777702C0000": {
+  "id": "viewpoints.sdfaith",
+  "name": "Faith",
+  "x": -23735,
+  "y": -34849
+ },
+ "63397976232C0000": {
+  "id": "viewpoints.sdhotsprings",
+  "name": "Hot Springs",
+  "x": -31572,
+  "y": -26201
+ },
+ "6221C2F21C2C0000": {
+  "id": "viewpoints.sdrandalldam",
+  "name": "Přehrada Fort Randall",
+  "x": -10635,
+  "y": -22999
+ },
+ "6222A114B82C0000": {
+  "id": "viewpoints.sdrevagap",
+  "name": "Kemp Reva Gap",
+  "x": -27732,
+  "y": -36901
+ },
+ "62F413F5132C0001": {
+  "id": "viewpoints.sdrush",
+  "name": "Mount Rushmore",
+  "x": -30753,
+  "y": -27773
+ },
+ "6232712B2AAC0000": {
+  "id": "viewpoints.sdsturgis",
+  "name": "Sturgis",
+  "x": -29160,
+  "y": -31911
+ },
+ "623BBBD6172C0000": {
+  "id": "viewpoints.sdwall",
+  "name": "Wall",
+  "x": -24563,
+  "y": -28949
+ },
+ "621C9CD4CF2C0001": {
+  "id": "viewpoints.sdwaubay",
+  "name": "Waubay",
+  "x": -6341,
+  "y": -36341
+ },
+ "477283BC4E050000": {
+  "id": "viewpoints.txadrian",
+  "name": "Město Adrian",
+  "x": -30526,
+  "y": 20394
+ },
+ "477283D846050000": {
+  "id": "viewpoints.txamarillo",
+  "name": "Město Amarillo",
+  "x": -26673,
+  "y": 19899
+ },
+ "477283F862850000": {
+  "id": "viewpoints.txaustin",
+  "name": "Město Austin",
+  "x": -9041,
+  "y": 50082
+ },
+ "4772841477C50000": {
+  "id": "viewpoints.txbigspring",
+  "name": "Město Big Spring",
+  "x": -25539,
+  "y": 37669
+ },
+ "47728430B3050000": {
+  "id": "viewpoints.txbuna",
+  "name": "Okres Buna",
+  "x": 9854,
+  "y": 47186
+ },
+ "477284F4D8850000": {
+  "id": "viewpoints.txcapitan",
+  "name": "El Capitan",
+  "x": -42245,
+  "y": 38019
+ },
+ "4772844C9EC50000": {
+  "id": "viewpoints.txcorpus",
+  "name": "Město Corpus Christi",
+  "x": -6190,
+  "y": 62968
+ },
+ "4772846C8FC50000": {
+  "id": "viewpoints.txcorsicana",
+  "name": "Město Corsicana",
+  "x": -2808,
+  "y": 39321
+ },
+ "4772848C1B850000": {
+  "id": "viewpoints.txdelrio",
+  "name": "Město Del Rio",
+  "x": -23233,
+  "y": 54051
+ },
+ "477284C4AA450000": {
+  "id": "viewpoints.txelairp",
+  "name": "Letiště El Paso",
+  "x": -47030,
+  "y": 37386
+ },
+ "4772852CEB050000": {
+  "id": "viewpoints.txfort",
+  "name": "Město Fort Stockton",
+  "x": -33432,
+  "y": 44954
+ },
+ "4772856011850000": {
+  "id": "viewpoints.txfred",
+  "name": "Město Fredericksburg",
+  "x": -13311,
+  "y": 48945
+ },
+ "47728594DAC50008": {
+  "id": "viewpoints.txgalveston",
+  "name": "Město Galveston",
+  "x": 5804,
+  "y": 55165
+ },
+ "477285CCE4C50000": {
+  "id": "viewpoints.txgateway",
+  "name": "Brána do Texasu",
+  "x": -50292,
+  "y": 36890
+ },
+ "477285F8C2450000": {
+  "id": "viewpoints.txgovernor",
+  "name": "Most Governor's Landing",
+  "x": -24785,
+  "y": 52494
+ },
+ "47728614F8450000": {
+  "id": "viewpoints.txlaredo",
+  "name": "Město Laredo",
+  "x": -18119,
+  "y": 65686
+ },
+ "4772863C80850000": {
+  "id": "viewpoints.txlivingston",
+  "name": "Jezero Livingston",
+  "x": 3599,
+  "y": 45839
+ },
+ "47728664C1850000": {
+  "id": "viewpoints.txmarfa",
+  "name": "Světla z Marfy",
+  "x": -38380,
+  "y": 48151
+ },
+ "4772868CD5450000": {
+  "id": "viewpoints.txpalacios",
+  "name": "Město Palacios",
+  "x": -531,
+  "y": 58491
+ },
+ "477286B880050000": {
+  "id": "viewpoints.txpecan",
+  "name": "Pekanová farma",
+  "x": -14925,
+  "y": 37305
+ },
+ "477286DC35C50000": {
+  "id": "viewpoints.txpecos",
+  "name": "Městečko Pecos",
+  "x": -35816,
+  "y": 41306
+ },
+ "477286F84F850000": {
+  "id": "viewpoints.txpecosbr",
+  "name": "Řeka Pecos",
+  "x": -27410,
+  "y": 51177
+ },
+ "4772871423850000": {
+  "id": "viewpoints.txquarry",
+  "name": "Lom",
+  "x": -10918,
+  "y": 50980
+ },
+ "4772876459050000": {
+  "id": "viewpoints.txsalt",
+  "name": "Solné pláně",
+  "x": -42880,
+  "y": 39095
+ },
+ "477287A854050000": {
+  "id": "viewpoints.txsangelo",
+  "name": "Město San Angelo",
+  "x": -20807,
+  "y": 43072
+ },
+ "477287FCE8C50000": {
+  "id": "viewpoints.txsilver",
+  "name": "Odpočívadlo Silver Falls",
+  "x": -24023,
+  "y": 29656
+ },
+ "4772882055C50000": {
+  "id": "viewpoints.txspace",
+  "name": "Kosmodrom",
+  "x": -4690,
+  "y": 73611
+ },
+ "47728850C9050000": {
+  "id": "viewpoints.txuvalde",
+  "name": "Město Uvalde",
+  "x": -19003,
+  "y": 55118
+ },
+ "47728878B1850001": {
+  "id": "viewpoints.txvanho",
+  "name": "Město Van Horn",
+  "x": -42415,
+  "y": 42976
+ },
+ "477288A059050000": {
+  "id": "viewpoints.txwind",
+  "name": "Větrné elektrárny",
+  "x": -25123,
+  "y": 43965
+ },
+ "3881FE644D070000": {
+  "id": "viewpoints.utgeorge",
+  "name": "Město St. George",
+  "x": -78511,
+  "y": 1746
+ },
+ "3882020CC1070000": {
+  "id": "viewpoints.utglen",
+  "name": "Most u přehrady Glen Canyon",
+  "x": -69463,
+  "y": 4857
+ },
+ "388201B814870000": {
+  "id": "viewpoints.uthole",
+  "name": "Hole N\" The Rock",
+  "x": -58660,
+  "y": -1277
+ },
+ "3882026416470000": {
+  "id": "viewpoints.uthoover",
+  "name": "Hooverovo odpočívadlo",
+  "x": -70909,
+  "y": -2267
+ },
+ "595B8E48329A0446": {
+  "id": "viewpoints.utmonument",
+  "name": "Údolí monumentů",
+  "x": -63751,
+  "y": 6167
+ },
+ "3882013070870000": {
+  "id": "viewpoints.utmoqui",
+  "name": "Jeskyně Moqui",
+  "x": -73759,
+  "y": 2568
+ },
+ "38820014AB070000": {
+  "id": "viewpoints.utoil",
+  "name": "Utažská ropná pole",
+  "x": -59170,
+  "y": -11779
+ },
+ "388200D838870000": {
+  "id": "viewpoints.utsalt",
+  "name": "Solné pláně Bonneville",
+  "x": -73884,
+  "y": -17240
+ },
+ "3881FED438C70000": {
+  "id": "viewpoints.utswell",
+  "name": "Oblast San Rafael Swell",
+  "x": -63611,
+  "y": -4918
+ },
+ "3997C09C42070000": {
+  "id": "viewpoints.wacoulee",
+  "name": "Přehrada Grand Coulee",
+  "x": -87101,
+  "y": -61838
+ },
+ "38CD8B006AC50000": {
+  "id": "viewpoints.wadarwing",
+  "name": "Letecká továrna",
+  "x": -100034,
+  "y": -65315
+ },
+ "38CD7C50E7450000": {
+  "id": "viewpoints.wadeception",
+  "name": "Klamný průliv",
+  "x": -98869,
+  "y": -67595
+ },
+ "399834E049C70000": {
+  "id": "viewpoints.wadowntown",
+  "name": "Centrum města Seattle",
+  "x": -100151,
+  "y": -62590
+ },
+ "38CD6498BFC50000": {
+  "id": "viewpoints.waeverett",
+  "name": "Otočný most v Everettu",
+  "x": -98302,
+  "y": -65911
+ },
+ "38FC775C53C50000": {
+  "id": "viewpoints.waforest",
+  "name": "Oblast těžby dřeva ve Washingtonu",
+  "x": -95803,
+  "y": -68872
+ },
+ "38CD295C7BC50000": {
+  "id": "viewpoints.wahelen",
+  "name": "Národní vulkanická památka Mount St. Helens",
+  "x": -99123,
+  "y": -55758
+ },
+ "399A469CFC050000": {
+  "id": "viewpoints.wakenworth",
+  "name": "Továrna Kenworth",
+  "x": -98983,
+  "y": -61660
+ },
+ "38CD3AB042050000": {
+  "id": "viewpoints.waseaport",
+  "name": "Přístav Seattle",
+  "x": -100527,
+  "y": -62455
+ },
+ "38CD6F80D5050000": {
+  "id": "viewpoints.wavantage",
+  "name": "Most Vantage",
+  "x": -91395,
+  "y": -57670
+ },
+ "3E10821CE5460001": {
+  "id": "viewpoints.wyalpine",
+  "name": "Alpine",
+  "x": -62122,
+  "y": -28332
+ },
+ "3DB63B2085E20000": {
+  "id": "viewpoints.wybearlk",
+  "name": "Medvědí jezero",
+  "x": -63505,
+  "y": -22749
+ },
+ "3DB3445011510001": {
+  "id": "viewpoints.wybighorn",
+  "name": "Národní les Bighorn",
+  "x": -46119,
+  "y": -36484
+ },
+ "3E2AA3CC7E1A0003": {
+  "id": "viewpoints.wyboysen",
+  "name": "Státní park Boysen",
+  "x": -49342,
+  "y": -30015
+ },
+ "3D5999B4FB110001": {
+  "id": "viewpoints.wycheyenne",
+  "name": "Město Cheyenne",
+  "x": -35431,
+  "y": -16272
+ },
+ "3D77276CD3D60001": {
+  "id": "viewpoints.wydam",
+  "name": "Přehrada Flaming Gorge",
+  "x": -56408,
+  "y": -15071
+ },
+ "3D9CC94C0EDA0001": {
+  "id": "viewpoints.wydevilstwr",
+  "name": "Ďáblova věž",
+  "x": -35380,
+  "y": -34633
+ },
+ "3DE7EF7C98CE0001": {
+  "id": "viewpoints.wyevanston",
+  "name": "Město Evanston",
+  "x": -61206,
+  "y": -18806
+ },
+ "3DA60CC06FE00001": {
+  "id": "viewpoints.wygrandteton",
+  "name": "Národní park Grand Teton",
+  "x": -58366,
+  "y": -33055
+ },
+ "3DA8917CA4D50001": {
+  "id": "viewpoints.wyhalfacre",
+  "name": "Hell's Half Acre",
+  "x": -45794,
+  "y": -26271
+ }
+}
