@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\Game;
+use App\Telemetry\JobComputation;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,11 +26,13 @@ class GameDataController extends Controller
                 'car' => self::decoded($j->car),
                 'telemetry' => self::decoded($j->telemetry),
             ]),
-            // The web shows only the drives of buses; SDK does not tell a bus from a truck, a vehicle that drove a bus job is a bus.
-            'drives' => $rows('drives')->whereIn('truck', $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->select('truck'))->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
-                ...(array) $d,
-                'telemetry' => self::decoded($d->telemetry),
-            ]),
+            // The web shows only the drives of buses in ETS2 and cars in ATS; SDK does not tell them from a truck, a vehicle that drove a bus job is a bus.
+            'drives' => $rows('drives')->whereIn('truck', $game === Game::Ats
+                ? JobComputation::namesFile($game, 'cars')
+                : $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->select('truck'))->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
+                    ...(array) $d,
+                    'telemetry' => self::decoded($d->telemetry),
+                ]),
             'depots' => $rows('depots')->orderBy('city')->orderBy('company')->get(['city', 'company']),
             'cancellations' => $rows('cancellations')->orderBy('job_id')->pluck('job_id'),
             // An object even when empty, the web reads it by challenge id.

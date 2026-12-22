@@ -58,6 +58,21 @@ class GameDataTest extends TestCase
             ->assertJsonPath('refuels', [['wall' => '2026-11-16T20:38:32Z', 'game_time' => 150, 'truck' => 'daf.2021', 'litres' => 361.5, 'country' => 'czech', 'garage' => true, 'price' => 1.76]]);
     }
 
+    public function test_drives_of_cars_are_returned_only_in_ats(): void
+    {
+        $user = User::factory()->create();
+        foreach (['ats', 'eut2'] as $game) {
+            foreach (['10' => 'ford.f150_23', '20' => 'volvo.vnl2025', '30' => null] as $id => $truck) {
+                DB::table('drives')->insert(['user_id' => $user->id, 'game' => $game, 'id' => $id, 'truck' => $truck, 'status' => 'finished', 'km' => 2.0, 'telemetry' => '{}']);
+            }
+        }
+        DB::table('drives')->insert(['user_id' => User::factory()->create()->id, 'game' => 'ats', 'id' => '40', 'truck' => 'ford.f150_23', 'status' => 'finished', 'km' => 2.0, 'telemetry' => '{}']);
+        DB::table('game_jobs')->insert(['user_id' => $user->id, 'game' => 'ats', 'id' => '1', 'source' => 'plugin', 'kind' => 'bus', 'status' => 'delivered', 'game_time' => 1, 'truck' => 'volvo.vnl2025']);
+
+        $this->actingAs($user)->getJson('/api/games/ats')->assertOk()->assertJsonPath('drives.*.id', ['10']);
+        $this->getJson('/api/games/eut2')->assertOk()->assertJsonPath('drives', []);
+    }
+
     public function test_position_is_the_latest_own_trace_point(): void
     {
         $user = User::factory()->create();

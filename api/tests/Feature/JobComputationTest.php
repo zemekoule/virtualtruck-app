@@ -486,6 +486,30 @@ class JobComputationTest extends TestCase
         $this->assertSame([(string) self::T], DB::table('drives')->pluck('id')->all());
     }
 
+    /**
+     * @return array<string, array{float, float}>
+     */
+    public static function carJobEnds(): array
+    {
+        return ['long enough for a drive' => [20000, 20.5], 'shorter than a km' => [18400, 18.9]];
+    }
+
+    #[DataProvider('carJobEnds')]
+    public function test_drive_that_was_a_car_job_without_a_logged_start_is_left_out(float $x, float $odometer): void
+    {
+        $pause = 3000;
+        $this->send(DataFile::Events, [['wall' => self::T + $pause + 10, 'game_time' => 1102, 'type' => 'gameplay', 'id' => 'car_job.delivered', 'attrs' => ['revenue' => 900], 'job' => null]]);
+        $this->send(DataFile::Trace, [
+            ...$this->trace(),
+            $this->point($pause, 18000, 240, 18.5, 1100), $this->point($pause + 10, $x, 235, $odometer, 1102),
+            $this->point($pause + 15, $x, 235, $odometer, 1103), $this->point($pause + 20, 24000, 230, 24.5, 1104),
+        ]);
+        $this->compute();
+
+        $this->assertSame([(string) self::T, (string) (self::T + $pause + 15)], array_column($this->drives(), 'id'));
+        $this->assertSame(0, DB::table('game_jobs')->count());
+    }
+
     public function test_drive_shorter_than_a_km_is_left_out(): void
     {
         $this->send(DataFile::Events, [...$this->takeJob(), $this->delivered(20)]);

@@ -153,6 +153,15 @@ class JobBuilder
             }
             $config = $type === 'gameplay' ? (self::JOB_END_EVENTS[self::str($e['id'] ?? null)] ?? null) : null;
             if ($config === null || ! self::truthy($e[$config] ?? null)) {
+                // Plugin < 1.3.0 did not log the start of a car job: the drive up to its end was the job.
+                if ($config === 'car_job' && $free !== null) {
+                    $jobFrom = $this->drives($free, self::int($e['wall']), false)['next_from'];
+                    if ($jobFrom !== null) {
+                        $drives = [...$drives, ...$this->drives($free, $jobFrom - 1, false)['drives']];
+                    }
+                    $free = ['from' => self::int($e['wall']) + 1, 'truck' => $truck];
+                }
+
                 continue;
             }
             $jobId = $e["{$config}_id"] ?? null;

@@ -58,7 +58,7 @@
 [data-theme="journal"] .chip.active { background: var(--bar); border-color: var(--bar); color: var(--paper); }
 [data-theme="journal"] .search { background: none; border: 0; border-bottom: 1.5px solid var(--fg-2); border-radius: 0; }
 [data-theme="journal"] .search input::placeholder { color: var(--muted); font-style: italic; }
-[data-theme="journal"] .primary-button { color: #fff; }
+[data-theme="journal"] .primary-button, [data-theme="journal"] a.primary-button:hover { color: #fff; }
 [data-theme="journal"] .chips button.active, [data-theme="journal"] .book-controls button:hover:not(:disabled) { color: var(--bar); }
 
 [data-theme="journal"] .table-wrap { border-radius: 6px; box-shadow: 0 10px 22px -16px rgba(60, 40, 20, 0.5); }

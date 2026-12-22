@@ -94,7 +94,7 @@ Zakázky, které plugin nezaznamenal (např. z doby před pluginem), a depa jsou
 
 Přihlášený uživatel čte jen svoje data:
 
-- `GET /api/games/<hra>` vrátí `jobs`, `depots`, `cancellations` (id ručně zrušených zakázek) a `refuels`.
+- `GET /api/games/<hra>` vrátí `jobs`, `drives` (jízdy mimo zakázky, v ETS2 autobusů, v ATS aut), `depots`, `cancellations` (id ručně zrušených zakázek) a `refuels`.
 - `GET /api/games/<hra>/position` vrátí `point`, poslední bod stopy (stránka „Živě“).
 - `PUT` / `DELETE /api/games/<hra>/cancellations/<id zakázky>` ručně zruší / obnoví nedokončenou WoT nebo autobusovou zakázku (jejich zrušení hra pluginu nehlásí), jiné odmítne s `422`.
 

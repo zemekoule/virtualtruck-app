@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 import { minutes, useGame, wallTime } from '../format';
 import { GameMap } from '../GameMap';
 import { BackIcon } from '../icons';
@@ -10,6 +10,7 @@ import { Progress } from './JobDetail';
 export function DriveDetail() {
 	const { data, f } = useGame();
 	const { id } = useParams();
+	if (data.game !== 'eut2') return <Navigate to={`/${data.game}/zakazky`} replace />;
 	const d = data.drives.find(d => d.id === id);
 	if (!d) return <main className="page"><p>Jízdu {id} neznám. <Link to={`/${data.game}/autobusy`}>Zpět na autobusy</Link></p></main>;
 

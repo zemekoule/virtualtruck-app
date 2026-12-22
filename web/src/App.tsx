@@ -17,6 +17,8 @@ import { Jobs } from './pages/Jobs';
 import { Live } from './pages/Live';
 import { Fuel } from './pages/Fuel';
 import { Refuels } from './pages/Refuels';
+import { RoadTrip } from './pages/RoadTrip';
+import { RoadTripMap } from './pages/RoadTripMap';
 import { Settings } from './pages/Settings';
 import { Overview } from './pages/Overview';
 import { Passengers } from './pages/Passengers';
@@ -97,6 +99,8 @@ export function App() {
 					<Route path="zakazky" element={<Jobs kind="truck" />} />
 					<Route path="zakazky/:id" element={<JobDetail />} />
 					<Route path="osobni" element={<Jobs kind="car" />} />
+					<Route path="osobni/road-trip" element={<RoadTrip />} />
+					<Route path="osobni/road-trip/mapa" element={<RoadTripMap />} />
 					<Route path="osobni/:id" element={<JobDetail />} />
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
