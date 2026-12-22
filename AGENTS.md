@@ -123,7 +123,7 @@ Zachovej dříve importované řádky. Porovnej seznam, detail a přehled zakáz
   `locale.scs` a DLC. Při schválené aktualizaci dat použij z kořene
   `python3 tools/extract_names.py eut2` nebo `python3 tools/extract_names.py ats`.
   Přepisují příslušné JSON. Kontroluj překlady společných ID, ceny paliva,
-  `cargo_defs` a u ETS2 země, DLC, zastávky a hlavní města. Zastávky a hlavní
+  `cargo_defs`, u ATS seznam aut (`cars`) a u ETS2 země, DLC, zastávky a hlavní města. Zastávky a hlavní
   města mají vlastní seznamy mimo tento generátor.
 - `tools/trucksim-maps` je cizí GPL-3.0 submodul. Ověř revizi a porovnej
   lokální změny s [patchem](tools/trucksim-maps.patch). Nezahazuj změny,

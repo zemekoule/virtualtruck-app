@@ -101,7 +101,7 @@ export type Job = {
 
 export type RecordedJob = Job & { telemetry: Telemetry };
 
-// A drive outside jobs (to a stop, a garage, a fuel station…); its id is the wall time of its first trace point.
+// A drive outside jobs (a bus to a stop, a garage or a fuel station, a road trip by car); its id is the wall time of its first trace point.
 export type Drive = {
 	id: string;
 	truck: string | null;

@@ -89,6 +89,7 @@ h1.hero { margin-top: 2px; font-size: 40px; letter-spacing: -0.025em; }
 .done-stamp { padding: 1px 8px; border: 2px solid var(--good); border-radius: 4px; color: var(--good); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-6deg); opacity: 0.85; }
 .primary-button { padding: 7px 14px; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; color: #111; font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
 .primary-button:hover { filter: brightness(1.08); }
+a.primary-button:hover { color: #111; }
 .primary-button:disabled { opacity: 0.6; cursor: default; }
 .accept-challenge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .secondary-button { padding: 7px 14px; background: transparent; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--fg-2); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -136,6 +137,15 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 .dot.accent { background: var(--accent); }
 .dot.bad { background: var(--bad); }
 
+td.check { width: 1px; padding-right: 0; }
+td.check input { display: block; width: 17px; height: 17px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.day-name::first-letter { text-transform: uppercase; }
+a.day-name, span.day-name { display: inline-block; }
+.road-trip-toolbar { margin-top: 24px; }
+.sub-nav { display: flex; gap: 22px; margin: -8px 0 26px; border-bottom: 1px solid var(--line); }
+.sub-nav a { padding: 8px 2px 11px; color: var(--muted); font-weight: 500; }
+.sub-nav a.active { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+
 /* Job detail: the map fills the window under the top bar, panels float over it. */
 .map-page { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1a1a1a; }
 .panel { position: absolute; top: 20px; left: 20px; bottom: 20px; width: 420px; max-width: calc(100% - 40px); overflow-y: auto; padding: 22px; background: var(--glass); border: 1px solid var(--line-strong); border-radius: 18px; backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); z-index: 2; }
@@ -153,6 +163,9 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 .grid-stats span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
 .grid-stats b { font-size: 17px; font-weight: 600; white-space: nowrap; }
 .grid-stats b small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.panel .road-trip-day h2 { display: flex; align-items: center; gap: 8px; }
+.road-trip-day h2 > :last-child { margin-left: auto; text-transform: none; }
+.road-trip-drive { margin-bottom: 10px; }
 .legs { display: flex; flex-direction: column; gap: 8px; }
 .legs div { display: grid; grid-template-columns: 22px 1fr auto auto; align-items: center; gap: 10px; color: var(--fg-2); }
 .legs b { color: var(--fg); font-weight: 600; }

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { fmt, percent, wallTime, useGame } from '../format';
 import { SearchIcon } from '../icons';
 import { busJobRideType, busStops, driveRunning, fines, isExternal, market, passengers, stars, UNFINISHED } from '../jobText';
+import { PersonalNav } from '../PersonalNav';
 import { Stat } from '../Stat';
 import type { BusRideType, Drive, GameData, JobKind, RecordedJob } from '../types';
 
@@ -38,7 +39,7 @@ export function Jobs({ kind }: { kind: JobKind }) {
 	const [types, setTypes] = useState<BusRideType[]>(['line', 'tour', 'drive']);
 	const [query, setQuery] = useState('');
 	const jobs = data.jobs.filter((j): j is RecordedJob => !!j.telemetry && j.kind === kind);
-	const drives = kind === 'bus' ? data.drives : [];
+	const drives = kind === 'bus' && data.game === 'eut2' ? data.drives : [];
 	const delivered = jobs.filter(j => j.status === 'delivered');
 	const fined = jobs.filter(j => fines(j));
 	const jobKm = delivered.reduce((s, j) => s + (j.km ?? 0), 0);
@@ -63,6 +64,7 @@ export function Jobs({ kind }: { kind: JobKind }) {
 
 	return (
 		<main className="page">
+			{kind === 'car' && data.game === 'ats' && <PersonalNav />}
 			<h1>{title}</h1>
 			<p className="muted lead">{lead} Kliknutím na trasu otevřeš mapu.</p>
 			<div className="stats">

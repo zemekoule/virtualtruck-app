@@ -77,6 +77,7 @@ def main():
     install_dir = GAMES[game]['install_dir']
     companies, cities, city_tokens, city_countries, cargo_tokens, czech = {}, {}, {}, {}, {}, {}
     cargo_defs = set()
+    cars = set()
     countries = {}
     city_archives = {}
     archives = [install_dir / 'def.scs', install_dir / 'locale.scs', *sorted(install_dir.glob('dlc_*.scs'))]
@@ -93,6 +94,8 @@ def main():
             cargo_tokens.update(re.findall(r'(?:car_)?cargo_data\s*:\s*(?:car_)?cargo\.(\w+)\s*\{[^}]*?\bname:\s*"([^"]*)"', text))
             # Cargo a company ships or accepts (def/company/<company>/in|out); cargo_data alone also covers car jobs and unused cargo.
             cargo_defs.update(re.findall(r'cargo_def\s*:\s*[\w.]+\s*\{[^}]*?\bcargo:\s*"cargo\.(\w+)"', text))
+            # The SDK sends a car as a truck, only its directory tells them apart.
+            cars.update(re.findall(r'"/def/vehicle/car/(\w+\.\w+)/', text))
             for code, block in re.findall(r'country_data\s*:\s*country\.data\.(\w+)\s*\{([^}]*)\}', text):
                 fields = dict(re.findall(r'^\s*(name|name_localized|fuel_price):\s*"?([^"\s#]*(?: [^"#\n]+)?)"?', block, re.M))
                 if 'fuel_price' in fields:
@@ -111,6 +114,9 @@ def main():
     if game == 'eut2':  # only the bus passport uses them
         write_names(names_path(game, 'city_countries'), city_countries, 'city countries')
         write_names(names_path(game, 'country_dlcs'), country_dlcs(city_countries, city_archives), 'country map DLCs')
+    if game == 'ats':
+        names_path(game, 'cars').write_text(json.dumps(sorted(cars - {'template.truck'})))
+        print(f"{names_path(game, 'cars')} ({len(cars) - 1} cars)")
     names_path(game, 'cargo_defs').write_text(json.dumps(sorted(cargo_defs)))
     fuel_prices = sorted(({'id': code, 'name': czech.get(f.get('name_localized', '').strip('@'), f.get('name', code)), 'price': float(f['fuel_price'])} for code, f in countries.items()), key=lambda c: c['name'])
     names_path(game, 'fuel_prices').write_text(json.dumps(fuel_prices, ensure_ascii=False, indent=1))
