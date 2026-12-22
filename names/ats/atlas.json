@@ -1,4 +1,1092 @@
 {
+ "landmarks.ar_eldorado": {
+  "id": "landmarks.ar_eldorado",
+  "name": "Kostel v Eldorado",
+  "x": 16274,
+  "y": 30628
+ },
+ "landmarks.ar_hamburg": {
+  "id": "landmarks.ar_hamburg",
+  "name": "Kostel v Hamburgu",
+  "x": 19985,
+  "y": 31539
+ },
+ "landmarks.ar_hotspring": {
+  "id": "landmarks.ar_hotspring",
+  "name": "Lázně v Hot Springs",
+  "x": 13479,
+  "y": 23711
+ },
+ "landmarks.ar_hsmttower": {
+  "id": "landmarks.ar_hsmttower",
+  "name": "Rozhledna v Hot Springs",
+  "x": 13923,
+  "y": 23500
+ },
+ "landmarks.ar_jonesboro": {
+  "id": "landmarks.ar_jonesboro",
+  "name": "Centrum města Jonesboro",
+  "x": 24042,
+  "y": 16579
+ },
+ "landmarks.ar_lakeport": {
+  "id": "landmarks.ar_lakeport",
+  "name": "Plantážový dům v Lakeport",
+  "x": 22741,
+  "y": 32540
+ },
+ "landmarks.ar_lockdam4": {
+  "id": "landmarks.ar_lockdam4",
+  "name": "Zdymadlo a přehrada č. 4",
+  "x": 23454,
+  "y": 25086
+ },
+ "landmarks.ar_lrockch": {
+  "id": "landmarks.ar_lrockch",
+  "name": "Kostel v Little Rock",
+  "x": 18113,
+  "y": 20661
+ },
+ "landmarks.ar_lrockpano": {
+  "id": "landmarks.ar_lrockpano",
+  "name": "Panorama Little Rock",
+  "x": 17421,
+  "y": 22542
+ },
+ "landmarks.ar_magnolia": {
+  "id": "landmarks.ar_magnolia",
+  "name": "Náměstí v Magnolia",
+  "x": 12977,
+  "y": 31477
+ },
+ "landmarks.ar_wccourt": {
+  "id": "landmarks.ar_wccourt",
+  "name": "Historická budova okresního soudu Washington County",
+  "x": 10373,
+  "y": 16267
+ },
+ "landmarks.az_grand_ca": {
+  "id": "landmarks.az_grand_ca",
+  "name": "Velký kaňon",
+  "x": -72331,
+  "y": 8832
+ },
+ "landmarks.az_phoenix": {
+  "id": "landmarks.az_phoenix",
+  "name": "Panorama Phoenixu",
+  "x": -75405,
+  "y": 24596
+ },
+ "landmarks.az_salt_riv": {
+  "id": "landmarks.az_salt_riv",
+  "name": "Solná řeka",
+  "x": -69247,
+  "y": 24872
+ },
+ "landmarks.ca_barstow_s": {
+  "id": "landmarks.ca_barstow_s",
+  "name": "Stanice Barstow",
+  "x": -95742,
+  "y": 12545
+ },
+ "landmarks.ca_bigfoot_s": {
+  "id": "landmarks.ca_bigfoot_s",
+  "name": "Obchod se suvenýry bigfoota v národním lese Sequoia",
+  "x": -118311,
+  "y": -24687
+ },
+ "landmarks.ca_coronadob": {
+  "id": "landmarks.ca_coronadob",
+  "name": "Most Coronado",
+  "x": -100202,
+  "y": 24361
+ },
+ "landmarks.ca_donner_l": {
+  "id": "landmarks.ca_donner_l",
+  "name": "Jezero Donner",
+  "x": -107075,
+  "y": -16462
+ },
+ "landmarks.ca_golden_bg": {
+  "id": "landmarks.ca_golden_bg",
+  "name": "Most Golden Gate",
+  "x": -116654,
+  "y": -11557
+ },
+ "landmarks.ca_ladwntown": {
+  "id": "landmarks.ca_ladwntown",
+  "name": "Panorama Los Angeles",
+  "x": -103126,
+  "y": 15801
+ },
+ "landmarks.ca_sc_light": {
+  "id": "landmarks.ca_sc_light",
+  "name": "Santa Cruz - maják",
+  "x": -115323,
+  "y": -3353
+ },
+ "landmarks.ca_sddwntown": {
+  "id": "landmarks.ca_sddwntown",
+  "name": "Panorama San Diega",
+  "x": -100077,
+  "y": 23453
+ },
+ "landmarks.ca_sf_pier": {
+  "id": "landmarks.ca_sf_pier",
+  "name": "San Francisco - Pier 39",
+  "x": -114582,
+  "y": -10250
+ },
+ "landmarks.ca_stmonicap": {
+  "id": "landmarks.ca_stmonicap",
+  "name": "Santa Monica Pier",
+  "x": -105113,
+  "y": 16125
+ },
+ "landmarks.ca_vincent_b": {
+  "id": "landmarks.ca_vincent_b",
+  "name": "Most Vincenta Thomase",
+  "x": -104630,
+  "y": 19138
+ },
+ "landmarks.ca_yose_p": {
+  "id": "landmarks.ca_yose_p",
+  "name": "Yosemitský národní park",
+  "x": -104389,
+  "y": -5661
+ },
+ "landmarks.co_alpine_cn": {
+  "id": "landmarks.co_alpine_cn",
+  "name": "Návštěvnické centrum v národním parku Skalnaté hory",
+  "x": -42372,
+  "y": -10720
+ },
+ "landmarks.co_ej_tunnel": {
+  "id": "landmarks.co_ej_tunnel",
+  "name": "Tunely Eisenhower-Johnson",
+  "x": -42900,
+  "y": -5482
+ },
+ "landmarks.co_four_corn": {
+  "id": "landmarks.co_four_corn",
+  "name": "Památník čtyř rohů",
+  "x": -58641,
+  "y": 5706
+ },
+ "landmarks.co_glen_cany": {
+  "id": "landmarks.co_glen_cany",
+  "name": "Tunel Hanging Lake",
+  "x": -47982,
+  "y": -6374
+ },
+ "landmarks.co_gold_mine": {
+  "id": "landmarks.co_gold_mine",
+  "name": "Zlatý důl Cripple Creek & Victor",
+  "x": -41996,
+  "y": -1424
+ },
+ "landmarks.co_milion_hw": {
+  "id": "landmarks.co_milion_hw",
+  "name": "Milionová dálnice",
+  "x": -51733,
+  "y": 2332
+ },
+ "landmarks.ia_adairmm81": {
+  "id": "landmarks.ia_adairmm81",
+  "name": "Odpočívadlo I-80 v Adairu",
+  "x": 7072,
+  "y": -14742
+ },
+ "landmarks.ia_albert": {
+  "id": "landmarks.ia_albert",
+  "name": "Albert, největší býk na světě",
+  "x": 4670,
+  "y": -16369
+ },
+ "landmarks.ia_capitol": {
+  "id": "landmarks.ia_capitol",
+  "name": "Kapitol státu Iowa",
+  "x": 10073,
+  "y": -14319
+ },
+ "landmarks.ia_crater": {
+  "id": "landmarks.ia_crater",
+  "name": "Monolit v kráteru Manson",
+  "x": 5854,
+  "y": -21449
+ },
+ "landmarks.ia_event_cen": {
+  "id": "landmarks.ia_event_cen",
+  "name": "Tyson Events Center",
+  "x": -1812,
+  "y": -20488
+ },
+ "landmarks.ia_fort_mus": {
+  "id": "landmarks.ia_fort_mus",
+  "name": "Muzeum pevnosti a pohraniční vesnice",
+  "x": 7701,
+  "y": -21030
+ },
+ "landmarks.ia_grain_bin": {
+  "id": "landmarks.ia_grain_bin",
+  "name": "Největší zásobníky obilí na světě",
+  "x": 11430,
+  "y": -23307
+ },
+ "landmarks.ia_iowa_80": {
+  "id": "landmarks.ia_iowa_80",
+  "name": "Nejlepší truckstop SCS",
+  "x": 21021,
+  "y": -16763
+ },
+ "landmarks.ia_madison": {
+  "id": "landmarks.ia_madison",
+  "name": "Historický krytý most Cedar",
+  "x": 5903,
+  "y": -13613
+ },
+ "landmarks.ia_odyssey": {
+  "id": "landmarks.ia_odyssey",
+  "name": "Most Odyssey",
+  "x": 2302,
+  "y": -13012
+ },
+ "landmarks.ia_tree": {
+  "id": "landmarks.ia_tree",
+  "name": "Strom uprostřed silnice",
+  "x": 6099,
+  "y": -14948
+ },
+ "landmarks.id_boise": {
+  "id": "landmarks.id_boise",
+  "name": "Centrum města Boise",
+  "x": -80386,
+  "y": -35886
+ },
+ "landmarks.id_craters": {
+  "id": "landmarks.id_craters",
+  "name": "Národní památka a přírodní rezervace Craters of the Moon",
+  "x": -71539,
+  "y": -32422
+ },
+ "landmarks.id_id_falls": {
+  "id": "landmarks.id_id_falls",
+  "name": "Idaho Falls",
+  "x": -64801,
+  "y": -32601
+ },
+ "landmarks.id_mackay_rs": {
+  "id": "landmarks.id_mackay_rs",
+  "name": "Vodní nádrž Mackay",
+  "x": -71226,
+  "y": -35694
+ },
+ "landmarks.id_payette_l": {
+  "id": "landmarks.id_payette_l",
+  "name": "Jezero Payette",
+  "x": -79266,
+  "y": -42767
+ },
+ "landmarks.id_perrine_b": {
+  "id": "landmarks.id_perrine_b",
+  "name": "Perrineho most",
+  "x": -75017,
+  "y": -29831
+ },
+ "landmarks.id_white_bat": {
+  "id": "landmarks.id_white_bat",
+  "name": "Bojiště Bílého ptáka",
+  "x": -79399,
+  "y": -46243
+ },
+ "landmarks.il_bloomingt": {
+  "id": "landmarks.il_bloomingt",
+  "name": "Banka v Bloomingtonu",
+  "x": 31758,
+  "y": -9086
+ },
+ "landmarks.il_champaign": {
+  "id": "landmarks.il_champaign",
+  "name": "Zátoka v Champaign",
+  "x": 34822,
+  "y": -5571
+ },
+ "landmarks.il_chicago_f": {
+  "id": "landmarks.il_chicago_f",
+  "name": "Buckinghamská fontána v Chicagu",
+  "x": 35218,
+  "y": -18296
+ },
+ "landmarks.il_chicago_s": {
+  "id": "landmarks.il_chicago_s",
+  "name": "Panorama Chicaga",
+  "x": 34323,
+  "y": -18540
+ },
+ "landmarks.il_east_st_l": {
+  "id": "landmarks.il_east_st_l",
+  "name": "Kostel v East St. Louis",
+  "x": 27729,
+  "y": 1623
+ },
+ "landmarks.il_effingham": {
+  "id": "landmarks.il_effingham",
+  "name": "Effinghamský kříž",
+  "x": 32319,
+  "y": -1483
+ },
+ "landmarks.il_marion_to": {
+  "id": "landmarks.il_marion_to",
+  "name": "Marionská věž",
+  "x": 32676,
+  "y": 6171
+ },
+ "landmarks.il_moline_un": {
+  "id": "landmarks.il_moline_un",
+  "name": "Univerzita v Moline",
+  "x": 23353,
+  "y": -14797
+ },
+ "landmarks.il_peoria_sk": {
+  "id": "landmarks.il_peoria_sk",
+  "name": "Panorama Peorie",
+  "x": 26371,
+  "y": -11555
+ },
+ "landmarks.il_quincy_br": {
+  "id": "landmarks.il_quincy_br",
+  "name": "Mosty v Quincy",
+  "x": 20230,
+  "y": -6482
+ },
+ "landmarks.il_rockford": {
+  "id": "landmarks.il_rockford",
+  "name": "Památník v Rockfordu",
+  "x": 27350,
+  "y": -20054
+ },
+ "landmarks.il_springfie": {
+  "id": "landmarks.il_springfie",
+  "name": "Budova kapitolu ve Springfieldu",
+  "x": 26646,
+  "y": -5194
+ },
+ "landmarks.ks_colby_cou": {
+  "id": "landmarks.ks_colby_cou",
+  "name": "Okresní soud Thomas County",
+  "x": -22225,
+  "y": -3528
+ },
+ "landmarks.ks_dodge_mus": {
+  "id": "landmarks.ks_dodge_mus",
+  "name": "Historické depo Santa Fe",
+  "x": -17469,
+  "y": 6203
+ },
+ "landmarks.ks_gard_c_wp": {
+  "id": "landmarks.ks_gard_c_wp",
+  "name": "Krytý aquapark",
+  "x": -21069,
+  "y": 5545
+ },
+ "landmarks.ks_hays_ster": {
+  "id": "landmarks.ks_hays_ster",
+  "name": "Sternbergovo přírodovědecké muzeum",
+  "x": -14092,
+  "y": 411
+ },
+ "landmarks.ks_hutch_egg": {
+  "id": "landmarks.ks_hutch_egg",
+  "name": "Sochy vajec",
+  "x": -9872,
+  "y": 4687
+ },
+ "landmarks.ks_jctc_chur": {
+  "id": "landmarks.ks_jctc_chur",
+  "name": "Kostel svatého Františka Xaverského",
+  "x": -3929,
+  "y": -368
+ },
+ "landmarks.ks_kscty_sky": {
+  "id": "landmarks.ks_kscty_sky",
+  "name": "Panorama Kansas City",
+  "x": 7239,
+  "y": -12
+ },
+ "landmarks.ks_marysvile": {
+  "id": "landmarks.ks_marysvile",
+  "name": "Historická budova soudu a muzeum",
+  "x": -2479,
+  "y": -4714
+ },
+ "landmarks.ks_salina": {
+  "id": "landmarks.ks_salina",
+  "name": "Zednářský chrám",
+  "x": -6912,
+  "y": 1021
+ },
+ "landmarks.ks_wichita": {
+  "id": "landmarks.ks_wichita",
+  "name": "Group Bank Arena",
+  "x": -6616,
+  "y": 7006
+ },
+ "landmarks.la_baton_rou": {
+  "id": "landmarks.la_baton_rou",
+  "name": "Památník v Baton Rouge",
+  "x": 24070,
+  "y": 46448
+ },
+ "landmarks.la_capitols": {
+  "id": "landmarks.la_capitols",
+  "name": "Stará a nová budova státního kapitolu",
+  "x": 24096,
+  "y": 46175
+ },
+ "landmarks.la_de_ridder": {
+  "id": "landmarks.la_de_ridder",
+  "name": "DeRidder",
+  "x": 13320,
+  "y": 44843
+ },
+ "landmarks.la_jalapeno": {
+  "id": "landmarks.la_jalapeno",
+  "name": "Jalapeño od Flavorfair",
+  "x": 20434,
+  "y": 51807
+ },
+ "landmarks.la_laura_vil": {
+  "id": "landmarks.la_laura_vil",
+  "name": "Laura Villa",
+  "x": 25212,
+  "y": 49156
+ },
+ "landmarks.la_monroe_ch": {
+  "id": "landmarks.la_monroe_ch",
+  "name": "Kostel v Monroe",
+  "x": 18275,
+  "y": 35859
+ },
+ "landmarks.la_natchitoc": {
+  "id": "landmarks.la_natchitoc",
+  "name": "Natchitoches",
+  "x": 15394,
+  "y": 39914
+ },
+ "landmarks.la_new_orlea": {
+  "id": "landmarks.la_new_orlea",
+  "name": "Panorama New Orleans a krytá aréna",
+  "x": 29517,
+  "y": 49295
+ },
+ "landmarks.la_old_river": {
+  "id": "landmarks.la_old_river",
+  "name": "Přehrada Old River",
+  "x": 20893,
+  "y": 42446
+ },
+ "landmarks.la_shrevepor": {
+  "id": "landmarks.la_shrevepor",
+  "name": "Pilíř a výškové budovy ve Shreveportu",
+  "x": 11969,
+  "y": 35510
+ },
+ "landmarks.mo_capgi_crt": {
+  "id": "landmarks.mo_capgi_crt",
+  "name": "Radnice Cape Girardeau",
+  "x": 29349,
+  "y": 7469
+ },
+ "landmarks.mo_columbhal": {
+  "id": "landmarks.mo_columbhal",
+  "name": "Dr. Richard H. Jesse Hall",
+  "x": 15581,
+  "y": 907
+ },
+ "landmarks.mo_gatway_ar": {
+  "id": "landmarks.mo_gatway_ar",
+  "name": "Gateway Arch",
+  "x": 25619,
+  "y": 1325
+ },
+ "landmarks.mo_jeffe_cap": {
+  "id": "landmarks.mo_jeffe_cap",
+  "name": "Kapitol státu Missouri",
+  "x": 16902,
+  "y": 2010
+ },
+ "landmarks.mo_joplin_li": {
+  "id": "landmarks.mo_joplin_li",
+  "name": "Budova veřejných služeb",
+  "x": 6891,
+  "y": 10863
+ },
+ "landmarks.mo_kansas_ci": {
+  "id": "landmarks.mo_kansas_ci",
+  "name": "Celestel Center",
+  "x": 7432,
+  "y": -49
+ },
+ "landmarks.mo_kirksvill": {
+  "id": "landmarks.mo_kirksvill",
+  "name": "Budova okresního soudu Adair County",
+  "x": 14572,
+  "y": -6440
+ },
+ "landmarks.mo_popbl_crt": {
+  "id": "landmarks.mo_popbl_crt",
+  "name": "Okresní soud Butler County II",
+  "x": 25336,
+  "y": 12275
+ },
+ "landmarks.mo_roll_cen": {
+  "id": "landmarks.mo_roll_cen",
+  "name": "Havener Center",
+  "x": 18913,
+  "y": 5999
+ },
+ "landmarks.mo_stjoph_st": {
+  "id": "landmarks.mo_stjoph_st",
+  "name": "Sousoší The Journey West",
+  "x": 4330,
+  "y": -5630
+ },
+ "landmarks.mt_black_fal": {
+  "id": "landmarks.mt_black_fal",
+  "name": "Vodopády Black Eagle",
+  "x": -57564,
+  "y": -54629
+ },
+ "landmarks.mt_bozeman": {
+  "id": "landmarks.mt_bozeman",
+  "name": "Historická část města Bozeman",
+  "x": -59544,
+  "y": -42907
+ },
+ "landmarks.mt_butte": {
+  "id": "landmarks.mt_butte",
+  "name": "Butte - budova okresního soudu",
+  "x": -64621,
+  "y": -45990
+ },
+ "landmarks.mt_capitol": {
+  "id": "landmarks.mt_capitol",
+  "name": "Helena - budova kapitolu státu Montana",
+  "x": -62958,
+  "y": -48559
+ },
+ "landmarks.mt_flat_lake": {
+  "id": "landmarks.mt_flat_lake",
+  "name": "Jezero Flathead",
+  "x": -68738,
+  "y": -56526
+ },
+ "landmarks.mt_fort_peck": {
+  "id": "landmarks.mt_fort_peck",
+  "name": "Elektrárna Fort Peck",
+  "x": -38523,
+  "y": -52869
+ },
+ "landmarks.mt_missoula": {
+  "id": "landmarks.mt_missoula",
+  "name": "Missoula - budova okresního soudu",
+  "x": -68742,
+  "y": -51278
+ },
+ "landmarks.mt_oberlin": {
+  "id": "landmarks.mt_oberlin",
+  "name": "Hora Oberlin",
+  "x": -66287,
+  "y": -62405
+ },
+ "landmarks.mt_quake_lk": {
+  "id": "landmarks.mt_quake_lk",
+  "name": "Jezero Earthquake",
+  "x": -61539,
+  "y": -40471
+ },
+ "landmarks.ne_antioch": {
+  "id": "landmarks.ne_antioch",
+  "name": "Ruiny výrobny potaše v Antioch",
+  "x": -27141,
+  "y": -18485
+ },
+ "landmarks.ne_aub_corn": {
+  "id": "landmarks.ne_aub_corn",
+  "name": "Historická budova Hetzel's Block"
+ },
+ "landmarks.ne_church": {
+  "id": "landmarks.ne_church",
+  "name": "Historický kostel v Beatrice",
+  "x": -3928,
+  "y": -7281
+ },
+ "landmarks.ne_gi_bison": {
+  "id": "landmarks.ne_gi_bison",
+  "name": "Hungry Bison Smokehouse",
+  "x": -10887,
+  "y": -10515
+ },
+ "landmarks.ne_gi_court": {
+  "id": "landmarks.ne_gi_court",
+  "name": "Budova okresního soudu Hall County",
+  "x": -9992,
+  "y": -11760
+ },
+ "landmarks.ne_memorial": {
+  "id": "landmarks.ne_memorial",
+  "name": "Národní památník Andrewa Jackson Higginse",
+  "x": -6465,
+  "y": -13727
+ },
+ "landmarks.ne_montera": {
+  "id": "landmarks.ne_montera",
+  "name": "Prodejna sportovních potřeb v Sidney"
+ },
+ "landmarks.ne_np_art": {
+  "id": "landmarks.ne_np_art",
+  "name": "Prairie Arts Center",
+  "x": -20330,
+  "y": -13168
+ },
+ "landmarks.ne_omaha_wal": {
+  "id": "landmarks.ne_omaha_wal",
+  "name": "Umělecká sila",
+  "x": 99,
+  "y": -12324
+ },
+ "landmarks.ne_rc_bank": {
+  "id": "landmarks.ne_rc_bank",
+  "name": "Historické muzeum farmářské a obchodní banky",
+  "x": -11092,
+  "y": -6390
+ },
+ "landmarks.nm_albuquerq": {
+  "id": "landmarks.nm_albuquerq",
+  "name": "Big I",
+  "x": -48729,
+  "y": 18556
+ },
+ "landmarks.nm_clovisjet": {
+  "id": "landmarks.nm_clovisjet",
+  "name": "Clovis Memorial Park",
+  "x": -33997,
+  "y": 24492
+ },
+ "landmarks.nm_red_rock": {
+  "id": "landmarks.nm_red_rock",
+  "name": "Lupton",
+  "x": -59869,
+  "y": 15842
+ },
+ "landmarks.nm_ufo_centr": {
+  "id": "landmarks.nm_ufo_centr",
+  "name": "Středisko UFO v Roswellu",
+  "x": -39620,
+  "y": 29757
+ },
+ "landmarks.nv_hooverdam": {
+  "id": "landmarks.nv_hooverdam",
+  "name": "Hooverova přehrada",
+  "x": -81272,
+  "y": 7364
+ },
+ "landmarks.nv_lasvegas": {
+  "id": "landmarks.nv_lasvegas",
+  "name": "Centrum města Las Vegas",
+  "x": -85026,
+  "y": 6410
+ },
+ "landmarks.nv_reno_skyl": {
+  "id": "landmarks.nv_reno_skyl",
+  "name": "Panorama Rena",
+  "x": -102957,
+  "y": -16871
+ },
+ "landmarks.ok_3sticks": {
+  "id": "landmarks.ok_3sticks",
+  "name": "Památník Three Sticks",
+  "x": 5347,
+  "y": 22444
+ },
+ "landmarks.ok_altus": {
+  "id": "landmarks.ok_altus",
+  "name": "B-47 v Altusu",
+  "x": -16313,
+  "y": 22581
+ },
+ "landmarks.ok_brokenbow": {
+  "id": "landmarks.ok_brokenbow",
+  "name": "Přehrada Broken Bow",
+  "x": 5970,
+  "y": 23323
+ },
+ "landmarks.ok_glossmt": {
+  "id": "landmarks.ok_glossmt",
+  "name": "Státní park Gloss Mountain",
+  "x": -12340,
+  "y": 14993
+ },
+ "landmarks.ok_hericent": {
+  "id": "landmarks.ok_hericent",
+  "name": "Centrum kulturního dědictví",
+  "x": -8555,
+  "y": 14688
+ },
+ "landmarks.ok_kerrdam": {
+  "id": "landmarks.ok_kerrdam",
+  "name": "Přehrada Roberta S. Kerra",
+  "x": 4930,
+  "y": 20378
+ },
+ "landmarks.ok_mcalest": {
+  "id": "landmarks.ok_mcalest",
+  "name": "Centrum města McAlester",
+  "x": 1070,
+  "y": 21755
+ },
+ "landmarks.ok_redriver": {
+  "id": "landmarks.ok_redriver",
+  "name": "Muzeum Červené řeky",
+  "x": 5455,
+  "y": 27951
+ },
+ "landmarks.ok_rt66": {
+  "id": "landmarks.ok_rt66",
+  "name": "Muzeum Route 66",
+  "x": -14420,
+  "y": 18481
+ },
+ "landmarks.ok_skydance": {
+  "id": "landmarks.ok_skydance",
+  "name": "Most Skydance",
+  "x": -7787,
+  "y": 19553
+ },
+ "landmarks.ok_tulsauni": {
+  "id": "landmarks.ok_tulsauni",
+  "name": "Univerzita v Tulse",
+  "x": -860,
+  "y": 15674
+ },
+ "landmarks.or_astoria_b": {
+  "id": "landmarks.or_astoria_b",
+  "name": "Most mezi Astorií a Meglerem",
+  "x": -106806,
+  "y": -57594
+ },
+ "landmarks.or_dalles": {
+  "id": "landmarks.or_dalles",
+  "name": "Město The Dalles",
+  "x": -98434,
+  "y": -50561
+ },
+ "landmarks.or_deadman_p": {
+  "id": "landmarks.or_deadman_p",
+  "name": "Vyhlídka na Deadman Pass",
+  "x": -88448,
+  "y": -47588
+ },
+ "landmarks.or_fremont_b": {
+  "id": "landmarks.or_fremont_b",
+  "name": "Fremontův most",
+  "x": -104681,
+  "y": -53331
+ },
+ "landmarks.or_mt_hood": {
+  "id": "landmarks.or_mt_hood",
+  "name": "Mount Hood",
+  "x": -99825,
+  "y": -48811
+ },
+ "landmarks.or_newport_b": {
+  "id": "landmarks.or_newport_b",
+  "name": "Most přes zátoku Yaquina",
+  "x": -111372,
+  "y": -49158
+ },
+ "landmarks.sd_battleshi": {
+  "id": "landmarks.sd_battleshi",
+  "name": "Památník bitevní lodi",
+  "x": -4282,
+  "y": -24981
+ },
+ "landmarks.sd_corn_pala": {
+  "id": "landmarks.sd_corn_pala",
+  "name": "Aréna Corn Palace",
+  "x": -7950,
+  "y": -27718
+ },
+ "landmarks.sd_dignity_o": {
+  "id": "landmarks.sd_dignity_o",
+  "name": "Důstojnost země a nebe",
+  "x": -13062,
+  "y": -26988
+ },
+ "landmarks.sd_falls_arc": {
+  "id": "landmarks.sd_falls_arc",
+  "name": "Oblouk v Sioux Falls",
+  "x": -3824,
+  "y": -25442
+ },
+ "landmarks.sd_giant_woo": {
+  "id": "landmarks.sd_giant_woo",
+  "name": "Obří dřevěný zajdalen",
+  "x": -24440,
+  "y": -29038
+ },
+ "landmarks.sd_heavy_met": {
+  "id": "landmarks.sd_heavy_met",
+  "name": "Kovová Sue",
+  "x": -23739,
+  "y": -34889
+ },
+ "landmarks.sd_largest_p": {
+  "id": "landmarks.sd_largest_p",
+  "name": "Největší bažant světa",
+  "x": -8781,
+  "y": -30421
+ },
+ "landmarks.sd_porter_sc": {
+  "id": "landmarks.sd_porter_sc",
+  "name": "Porterův sochařský park",
+  "x": -5945,
+  "y": -26263
+ },
+ "landmarks.sd_rushmore": {
+  "id": "landmarks.sd_rushmore",
+  "name": "Národní památník Mount Rushmore",
+  "x": -30977,
+  "y": -28221
+ },
+ "landmarks.sd_state_cap": {
+  "id": "landmarks.sd_state_cap",
+  "name": "Kapitol státu Jižní Dakota",
+  "x": -17192,
+  "y": -30976
+ },
+ "landmarks.tx_americ_tw": {
+  "id": "landmarks.tx_americ_tw",
+  "name": "Věž Ameriky",
+  "x": -12580,
+  "y": 54239
+ },
+ "landmarks.tx_chisholm": {
+  "id": "landmarks.tx_chisholm",
+  "name": "Muzeum na Chisholm Trail",
+  "x": -7162,
+  "y": 37771
+ },
+ "landmarks.tx_elcapitan": {
+  "id": "landmarks.tx_elcapitan",
+  "name": "El Capitan",
+  "x": -42525,
+  "y": 36939
+ },
+ "landmarks.tx_falcon": {
+  "id": "landmarks.tx_falcon",
+  "name": "Nosná raketa Super Heavy",
+  "x": -4140,
+  "y": 73298
+ },
+ "landmarks.tx_heart_chu": {
+  "id": "landmarks.tx_heart_chu",
+  "name": "Kostel Nejsvětějšího srdce Ježíšova",
+  "x": 6646,
+  "y": 54829
+ },
+ "landmarks.tx_heavy_cra": {
+  "id": "landmarks.tx_heavy_cra",
+  "name": "Těžká zdvihací technika",
+  "x": -3198,
+  "y": 61867
+ },
+ "landmarks.tx_houston_s": {
+  "id": "landmarks.tx_houston_s",
+  "name": "Houston Skyline District",
+  "x": 2117,
+  "y": 51287
+ },
+ "landmarks.tx_hs_spacec": {
+  "id": "landmarks.tx_hs_spacec",
+  "name": "Vesmírné středisko v Houstonu",
+  "x": 4017,
+  "y": 53185
+ },
+ "landmarks.tx_pacific_l": {
+  "id": "landmarks.tx_pacific_l",
+  "name": "Lofty Texas & Pacific",
+  "x": -7017,
+  "y": 34395
+ },
+ "landmarks.tx_paso_univ": {
+  "id": "landmarks.tx_paso_univ",
+  "name": "Texaská univerzita v El Pasu",
+  "x": -50878,
+  "y": 38424
+ },
+ "landmarks.tx_reu_tower": {
+  "id": "landmarks.tx_reu_tower",
+  "name": "Panorama Dallasu",
+  "x": -3306,
+  "y": 33578
+ },
+ "landmarks.tx_sam_houst": {
+  "id": "landmarks.tx_sam_houst",
+  "name": "Socha Sama Houstona",
+  "x": 2110,
+  "y": 47124
+ },
+ "landmarks.tx_six_flags": {
+  "id": "landmarks.tx_six_flags",
+  "name": "Six Flags Over Texas",
+  "x": -5500,
+  "y": 34485
+ },
+ "landmarks.tx_usslexing": {
+  "id": "landmarks.tx_usslexing",
+  "name": "USS Lexington",
+  "x": -5614,
+  "y": 63114
+ },
+ "landmarks.ut_dino_mus": {
+  "id": "landmarks.ut_dino_mus",
+  "name": "Moab Giants",
+  "x": -59671,
+  "y": -3773
+ },
+ "landmarks.ut_kanab": {
+  "id": "landmarks.ut_kanab",
+  "name": "Kanab",
+  "x": -72850,
+  "y": 4022
+ },
+ "landmarks.ut_life_tree": {
+  "id": "landmarks.ut_life_tree",
+  "name": "Strom života",
+  "x": -72592,
+  "y": -17065
+ },
+ "landmarks.ut_monument": {
+  "id": "landmarks.ut_monument",
+  "name": "Monument Valley",
+  "x": -63087,
+  "y": 6137
+ },
+ "landmarks.ut_provotemp": {
+  "id": "landmarks.ut_provotemp",
+  "name": "Chrám města Provo",
+  "x": -66544,
+  "y": -12988
+ },
+ "landmarks.ut_s_l_city": {
+  "id": "landmarks.ut_s_l_city",
+  "name": "Centrum města Salt Lake City",
+  "x": -66693,
+  "y": -16843
+ },
+ "landmarks.ut_san_rafae": {
+  "id": "landmarks.ut_san_rafae",
+  "name": "Vyhlídka na San Rafael Swell",
+  "x": -62969,
+  "y": -5471
+ },
+ "landmarks.wa_air_fact": {
+  "id": "landmarks.wa_air_fact",
+  "name": "Letecká továrna",
+  "x": -99374,
+  "y": -65137
+ },
+ "landmarks.wa_couleedam": {
+  "id": "landmarks.wa_couleedam",
+  "name": "Přehrada Grand Coulee",
+  "x": -86774,
+  "y": -62078
+ },
+ "landmarks.wa_deception": {
+  "id": "landmarks.wa_deception",
+  "name": "Klamný průliv",
+  "x": -98974,
+  "y": -67588
+ },
+ "landmarks.wa_float_bge": {
+  "id": "landmarks.wa_float_bge",
+  "name": "Most Homera M. Hadleyho",
+  "x": -98313,
+  "y": -62633
+ },
+ "landmarks.wa_space_nee": {
+  "id": "landmarks.wa_space_nee",
+  "name": "Space Needle",
+  "x": -100223,
+  "y": -64017
+ },
+ "landmarks.wa_st_helens": {
+  "id": "landmarks.wa_st_helens",
+  "name": "Mount St. Helens",
+  "x": -99095,
+  "y": -54839
+ },
+ "landmarks.wa_swispan_b": {
+  "id": "landmarks.wa_swispan_b",
+  "name": "Most přes Steamboat Slough",
+  "x": -98240,
+  "y": -66057
+ },
+ "landmarks.wy_buffalo_c": {
+  "id": "landmarks.wy_buffalo_c",
+  "name": "Westernové centrum Buffalo Billa",
+  "x": -52201,
+  "y": -36400
+ },
+ "landmarks.wy_devils_tw": {
+  "id": "landmarks.wy_devils_tw",
+  "name": "Ďáblova věž",
+  "x": -35770,
+  "y": -34476
+ },
+ "landmarks.wy_indy_rock": {
+  "id": "landmarks.wy_indy_rock",
+  "name": "Independence Rock",
+  "x": -46132,
+  "y": -21959
+ },
+ "landmarks.wy_jackson": {
+  "id": "landmarks.wy_jackson",
+  "name": "Náměstí v Jacksonu",
+  "x": -58565,
+  "y": -30810
+ },
+ "landmarks.wy_laramie_c": {
+  "id": "landmarks.wy_laramie_c",
+  "name": "Katedrála svatého Matouše",
+  "x": -41575,
+  "y": -17533
+ },
+ "landmarks.wy_teton": {
+  "id": "landmarks.wy_teton",
+  "name": "Národní park Grand Teton",
+  "x": -58954,
+  "y": -33095
+ },
+ "landmarks.wy_union_pac": {
+  "id": "landmarks.wy_union_pac",
+  "name": "Železniční muzeum v Cheyenne",
+  "x": -35531,
+  "y": -16387
+ },
+ "landmarks.wy_univerity": {
+  "id": "landmarks.wy_univerity",
+  "name": "Wyomingská univerzita",
+  "x": -40982,
+  "y": -17303
+ },
+ "landmarks.wy_yellowsto": {
+  "id": "landmarks.wy_yellowsto",
+  "name": "Yellowstonský národní park",
+  "x": -58407,
+  "y": -36640
+ },
  "66778FDAEE8B0000": {
   "id": "pointsoi.poi_ar1_01",
   "name": "El Dorado",

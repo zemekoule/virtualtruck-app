@@ -28,9 +28,9 @@ export function RoadTripMap() {
 	const routes = useMemo(() => days.flatMap(({ drives, color }) => drives.filter(d => d.telemetry.trace.path.length > 1).map(d => ({ path: d.telemetry.trace.path, color, jumpM: jumpM(d) }))), [days]);
 	const places = useMemo<FeatureCollection>(() => ({
 		type: 'FeatureCollection',
-		features: days.flatMap(({ drives, color }) => drives.flatMap(d => (d.places ?? []).map(p => ({
+		features: days.flatMap(({ drives, color }) => drives.flatMap(d => (d.places ?? []).flatMap(p => p.x === undefined || p.y === undefined ? [] : [{
 			type: 'Feature' as const, properties: { name: placeText(p), color }, geometry: { type: 'Point' as const, coordinates: fromAtsCoordsToWgs84([p.x, p.y]) },
-		})))),
+		}]))),
 	}), [days]);
 	const { mapMode } = useTheme();
 	const [padding] = useState(mapPadding);

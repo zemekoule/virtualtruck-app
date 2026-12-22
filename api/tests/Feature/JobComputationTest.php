@@ -483,7 +483,8 @@ class JobComputationTest extends TestCase
         $before = $computed();
         $this->assertNotSame([], $before[1]);
 
-        $this->send(DataFile::Events, [$visit(1), $visit(26), $visit(9000)]);
+        $photo = ['wall' => self::T + 9001, 'game_time' => 1001, 'type' => 'atlas_photo', 'id' => 'ok_redriver', 'photo' => 'ats_20261222_202647_00.png', 'photo_wall' => self::T + 1];
+        $this->send(DataFile::Events, [$visit(1), $visit(26), $visit(9000), $photo]);
         $this->compute();
 
         $this->assertEquals($before, $computed());
