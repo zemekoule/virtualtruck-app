@@ -5,7 +5,7 @@ export const GAMES: GameId[] = ['ats', 'eut2'];
 // Car jobs are only in ATS, bus jobs and the challenges only in ETS2.
 const SECTIONS: { path: string; label: string; games?: GameId[] }[] = [
 	{ path: '', label: 'Přehled' },
-	{ path: 'zakazky', label: 'Zakázky' },
+	{ path: 'zakazky', label: 'Kamiony' },
 	{ path: 'osobni', label: 'Osobní', games: ['ats'] },
 	{ path: 'autobusy', label: 'Autobusy', games: ['eut2'] },
 	{ path: 'vyzvy', label: 'Výzvy', games: ['eut2'] },
