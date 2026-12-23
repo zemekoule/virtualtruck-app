@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Enums\Game;
 use App\Models\User;
 use App\Telemetry\JobComputation;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
@@ -124,6 +125,25 @@ class SaveImportTest extends TestCase
         // Again: nothing new.
         $this->upload(self::SAVE)->assertOk()->assertExactJson(['imported' => 0, 'imported_before' => 2, 'plugin_not_in_save' => 0, 'depots' => 2]);
         $this->assertSame(3, DB::table('game_jobs')->count());
+    }
+
+    public function test_keeps_when_a_job_was_first_imported(): void
+    {
+        GameDataTest::job($this->user, '1794897126', 401);
+        $this->travelTo(CarbonImmutable::parse('2026-12-23 10:00:00', 'UTC'));
+        $this->upload(self::SAVE)->assertOk()->assertJsonPath('imported', 3);
+        $this->travelTo(CarbonImmutable::parse('2026-12-24 10:00:00', 'UTC'));
+        $later = str_replace('params[0]: 200', 'params[0]: 201', self::SAVE);
+        $this->upload($later)->assertOk()->assertJsonPath('imported', 1);
+
+        $imported = $this->getJson('/api/games/eut2')->assertOk()->collect('jobs')->pluck('imported_at', 'id')->sortKeys()->all();
+        $this->assertSame([
+            '1794897126' => null,
+            'save-car-300' => '2026-12-23T10:00:00Z',
+            'save-truck-100' => '2026-12-23T10:00:00Z',
+            'save-truck-200' => '2026-12-23T10:00:00Z',
+            'save-truck-201' => '2026-12-24T10:00:00Z',
+        ], $imported);
     }
 
     public function test_an_imported_job_does_not_use_up_the_match_of_a_later_plugin_job(): void

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class GameDataController extends Controller
 {
-    private const JOB_COLUMNS = ['id', 'kind', 'status', 'game_time', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'xp', 'revenue', 'km', 'truck', 'truck_name', 'mass', 'units', 'car', 'telemetry'];
+    private const JOB_COLUMNS = ['id', 'kind', 'status', 'game_time', 'src_company', 'src_city', 'dst_company', 'dst_city', 'cargo', 'xp', 'revenue', 'km', 'truck', 'truck_name', 'mass', 'units', 'car', 'telemetry', 'imported_at'];
 
     // The plugin records a photo within a second or two, a new start of the game takes longer than this.
     private const PHOTO_DELAY_S = 10;
@@ -40,6 +40,7 @@ class GameDataController extends Controller
                 ...(array) $j,
                 'car' => self::decoded($j->car),
                 'telemetry' => self::decoded($j->telemetry),
+                'imported_at' => is_string($j->imported_at) ? CarbonImmutable::parse($j->imported_at, 'UTC')->toIso8601ZuluString() : null,
             ]),
             'drives' => $drives,
             'depots' => $rows('depots')->orderBy('city')->orderBy('company')->get(['city', 'company']),

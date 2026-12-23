@@ -60,7 +60,7 @@ class SaveImport
             foreach ($jobs as $id => $job) {
                 $new[$id] = [
                     ...$job,
-                    'user_id' => $user->id, 'game' => $game->value, 'id' => $id, 'source' => 'save',
+                    'user_id' => $user->id, 'game' => $game->value, 'id' => $id, 'source' => 'save', 'imported_at' => now(),
                     'truck_name' => $truckNames[$job['truck']] ?? null,
                     'car' => $job['car'] === null ? null : json_encode($job['car'], JSON_THROW_ON_ERROR),
                 ];

@@ -49,7 +49,7 @@ Jména (2–6 minut na hru), přepíše JSON soubory v `names/<hra>/` (náklady 
 python3 tools/extract_names.py ats    # nebo eut2
 ```
 
-Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, mimo git), k tomu parkoviště pro stránku „Živě“ (`parking-<hra>.json`, body do 200 m sloučené do jednoho) pumpy pro cenu paliva (`names/<hra>/fuel_places.json`) a města pro pojmenování manipulačních jízd (`names/<hra>/city_places.json`):
+Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, mimo git), k tomu parkoviště pro stránku „Živě“ (`parking-<hra>.json`, body do 200 m sloučené do jednoho) pumpy pro cenu paliva (`names/<hra>/fuel_places.json`) města pro pojmenování manipulačních jízd (`names/<hra>/city_places.json`) a v ATS sklady pro výzvu „Všechny sklady“ (`names/ats/depots.json`):
 
 ```sh
 make tiles
@@ -88,7 +88,7 @@ docker compose run --rm api php artisan jobs:compute [--fresh]
 
 ### Import ze savu
 
-Zakázky, které plugin nezaznamenal (např. z doby před pluginem), a depa jsou jen v savu. `POST /api/games/<hra>/save` s `game.sii` v poli `save` (formulář v Nastavení stránky) je doplní: zakázku, kterou už zaznamenal plugin (stejná trasa, náklad a výdělek), přeskočí, dřív importované nechá a depa přidá. Save čte nástroj `decrypt_truck` (crate [decrypt_truck](https://crates.io/crates/decrypt_truck), v obrazu `docker/php/Dockerfile` i `Dockerfile.prod`), zašifrovaný, binární (`g_save_format "0"`) i textový. Nečitelný soubor odmítne s `422`.
+Zakázky, které plugin nezaznamenal (např. z doby před pluginem), a depa jsou jen v savu. `POST /api/games/<hra>/save` s `game.sii` v poli `save` (formulář v Nastavení stránky) je doplní: zakázku, kterou už zaznamenal plugin (stejná trasa, náklad a výdělek), přeskočí, dřív importované nechá a depa přidá. U každé si uloží čas importu (`imported_at`), výzva „Všechny sklady“ počítá jen ty nahrané před přijetím. Save čte nástroj `decrypt_truck` (crate [decrypt_truck](https://crates.io/crates/decrypt_truck), v obrazu `docker/php/Dockerfile` i `Dockerfile.prod`), zašifrovaný, binární (`g_save_format "0"`) i textový. Nečitelný soubor odmítne s `422`.
 
 ### Čtení dat
 

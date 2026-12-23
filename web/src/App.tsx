@@ -11,6 +11,7 @@ import { BusStops } from './pages/BusStops';
 import { BusDistanceChallengeDetail } from './pages/BusDistanceChallenges';
 import { Challenges } from './pages/Challenges';
 import { Cities } from './pages/Cities';
+import { Depots } from './pages/Depots';
 import { DriveDetail } from './pages/DriveDetail';
 import { JobDetail } from './pages/JobDetail';
 import { Jobs } from './pages/Jobs';
@@ -112,6 +113,7 @@ export function App() {
 					<Route path="vyzvy/zastavky-autobus" element={<BusStops />} />
 					<Route path="vyzvy/cestujici-autobus" element={<Passengers />} />
 					<Route path="vyzvy/hlavni-mesta-autobus" element={<Capitals />} />
+					<Route path="vyzvy/sklady-kamion" element={<Depots />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Fuel />} />

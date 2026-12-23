@@ -41,6 +41,16 @@ class ChallengeTest extends TestCase
         $this->getJson('/api/games/ats')->assertJsonPath('challenges', []);
     }
 
+    public function test_accepts_the_depots_in_ats_only(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->travelTo(CarbonImmutable::parse('2026-12-23 10:00:00', 'UTC'));
+        $this->putJson('/api/games/ats/challenges/sklady-kamion')->assertNoContent();
+
+        $this->getJson('/api/games/ats')->assertJsonPath('challenges', ['sklady-kamion' => ['accepted_at' => '2026-12-23T10:00:00Z', 'level' => 1, 'home' => null]]);
+        $this->getJson('/api/games/eut2')->assertJsonPath('challenges', []);
+    }
+
     public function test_accepts_the_next_level_and_keeps_the_first_time(): void
     {
         $this->actingAs(User::factory()->create());
@@ -118,6 +128,7 @@ class ChallengeTest extends TestCase
             'bus stops in ATS' => ['ats', 'zastavky-autobus'],
             'passengers in ATS' => ['ats', 'cestujici-autobus'],
             'capitals in ATS' => ['ats', 'hlavni-mesta-autobus'],
+            'depots in ETS2' => ['eut2', 'sklady-kamion'],
         ];
     }
 

@@ -7,7 +7,7 @@ declare module '@truckermudgeon/map/projections' {
 
 declare module '@truckermudgeon/ui/GameMapStyle' {
 	import type { ReactNode } from 'react';
-	export function GameMapStyle(props: { game: 'ats' | 'ets2'; tileRootUrl: string; mode?: 'light' | 'dark'; children?: ReactNode }): ReactNode;
+	export function GameMapStyle(props: { game: 'ats' | 'ets2'; tileRootUrl: string; mode?: 'light' | 'dark'; visibleIcons?: ReadonlySet<never>; children?: ReactNode }): ReactNode;
 }
 
 declare module '@truckermudgeon/ui/BaseMapStyle' {

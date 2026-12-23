@@ -13,6 +13,7 @@ export const CHALLENGE_TITLES: Record<string, string> = {
 	'zastavky-autobus': 'Všechny zastávky',
 	'cestujici-autobus': 'Cestující',
 	'hlavni-mesta-autobus': 'Hlavní města',
+	'sklady-kamion': 'Všechny sklady',
 };
 
 // Country → its capital, only countries whose capital is in the game (not the United Kingdom).

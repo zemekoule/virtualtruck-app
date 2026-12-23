@@ -1,0 +1,87 @@
+.depots-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 20px; }
+.depots-head > div:first-child { flex: 1 1 420px; max-width: 72ch; }
+.depots-head .challenge-progress { flex: 0 1 400px; margin: 0; }
+.depots-head .challenge-progress p, .depots-list > p:has(b) { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; }
+.depots-head .challenge-progress p b { font: 700 24px 'Inter Tight', Inter, sans-serif; }
+.depots-page div.lead { margin-top: 14px; }
+.depots-page .bar { display: block; height: 8px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 99px; overflow: hidden; cursor: default; }
+.depots-page .bar span { display: block; height: 100%; background: var(--accent); }
+.depots-page .bar span.good { background: var(--good); }
+.depots-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; }
+
+.depot-map { position: relative; height: 690px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.depot-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-back { position: absolute; top: 16px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; }
+
+.states { transition: opacity 0.25s; }
+.states g { transition: transform 0.45s ease-out; }
+.states path { fill: color-mix(in srgb, var(--accent) calc(var(--share) * 0.85), var(--line-strong)); stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: pointer; outline: 0; transition: opacity 0.3s; }
+.states path.full { fill: var(--good); }
+.states path:is(:hover, :focus-visible) { stroke: var(--fg); }
+.states text { fill: var(--fg); stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; font: 600 11.5px Inter, sans-serif; pointer-events: none; }
+.states tspan:first-child { font: 700 19px 'Inter Tight', Inter, sans-serif; }
+.zoomed .states path { opacity: 0.18; }
+.zoomed .states path.selected { opacity: 1; fill: var(--line); stroke: var(--muted); }
+.in-city .states { opacity: 0; pointer-events: none; }
+
+.depot-map .leads { pointer-events: none; animation: depots-in 0.25s 0.3s backwards; }
+.leads path { fill: none; stroke: var(--muted); stroke-opacity: 0.55; }
+.leads circle { fill: var(--muted); stroke: var(--surface); stroke-width: 1.5; }
+.leads circle.hit { fill: transparent; stroke: none; pointer-events: all; cursor: pointer; }
+.leads circle.part { fill: var(--accent); }
+.leads circle.full { fill: var(--good); }
+.city-sign, .depot-sign { position: absolute; transform: translateY(-50%); animation: depots-in 0.25s 0.3s backwards; }
+.city-sign { padding: 1px 9px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 5px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.city-sign span { margin-left: 5px; color: var(--muted); }
+.city-sign.part span { color: var(--accent); }
+.city-sign.full { background: #0f5a37; border-color: #d9f2e4; color: #fff; }
+.city-sign.full span { color: inherit; }
+.city-sign:is(:hover, :focus-visible) { border-color: var(--fg); }
+@keyframes depots-in { from { opacity: 0; } }
+
+.city-tile { position: absolute; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+.city-tile b { position: absolute; left: 14px; bottom: 10px; padding: 2px 10px; background: var(--glass); border-radius: 6px; font: 700 18px 'Inter Tight', Inter, sans-serif; }
+.leads.depots path.none { stroke: var(--accent); }
+.leads.depots path.full { stroke: var(--good); }
+.leads.depots circle:not(.hit) { stroke: var(--bg); stroke-width: 2; }
+.leads.depots circle.none { fill: var(--accent); }
+.leads.depots path.on { stroke: var(--fg); stroke-width: 2.5; stroke-opacity: 1; }
+.leads.depots circle.on { stroke: var(--fg); stroke-width: 3; }
+/* The logos are made for a light background in both themes. */
+.depot-sign { display: flex; align-items: center; width: 140px; height: 32px; padding: 0 7px; background: #e6eaef; border: 2px solid var(--accent); border-radius: 6px; color: #1b1f25; }
+.depot-sign.full { background: #cfe3d6; border-color: var(--good); }
+.depot-sign.full .logo { opacity: 0.6; }
+.depot-sign:is(:hover, :focus-visible, .on) { outline: 3px solid var(--fg); }
+.depot-sign .logo { flex: none; width: 88px; height: 22px; overflow: hidden; }
+.depot-sign .logo i { display: block; background-image: url('/tiles/sprites@2x.png'); transform: scale(0.6875); transform-origin: 0 0; }
+.depot-sign .logo-name { flex: 1; overflow: hidden; font-size: 12px; font-weight: 600; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.depot-sign b { flex: 1; font-size: 14px; }
+.depot-sign .mark { color: #1f6b3a; font-weight: 700; }
+
+.depots-list { height: 690px; padding: 20px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.depots-list h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font-size: 22px; }
+.depots-list > p, .depots-list > p:has(b) { margin: 6px 0 10px; }
+.depots-list ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.depots-list > ul > li { border-top: 1px solid var(--line); }
+.depots-list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 2px; background: none; border: 0; text-align: left; }
+.depots-list button:hover { color: var(--accent); }
+.depots-list button span { color: var(--muted); }
+.depots-list :is(.full > button, .full > button span) { color: var(--good); }
+.depots-list li ul { margin: 0 0 10px; }
+.depots-list li ul button { justify-content: start; padding: 4px 8px; border-radius: 6px; }
+.depots-list li ul button::before { content: '○'; color: var(--accent); }
+.depots-list li ul button.done { color: var(--muted); }
+.depots-list li ul button.done::before { content: '✓'; color: var(--good); }
+.depots-list li ul button:is(:hover, [aria-pressed="true"]) { background: var(--line); color: var(--fg); }
+
+@media (max-width: 960px) {
+	.depots-layout { grid-template-columns: minmax(0, 1fr); }
+	.depots-list { height: auto; }
+}
+/* Where the map is too narrow for signs (SIGNS_FROM in DepotMap.tsx), they need its whole height. */
+@media (max-width: 751px) {
+	.depot-map { height: min(480px, 100vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.states, .states g, .states path, .leads, .city-sign, .depot-sign { transition: none; animation: none; }
+}

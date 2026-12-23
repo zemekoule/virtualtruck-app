@@ -13,7 +13,10 @@ use Illuminate\Support\Facades\DB;
 class ChallengeController extends Controller
 {
     /** Challenge id → number of its levels. */
-    private const CHALLENGES = ['eut2' => ['pas-autobus' => 1, 'pas-kamion' => 1, 'zastavky-autobus' => 1, 'cestujici-autobus' => 6, 'hlavni-mesta-autobus' => 1]];
+    private const CHALLENGES = [
+        'eut2' => ['pas-autobus' => 1, 'pas-kamion' => 1, 'zastavky-autobus' => 1, 'cestujici-autobus' => 6, 'hlavni-mesta-autobus' => 1],
+        'ats' => ['sklady-kamion' => 1],
+    ];
 
     /** Challenges counted from the capital of the home country, kept as it was at acceptance. */
     private const FROM_HOME_CAPITAL = ['hlavni-mesta-autobus'];
