@@ -16,7 +16,7 @@ export type Country = {
 const SKIP: Record<PassportKind, string[]> = { bus: ['uk'], truck: [] };
 
 // The acceptance is the server's time, the job start the clock of the player's PC; a PC slightly behind must not drop a job taken right after accepting.
-const CLOCK_SKEW = 60;
+export const CLOCK_SKEW = 60;
 
 // Only jobs taken after the challenge was accepted, a job already running then does not count.
 export function countedJobs(jobs: Job[], kind: PassportKind, since: number): Job[] {

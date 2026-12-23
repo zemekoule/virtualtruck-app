@@ -96,6 +96,8 @@ export type Job = {
 	units: number | null;
 	car: CarRating | null;
 	telemetry: Telemetry | null;
+	// Only jobs from a save, empty for those imported before 2026-12-23.
+	imported_at: string | null;
 	cancelledByHand?: boolean;
 };
 

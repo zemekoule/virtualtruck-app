@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { GameData, GameId } from './types';
 
-const KM_PER_MILE = 1.609344;
+export const KM_PER_MILE = 1.609344;
 const LITRES_PER_GALLON = 3.785;
 const UNITS = {
 	ats: { distance: 'mil', distanceTitle: 'Mil', speed: 'mph', volume: 'gal', consumption: 'mpg', km: 1 / KM_PER_MILE, litre: 1 / LITRES_PER_GALLON },

@@ -10,7 +10,7 @@ import MapGL, { Layer, type MapRef, NavigationControl, Source } from 'react-map-
 import { useTheme } from './themes';
 import type { GameId } from './types';
 
-const MAP_STYLE: StyleSpecification = {
+export const MAP_STYLE: StyleSpecification = {
 	version: 8,
 	glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
 	// MapLibre needs an absolute sprite URL.
