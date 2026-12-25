@@ -32,7 +32,7 @@
 
 /* The postcards are paper in both themes. */
 .postcards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px 14px; margin: 26px 0 0; padding: 0; list-style: none; }
-.postcard { position: relative; display: flex; flex-direction: column; height: 100%; padding: 7px 7px 10px; border: 1.5px dashed var(--line-strong); border-radius: 4px; color: var(--fg-2); }
+.postcard { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; padding: 7px 7px 10px; border: 1.5px dashed var(--line-strong); border-radius: 4px; color: var(--fg-2); }
 .postcard img { display: block; width: 100%; height: auto; border-radius: 2px; filter: grayscale(1); opacity: 0.32; }
 [data-theme="journal"] .postcard:not(.done) img { mix-blend-mode: multiply; opacity: 0.5; }
 .postcard .shield { position: absolute; top: 11px; left: 11px; width: 24px; height: 26px; }
