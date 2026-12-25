@@ -1,0 +1,50 @@
+.period { position: relative; width: fit-content; margin-top: 24px; }
+.period-button { display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 500; }
+.period-button:is(:hover, [aria-expanded="true"]) { border-color: var(--accent); }
+.period-popover { position: absolute; z-index: 2; top: calc(100% + 8px); left: 0; display: flex; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.6); }
+.period-popover button { background: none; border: 0; border-radius: 8px; }
+.period-popover button:hover { background: var(--line); }
+.period-presets { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-right: 1px solid var(--line-strong); }
+.period-presets button { min-height: 38px; padding: 0 14px; color: var(--fg-2); text-align: left; white-space: nowrap; }
+.period-presets button.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; }
+.calendar { width: 300px; padding: 14px; }
+.calendar header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.calendar header b { font: 600 15px 'Inter Tight', Inter, sans-serif; }
+.calendar header b::first-letter { text-transform: uppercase; }
+.calendar header button { width: 34px; height: 34px; color: var(--fg-2); font-size: 20px; }
+.calendar p { margin: 10px 2px 0; font-size: 12px; }
+.calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+.calendar-days span { padding: 4px 0; color: var(--muted); font-size: 11.5px; text-align: center; }
+.calendar-days button { position: relative; height: 36px; padding: 0; color: var(--muted); }
+.calendar-days .ride { color: var(--fg); font-weight: 600; }
+.calendar-days .ride::after { content: ''; position: absolute; bottom: 4px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.calendar-days .inside { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 0; }
+.calendar-days .edge, .calendar-days .edge:hover { background: var(--accent); color: var(--bg); font-weight: 700; }
+.calendar-days .edge::after { background: var(--bg); }
+
+.vehicle-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 16px; margin-top: 20px; }
+.vehicle-card { padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.vehicle-card header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.vehicle-card h2 { margin: 0; font-size: 20px; }
+.vehicle-card h3 { margin: 18px 0 10px; font-size: 13px; font-weight: 600; }
+.vehicle-card h3 span { font-weight: 400; }
+.vehicle-card p { margin: 8px 0 0; font-size: 12.5px; }
+.vehicle-card dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
+.vehicle-card dt { color: var(--muted); font-size: 12px; }
+.vehicle-card dd { margin: 0; font: 600 23px 'Inter Tight', Inter, sans-serif; }
+.vehicle-card dd small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.vehicle-card ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.vehicle-card li { display: grid; grid-template-columns: 86px 1fr 52px; align-items: center; gap: 12px; }
+.vehicle-card li b { font-weight: 600; text-align: right; }
+.plate { padding: 2px 9px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--fg-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.plate.none { border-style: dashed; color: var(--muted); }
+.wear-track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.wear-track span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+
+@media (max-width: 560px) {
+	.period-popover { flex-direction: column; width: min(328px, calc(100vw - 64px)); }
+	.period-presets { flex-flow: row wrap; border-right: 0; border-bottom: 1px solid var(--line-strong); }
+	.period-presets button { min-height: 34px; padding: 0 10px; }
+	.calendar { width: auto; }
+	.vehicle-card dd { font-size: 19px; }
+}

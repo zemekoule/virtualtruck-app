@@ -116,6 +116,7 @@ export type Drive = {
 	telemetry: {
 		start: number;
 		end: number;
+		fuel_capacity?: number | null;
 		plate: string | null;
 		// The nearest cities on the map to its start and end.
 		src_city: string | null;

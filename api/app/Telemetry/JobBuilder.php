@@ -273,6 +273,8 @@ class JobBuilder
                 'telemetry' => [
                     'start' => self::int($first['wall']),
                     'end' => self::int($last['wall']),
+                    // Plugin >= 1.8.0; litres. Drives computed before 2026-12-25 lack it.
+                    'fuel_capacity' => $hasTruck ? self::get($truck, 'fuel.capacity') : null,
                     'plate' => $hasTruck ? self::plate($truck) : null,
                     'src_city' => $this->nearestCity($first),
                     'dst_city' => $this->nearestCity($last),
@@ -303,11 +305,12 @@ class JobBuilder
         return $nearest;
     }
 
+    /** A changed tank also starts a new drive, each drive stores the volume it was driven with. */
     private static function vehicleKey(mixed $truck): string
     {
         $truck = self::row($truck);
 
-        return self::str($truck['id'] ?? null).'|'.self::str($truck['license.plate'] ?? null);
+        return implode('|', array_map(fn (string $key) => self::str($truck[$key] ?? null), ['id', 'license.plate', 'fuel.capacity']));
     }
 
     /**
@@ -812,7 +815,7 @@ class JobBuilder
             'driven_km' => $last['km'],
             'max_kmh' => Numbers::roundHalfEven(max($speeds) * 3.6),
             'avg_kmh' => $moving !== [] ? Numbers::roundHalfEven(Numbers::compensatedSum($moving) / count($moving) * 3.6) : 0,
-            'fuel_used' => Numbers::roundHalfEven($fuelUsed),
+            'fuel_used' => Numbers::roundHalfEven($fuelUsed, 2),
             'fuel_cost' => $fuelCost,
             // Plugin >= 1.9.0; the truck computer's average in l/km when the job ended, the game decides when it resets.
             'onboard_consumption' => $consumption,

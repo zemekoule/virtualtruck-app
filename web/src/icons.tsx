@@ -5,6 +5,7 @@ export const CarIcon = () => <svg width="20" height="20" viewBox="0 0 20 20" {..
 export const BusIcon = () => <svg width="20" height="20" viewBox="0 0 20 20" {...stroke} aria-hidden="true"><path d="M3 14V4h14v10z M3 9h14 M10 4v5" /><circle cx="6" cy="15" r="1.5" /><circle cx="14" cy="15" r="1.5" /></svg>;
 export const CityIcon = () => <svg width="20" height="20" viewBox="0 0 20 20" {...stroke} aria-hidden="true"><path d="M3 17V8l4-2v11 M7 17V4l6 3v10 M13 17V9l4 2v6 M2 17h16" /></svg>;
 export const BackIcon = () => <svg width="16" height="16" viewBox="0 0 16 16" {...stroke} strokeWidth={1.8} aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>;
+export const CalendarIcon = () => <svg width="16" height="16" viewBox="0 0 16 16" {...stroke} aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" /><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" /></svg>;
 export const SearchIcon = () => <svg width="16" height="16" viewBox="0 0 16 16" {...stroke} aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>;
 export const FitIcon = () => <svg width="18" height="18" viewBox="0 0 18 18" {...stroke} strokeWidth={1.8} aria-hidden="true"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4" /></svg>;
 export const PhotoIcon = () => <svg width="16" height="16" viewBox="0 0 16 16" {...stroke} aria-hidden="true"><path d="M1.5 5h3l1.2-2h4.6l1.2 2h3v8h-13z" /><circle cx="8" cy="8.8" r="2.3" /></svg>;

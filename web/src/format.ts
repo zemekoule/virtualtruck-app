@@ -18,6 +18,8 @@ export const wallTime = (s: number, year = true) => {
 	const d = new Date(s * 1000);
 	return `${d.getDate()}. ${d.getMonth() + 1}.${year ? ` ${d.getFullYear()}` : ''} ${d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' })}`;
 };
+// The calendar day of the player's PC.
+export const dayId = (d: Date) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 export const wallClock = (s: number) => new Date(s * 1000).toLocaleTimeString('cs-CZ');
 export const minutes = (m: number | null | undefined) => m == null ? 'nehlášeno' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
 export const plural = (n: number, one: string, few: string, many: string) => n === 1 ? one : n >= 2 && n <= 4 ? few : many;

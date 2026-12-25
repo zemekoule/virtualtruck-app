@@ -119,6 +119,8 @@ export function App() {
 					<Route path="palivo" element={<Fuel />} />
 					<Route path="tankovani" element={<Refuels />} />
 					<Route path="statistiky" element={<Stats />} />
+					<Route path="statistiky/osobni" element={<Stats tab="osobni" />} />
+					<Route path="statistiky/autobusy" element={<Stats tab="autobusy" />} />
 					<Route path="zive" element={<Live />} />
 					<Route path="nastaveni" element={<Settings />} />
 				</Route>
