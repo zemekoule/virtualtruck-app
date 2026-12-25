@@ -18,7 +18,10 @@ nepočítají, proto má `game_jobs` sloupec `imported_at`.
 - Samotné savy nestačí. Z importovaných savů jednoho profilu bylo 2 353 skladů,
   167 z nich ale není na mapě ani v definicích ATS 1.62.3.2 (třeba všechny
   v San Rafaelu a Carlsbadu v Kalifornii). Na mapě je jich 2 186.
-- Že save hráče bez některého DLC jeho sklady neobsahuje, jsme neověřili.
+- Save hráče bez některého DLC jeho sklady neobsahuje. Ověřeno 2026-12-25 na
+  veřejném savu ATS ze září 2026 (`Gonzalox/full-profile-ets2-ats`), který má
+  z mapových DLC jen Nevadu a Arizonu: je v něm všech 356 skladů Kalifornie,
+  Nevady a Arizony z mapy a žádný z 1 830 v ostatních státech.
 - Neověřili jsme ani, že každý sklad opravdu nabízí nebo přijímá náklad.
 - Některé firmy mají ve městě víc skladů. Jméno i logo mají stejné, liší se jen
   kódem a polohou, proto mají na stránce čísla.
