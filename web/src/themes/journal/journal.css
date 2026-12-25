@@ -95,6 +95,7 @@
 [data-theme="journal"] .tl .rest-bg { fill: #4c4080; }
 [data-theme="journal"] .tl .seg-text { fill: #fff; }
 
-[data-theme="journal"] .chart-card { border-radius: 6px; box-shadow: 0 10px 22px -16px rgba(60, 40, 20, 0.5); }
+[data-theme="journal"] .chart-card, [data-theme="journal"] .vehicle-card { border-radius: 6px; box-shadow: 0 10px 22px -16px rgba(60, 40, 20, 0.5); }
+[data-theme="journal"] .vehicle-card dd { font: 700 26px Rajdhani, sans-serif; }
 [data-theme="journal"] .hbar-value { font: 700 18px Rajdhani, sans-serif; }
 [data-theme="journal"] .login input, [data-theme="journal"] .form input, [data-theme="journal"] .form select, [data-theme="journal"] .token-form input { background: var(--surface); }

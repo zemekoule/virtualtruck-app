@@ -162,7 +162,7 @@ class JobComputationTest extends TestCase
         $this->assertSame(['delivered', 5000, 300, 202, 'man.tgx', 'praha', 'brno'], [$job['status'], $job['revenue'], $job['xp'], $job['km'], $job['truck'], $job['src_city'], $job['dst_city']]);
         $telemetry = $this->telemetry();
         // The fuel from the start and the refuel both cost 2.0: 30 l × 2.0.
-        $this->assertSame(['driven_km' => 4.8, 'fuel_used' => 30, 'fuel_cost' => 60], array_intersect_key($telemetry['trace'], array_flip(['driven_km', 'fuel_used', 'fuel_cost'])));
+        $this->assertSame(['driven_km' => 4.8, 'fuel_used' => 30.0, 'fuel_cost' => 60], array_intersect_key($telemetry['trace'], array_flip(['driven_km', 'fuel_used', 'fuel_cost'])));
         $this->assertSame(['start', 'delivered'], array_column($telemetry['timeline'], 'type'));
 
         $refuel = DB::table('refuels')->first();
@@ -326,7 +326,7 @@ class JobComputationTest extends TestCase
         $this->send(DataFile::Trace, [$this->point(10, 0, 200, 0, 1002), $this->point(15, 3000, 190, 3, 1003), $this->point(20, 6000, 170, 6, 1004)]);
         $this->compute();
 
-        $this->assertSame(['fuel_used' => 30, 'fuel_cost' => 60], array_intersect_key($this->telemetry()['trace'], array_flip(['fuel_used', 'fuel_cost'])));
+        $this->assertSame(['fuel_used' => 30.0, 'fuel_cost' => 60], array_intersect_key($this->telemetry()['trace'], array_flip(['fuel_used', 'fuel_cost'])));
         $this->assertSame(0, DB::table('refuels')->count());
     }
 
@@ -390,11 +390,11 @@ class JobComputationTest extends TestCase
     }
 
     /**
-     * @return list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, plate: string|null, incidents: list<mixed>, timeline: list<array<string, mixed>>}}>
+     * @return list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>}}>
      */
     private function drives(): array
     {
-        /** @var list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, plate: string|null, incidents: list<mixed>, timeline: list<array<string, mixed>>}}> */
+        /** @var list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>}}> */
         return DB::table('drives')->orderBy('id')->get()->map(fn (object $d) => [
             ...(array) $d,
             'telemetry' => json_decode(is_string($d->telemetry) ? $d->telemetry : '', true),
@@ -455,10 +455,25 @@ class JobComputationTest extends TestCase
         $this->assertEquals(array_map(fn ($d) => [...$d, 'user_id' => 0], $inBatches), array_map(fn ($d) => [...$d, 'user_id' => 0], $this->drives()));
     }
 
+    public function test_drive_ends_with_a_changed_tank(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $events[] = ['wall' => self::T + 40, 'game_time' => null, 'type' => 'truck', 'attrs' => ['brand_id' => 'man', 'brand' => 'MAN', 'id' => 'vehicle.man.tgx', 'name' => 'TGX', 'license.plate' => ' 9A5698', 'fuel.capacity' => 800]];
+        $trace = [...$trace, $this->point(45, 18000, 240, 18.5, 1010), $this->point(50, 20000, 239.5, 20.5, 1012)];
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+
+        $drives = $this->drives();
+        $this->assertSame([(string) self::T, (string) (self::T + 25), (string) (self::T + 45)], array_column($drives, 'id'));
+        $this->assertSame([null, null, 800], array_column(array_column($drives, 'telemetry'), 'fuel_capacity'));
+        $this->assertSame(0.5, $drives[2]['telemetry']['trace']['fuel_used']);
+    }
+
     public function test_drive_ends_with_a_pause_and_a_vehicle_change(): void
     {
         ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
-        $bus = ['brand_id' => 'volvo', 'brand' => 'Volvo', 'id' => 'vehicle.volvo.9700_23', 'name' => '9700', 'license.plate' => '2AE 8321'];
+        $bus = ['brand_id' => 'volvo', 'brand' => 'Volvo', 'id' => 'vehicle.volvo.9700_23', 'name' => '9700', 'license.plate' => '2AE 8321', 'fuel.capacity' => 820];
         $events[] = ['wall' => self::T + 4000, 'game_time' => null, 'type' => 'truck', 'attrs' => $bus];
         // After a pause longer than 30 min, then in another vehicle.
         $trace = [...$trace, $this->point(2000, 18000, 240, 18.5, 1100), $this->point(2005, 20000, 235, 20.5, 1101), $this->point(4005, 20000, 500, 100, 1200), $this->point(4010, 23000, 495, 103, 1201)];
@@ -468,6 +483,7 @@ class JobComputationTest extends TestCase
 
         $drives = $this->drives();
         $this->assertSame([(string) self::T, (string) (self::T + 25), (string) (self::T + 2000), (string) (self::T + 4005)], array_column($drives, 'id'));
+        $this->assertSame([null, null, null, 820], array_column(array_column($drives, 'telemetry'), 'fuel_capacity'));
         $this->assertSame(['finished', 'finished', 'finished', 'running'], array_column($drives, 'status'));
         $this->assertSame(['man.tgx', 'man.tgx', 'man.tgx', 'volvo.9700_23'], array_column($drives, 'truck'));
     }

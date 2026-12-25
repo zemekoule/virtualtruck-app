@@ -229,7 +229,6 @@ a.day-name, span.day-name { display: inline-block; }
 .tl .event-line.bad { stroke: var(--bad); opacity: 0.8; }
 .chart-card { margin-top: 24px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .chart-card h2 { margin: 0 0 2px; }
-.chart-card h3 { margin: 24px 0 2px; font-size: 14px; font-weight: 600; }
 .hbars { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
 .hbars li { display: grid; grid-template-columns: minmax(120px, 220px) 1fr auto; column-gap: 14px; align-items: center; }
 .hbar-label { font-weight: 500; }
@@ -237,17 +236,10 @@ a.day-name, span.day-name { display: inline-block; }
 .hbar { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
 .hbar-value { font-size: 16px; font-weight: 600; white-space: nowrap; }
 .hbar-value small { font-size: 12px; font-weight: 500; color: var(--muted); }
-.hbar-note { grid-column: 2 / 4; font-size: 12.5px; }
-.plain-list { margin: 8px 0 0; padding-left: 18px; }
 @media (max-width: 640px) {
 	.hbars li { grid-template-columns: 1fr auto; }
 	.hbar-label { grid-column: 1 / 3; }
-	.hbar-note { grid-column: 1 / 3; }
 }
-table.wear { margin-top: 12px; }
-table.wear td { vertical-align: top; min-width: 110px; }
-.wear-value { display: block; font-weight: 600; }
-.wear-track { display: block; height: 6px; margin-top: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
 
 .login { max-width: 360px; margin: 64px auto; }
 .login h1 { margin: 0; font-size: 20px; }
