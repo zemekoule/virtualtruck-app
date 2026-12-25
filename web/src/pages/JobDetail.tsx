@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { canCancelByHand, setCancelledByHand } from '../api';
 import { clock, fmt, gameTime, minutes, percent, useGame, wallClock, wallTime } from '../format';
-import { GameMap } from '../GameMap';
+import { GameMap, inWinterland } from '../GameMap';
 import { BackIcon } from '../icons';
 import { busStops, costs, durationText, isBad, isExternal, market, passengers, profit, SATISFACTION, speedingText, stars, timelineRow, trailerText, UNFINISHED, wearText } from '../jobText';
 import { TimelineChart } from '../TimelineChart';
@@ -151,12 +151,17 @@ function Details({ j }: { j: RecordedJob }) {
 export function JobDetail() {
 	const { data, f } = useGame();
 	const { id } = useParams();
+	const [winterlandChosen, setWinterlandChosen] = useState(false);
 	const j = data.jobs.find((j): j is RecordedJob => j.id === id && !!j.telemetry);
 	const [list, listTitle] = LISTS[j?.kind ?? 'truck'];
 	if (!j) return <main className="page"><p>Zakázku {id} neznám. <Link to={`/${data.game}/zakazky`}>Zpět na zakázky</Link></p></main>;
 
 	const t = j.telemetry, trace = t.trace;
-	const hasMap = (trace?.path.length ?? 0) > 1;
+	const winterlandPath = trace?.path.filter(inWinterland) ?? [];
+	const roadPath = trace?.path.filter(p => !inWinterland(p)) ?? [];
+	const canSwitch = winterlandPath.length > 1 && roadPath.length > 1;
+	const winterland = canSwitch ? winterlandChosen : winterlandPath.length > 1;
+	const hasMap = winterlandPath.length > 1 || roadPath.length > 1;
 	const cityLink = (c: string | null) => <Link to={`/${data.game}/mesta?city=${encodeURIComponent(c ?? '')}`}>{f.city(c)}</Link>;
 	const status = UNFINISHED.includes(j.status) ? <span className="pill accent">Probíhá</span>
 		: j.status === 'cancelled' ? <span className="pill bad">Zrušena{j.cancelledByHand ? ' ručně' : ''}</span>
@@ -169,7 +174,14 @@ export function JobDetail() {
 
 	return (
 		<div className={`map-page${hasMap ? '' : ' no-map'}`}>
-			{hasMap && <GameMap game={data.game} routes={[{ path: trace!.path, splitIndex: trace!.approach?.path_index }]} fitTo={trace!.path} padding={{ top: 60, right: 80, bottom: 190, left: 460 }} />}
+			{hasMap && <GameMap key={String(winterland)} game={data.game} winterland={winterland} routes={[{ path: trace!.path, splitIndex: trace!.approach?.path_index }]} fitTo={winterland ? winterlandPath : roadPath} padding={{ top: 60, right: 80, bottom: 190, left: 460 }} />}
+			{canSwitch && (
+				<div className="segmented map-switch" role="group" aria-label="Mapa">
+					{([[false, 'Trasa'], [true, 'Winterland']] as const).map(([value, label]) => (
+						<button key={label} type="button" className={value === winterland ? 'active' : ''} aria-pressed={value === winterland} onClick={() => setWinterlandChosen(value)}>{label}</button>
+					))}
+				</div>
+			)}
 			<aside className="panel">
 				<Link to={`/${data.game}/${list}`} className="back"><BackIcon />{listTitle}</Link>
 				<div className="pills">{status}<span className={`pill ${isExternal(j) ? 'blue' : ''}`}>{market(j)[1]}</span></div>

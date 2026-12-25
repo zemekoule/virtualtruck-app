@@ -38,6 +38,9 @@
 [data-theme="journal"] .segmented { background: none; border-color: rgba(231, 220, 194, 0.4); border-radius: 99px; }
 [data-theme="journal"] .segmented a { border-radius: 99px; color: rgba(231, 220, 194, 0.7); font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.12em; }
 [data-theme="journal"] .segmented a.active { background: var(--foil); color: var(--bar); }
+[data-theme="journal"] .map-switch { background: var(--glass); border-color: var(--line-strong); }
+[data-theme="journal"] .map-switch button { border-radius: 99px; font: 700 13px Rajdhani, sans-serif; letter-spacing: 0.08em; }
+[data-theme="journal"] .map-switch button.active { background: var(--bar); color: var(--paper); }
 [data-theme="journal"] .nav a { color: rgba(231, 220, 194, 0.7); font: 700 14px Rajdhani, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
 [data-theme="journal"] .nav a:hover, [data-theme="journal"] .topbar .text-button:hover { color: #fff; }
 [data-theme="journal"] .nav a.active { color: #fff; box-shadow: inset 0 -3px 0 var(--foil); }

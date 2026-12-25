@@ -44,8 +44,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 10px 32px; border-bottom: 1px solid var(--line); background: var(--bar); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 17px 'Inter Tight', Inter, sans-serif; letter-spacing: -0.01em; }
 .segmented { display: flex; padding: 3px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 10px; }
-.segmented a { min-height: 34px; display: grid; place-items: center; padding: 0 14px; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 13px; }
-.segmented a.active { background: #2b313a; color: var(--accent); }
+.segmented a, .segmented button { min-height: 34px; display: grid; place-items: center; padding: 0 14px; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.segmented button { border: 0; background: none; }
+.segmented a.active, .segmented button.active { background: #2b313a; color: var(--accent); }
 .nav { display: flex; flex-wrap: wrap; gap: 2px; }
 .nav a { padding: 12px 14px; color: var(--muted); font-weight: 500; }
 .nav a.active { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
@@ -193,6 +194,7 @@ a.day-name, span.day-name { display: inline-block; }
 .link-button:hover { border-color: var(--accent); color: var(--accent); }
 .timeline-card { position: absolute; left: 460px; right: 20px; bottom: 20px; padding: 12px 18px 6px; background: var(--glass); border: 1px solid var(--line-strong); border-radius: 16px; backdrop-filter: blur(14px); z-index: 2; }
 .map-page.no-map .timeline-card { left: 460px; }
+.map-switch { position: absolute; top: 20px; left: 460px; background: var(--glass); z-index: 2; }
 .maplibregl-ctrl-group { background: var(--glass) !important; border: 1px solid var(--line-strong); }
 .maplibregl-ctrl-group button + button { border-top-color: var(--line-strong) !important; }
 .maplibregl-ctrl-icon { filter: invert(1); }
@@ -202,6 +204,7 @@ a.day-name, span.day-name { display: inline-block; }
 	.map-page { flex: none; height: auto; overflow: visible; }
 	.map-page > .maplibregl-map { position: relative !important; height: 60vh; }
 	.panel, .timeline-card { position: static; width: auto; max-width: none; margin: 16px; }
+	.map-switch { display: none; }
 	.page, .topbar { padding-left: 16px; padding-right: 16px; }
 }
 
