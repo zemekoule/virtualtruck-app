@@ -5,9 +5,13 @@ declare module '@truckermudgeon/map/projections' {
 	export function fromEts2CoordsToWgs84(position: [number, number]): [number, number];
 }
 
+declare module '@truckermudgeon/ui/colors' {
+	export const modeColors: Record<'light' | 'dark', { land: string }>;
+}
+
 declare module '@truckermudgeon/ui/GameMapStyle' {
 	import type { ReactNode } from 'react';
-	export function GameMapStyle(props: { game: 'ats' | 'ets2'; tileRootUrl: string; mode?: 'light' | 'dark'; visibleIcons?: ReadonlySet<never>; children?: ReactNode }): ReactNode;
+	export function GameMapStyle(props: { game: 'ats' | 'ets2'; tileRootUrl: string; mode?: 'light' | 'dark'; visibleIcons?: ReadonlySet<never>; specialEvent?: 'christmas'; children?: ReactNode }): ReactNode;
 }
 
 declare module '@truckermudgeon/ui/BaseMapStyle' {

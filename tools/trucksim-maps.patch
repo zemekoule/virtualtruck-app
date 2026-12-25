@@ -44,10 +44,78 @@ index 21db8f3..0bc7029 100644
          json,
          entries,
 diff --git a/packages/clis/parser/game-files/map-files-parser.ts b/packages/clis/parser/game-files/map-files-parser.ts
-index b65d4c8..ca90216 100644
+index b65d4c8..763c5d6 100644
 --- a/packages/clis/parser/game-files/map-files-parser.ts
 +++ b/packages/clis/parser/game-files/map-files-parser.ts
-@@ -404,7 +404,15 @@ function parseIconMatFiles(map: 'usa' | 'europe', entries: Entries) {
+@@ -54,7 +54,15 @@ import {
+ 
+ export function parseMapFiles(
+   scsFilePaths: string[],
+-  { includeDlc, mode }: { includeDlc: boolean; mode: 'defs' | 'icons' | 'all' },
++  {
++    includeDlc,
++    mode,
++    external = false,
++  }: {
++    includeDlc: boolean;
++    mode: 'defs' | 'icons' | 'all';
++    external?: boolean;
++  },
+ ):
+   | {
+       data: 'all';
+@@ -122,7 +130,7 @@ export function parseMapFiles(
+       };
+     }
+ 
+-    const sectorData = parseSectorFiles(entries);
++    const sectorData = parseSectorFiles(entries, external);
+     return {
+       ...baseResult,
+       data: 'all',
+@@ -148,7 +156,10 @@ function parseVersionSii(entries: Entries) {
+   return { application, version };
+ }
+ 
+-function parseSectorFiles(entries: Entries): {
++function parseSectorFiles(
++  entries: Entries,
++  external: boolean,
++): {
+   map: 'usa' | 'europe';
+   sectors: Map<string, { items: Item[]; nodes: Node[] }>;
+ } {
+@@ -159,9 +170,17 @@ function parseSectorFiles(entries: Entries): {
+   }
+   const map = mbds[0].replace(/\.mbd$/, '');
+   assert(map === 'usa' || map === 'europe');
+-  const sectorRoot = Preconditions.checkExists(
+-    entries.directories.get(`map/${map}`),
+-  );
++  // The map of an event (Winterland) is apart from the main one.
++  const root = external
++    ? assertExists(
++        /map_root_path:\s*"\/([^"]+)"/.exec(
++          assertExists(entries.files.get(`map/${map}.external.sii`))
++            .read()
++            .toString('utf8'),
++        ),
++      )[1]
++    : `map/${map}`;
++  const sectorRoot = Preconditions.checkExists(entries.directories.get(root));
+   logger.start(`parsing ${map} sector files...`);
+   const start = Date.now();
+ 
+@@ -194,7 +213,7 @@ function parseSectorFiles(entries: Entries): {
+       throw new Error(`couldn't parse ${sectorX} or ${sectorY}`);
+     }
+     const sector = putIfAbsent(sectorKey, { items: [], nodes: [] }, sectors);
+-    const baseFile = assertExists(entries.files.get(`map/${map}/${f}`));
++    const baseFile = assertExists(entries.files.get(`${root}/${f}`));
+     const parsedSector = parseSector(baseFile.read(), seenNodeUids);
+     sector.items = sector.items.concat(
+       parsedSector.items.map(item =>
+@@ -404,7 +423,15 @@ function parseIconMatFiles(map: 'usa' | 'europe', entries: Entries) {
      // .dds pixel data. Assume that the concrete instance of the FileEntry for
      // the .tobj file is an ScsArchiveTobjFile, whose .read() returns a complete
      // header-ful .dds file.
@@ -64,6 +132,22 @@ index b65d4c8..ca90216 100644
    }
  
    const mapPngs = [0, 1, 2, 3].map(i =>
+diff --git a/packages/clis/parser/index.ts b/packages/clis/parser/index.ts
+index 8a13c01..4b6b8b2 100755
+--- a/packages/clis/parser/index.ts
++++ b/packages/clis/parser/index.ts
+@@ -46,6 +46,11 @@ function main() {
+       choices: ['defs', 'icons', 'all'] as const,
+       default: 'all' as 'defs' | 'icons' | 'all',
+     })
++    .option('external', {
++      describe: 'Parse the separate map of an event instead of the main one',
++      type: 'boolean',
++      default: false,
++    })
+     .option('dryRun', {
+       describe: "Don't write out any files",
+       type: 'boolean',
 diff --git a/packages/libs/ui/pmtiles.ts b/packages/libs/ui/pmtiles.ts
 index c7b2ce8..cee61a8 100644
 --- a/packages/libs/ui/pmtiles.ts

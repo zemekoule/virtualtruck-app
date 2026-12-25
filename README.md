@@ -55,7 +55,13 @@ Dlaždice a ikony mapy (~6 minut), zapíše je do `web/public/tiles` (~220 MB, m
 make tiles
 ```
 
-Potřebuje Node 24 (nvm), `tippecanoe` (`brew install tippecanoe`) a závislosti generátoru v klonu (`nvm exec 24 npm install -w packages/clis/generator --ignore-scripts`). Generátor nespouštěj přes `npx generator` – mimo workspace stáhne z npm cizí balík stejného jména.
+Mapu vánoční vesnice Winterland (~0,5 MB, půl minuty) mají hry zvlášť, zapíše se do `web/public/tiles/winterland/<hra>`:
+
+```sh
+tools/make-winterland-tiles.sh
+```
+
+Obojí potřebuje Node 24 (nvm), `tippecanoe` (`brew install tippecanoe`) a závislosti generátoru v klonu (`nvm exec 24 npm install -w packages/clis/generator --ignore-scripts`). Generátor nespouštěj přes `npx generator` – mimo workspace stáhne z npm cizí balík stejného jména.
 
 Mapa ve stránce je MapLibre se stylem z demo aplikace [TruckSim Maps](https://github.com/truckermudgeon/maps) (`GameMapStyle` z `tools/trucksim-maps/packages/libs/ui`, Vite ho bere přes aliasy).
 

@@ -1,5 +1,6 @@
 import { fromAtsCoordsToWgs84, fromEts2CoordsToWgs84 } from '@truckermudgeon/map/projections';
 import { BaseMapStyle } from '@truckermudgeon/ui/BaseMapStyle';
+import { modeColors } from '@truckermudgeon/ui/colors';
 import { GameMapStyle } from '@truckermudgeon/ui/GameMapStyle';
 import type { FeatureCollection } from 'geojson';
 import { setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
@@ -33,33 +34,41 @@ export type Route = {
 	jumpM?: number;
 };
 
-function withoutJumps(path: [number, number][], jumpM: number) {
-	const parts = [[path[0]]];
-	for (const [i, point] of path.slice(1).entries()) {
-		if (Math.hypot(point[0] - path[i][0], point[1] - path[i][1]) > jumpM) parts.push([]);
-		parts[parts.length - 1].push(point);
+// The game moves the truck to Winterland, a place of the Christmas event far to the west of both maps.
+export const inWinterland = ([x]: [number, number]) => x < -150_000;
+
+function lines(path: [number, number][], shown: (p: [number, number]) => boolean, jumpM = Infinity) {
+	const parts: [number, number][][] = [[]];
+	for (const [i, point] of path.entries()) {
+		if (!shown(point) || (i > 0 && Math.hypot(point[0] - path[i - 1][0], point[1] - path[i - 1][1]) > jumpM)) parts.push([]);
+		if (shown(point)) parts[parts.length - 1].push(point);
 	}
 	return parts.filter(p => p.length > 1);
 }
 
-// Game x/z coordinates of the trace over the game map tiles made by tools/trucksim-maps.
-export function GameMap({ game, routes, fitTo, padding, children }: { game: GameId; routes: Route[]; fitTo: [number, number][]; padding?: { top: number; right: number; bottom: number; left: number }; children?: ReactNode }) {
+// Game x/z coordinates of the trace over the game map tiles made by tools/trucksim-maps; Winterland has its own small map.
+export function GameMap({ game, winterland = false, routes, fitTo, padding, children }: { game: GameId; winterland?: boolean; routes: Route[]; fitTo: [number, number][]; padding?: { top: number; right: number; bottom: number; left: number }; children?: ReactNode }) {
 	const mapRef = useRef<MapRef>(null);
 	const { mapMode } = useTheme();
 	const toLonLat = game === 'ats' ? fromAtsCoordsToWgs84 : fromEts2CoordsToWgs84;
+	const tiles = `${window.location.origin}/tiles${winterland ? `/winterland/${game}` : ''}`;
+	const mapStyle = useMemo(() => ({ ...MAP_STYLE, sprite: `${tiles}/sprites` }), [tiles]);
 
 	const data = useMemo<FeatureCollection>(() => ({
 		type: 'FeatureCollection',
 		features: routes.flatMap(({ path, splitIndex = 0, color = '#f2a93b', jumpM }) => {
-			const coords = path.map(p => toLonLat(p));
+			const isShown = (p: [number, number]) => inWinterland(p) === winterland;
+			const shown = path.filter(isShown);
+			if (!shown.length) return [];
+			const coordinates = (parts: [number, number][][]) => parts.map(part => part.map(p => toLonLat(p)));
 			return [
-				{ type: 'Feature', properties: { part: 'empty' }, geometry: { type: 'LineString', coordinates: coords.slice(0, splitIndex + 1) } },
-				{ type: 'Feature', properties: { part: 'loaded', color }, geometry: { type: 'MultiLineString', coordinates: jumpM ? withoutJumps(path, jumpM).map(part => part.map(p => toLonLat(p))) : [coords.slice(splitIndex)] } },
-				{ type: 'Feature', properties: { part: 'start' }, geometry: { type: 'Point', coordinates: coords[0] } },
-				{ type: 'Feature', properties: { part: 'end', color }, geometry: { type: 'Point', coordinates: coords[coords.length - 1] } },
+				{ type: 'Feature', properties: { part: 'empty' }, geometry: { type: 'MultiLineString', coordinates: coordinates(lines(path.slice(0, splitIndex + 1), isShown)) } },
+				{ type: 'Feature', properties: { part: 'loaded', color }, geometry: { type: 'MultiLineString', coordinates: coordinates(lines(path.slice(splitIndex), isShown, jumpM)) } },
+				{ type: 'Feature', properties: { part: 'start' }, geometry: { type: 'Point', coordinates: toLonLat(shown[0]) } },
+				{ type: 'Feature', properties: { part: 'end', color }, geometry: { type: 'Point', coordinates: toLonLat(shown[shown.length - 1]) } },
 			];
 		}),
-	}), [routes, toLonLat]);
+	}), [routes, toLonLat, winterland]);
 
 	const bounds = useMemo(() => {
 		const coords = fitTo.map(p => toLonLat(p));
@@ -73,13 +82,15 @@ export function GameMap({ game, routes, fitTo, padding, children }: { game: Game
 	return (
 		<MapGL
 			ref={mapRef}
-			mapStyle={MAP_STYLE}
+			mapStyle={mapStyle}
 			attributionControl={false}
 			initialViewState={{ bounds, fitBoundsOptions: { padding: fitPadding, maxZoom: 12 } }}
 			style={{ position: 'absolute', inset: 0 }}
 		>
-			<BaseMapStyle tileRootUrl={`${window.location.origin}/tiles`} mode={mapMode} />
-			<GameMapStyle game={TILE_GAME[game]} tileRootUrl={`${window.location.origin}/tiles`} mode={mapMode} />
+			{winterland
+				? <Layer id="background" type="background" paint={{ 'background-color': modeColors[mapMode].land }} />
+				: <BaseMapStyle tileRootUrl={tiles} mode={mapMode} />}
+			<GameMapStyle game={TILE_GAME[game]} specialEvent={winterland ? 'christmas' : undefined} tileRootUrl={tiles} mode={mapMode} />
 			<Source id="routes" type="geojson" data={data}>
 				<Layer id="route-glow" type="line" filter={['==', ['get', 'part'], 'loaded']} layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': ['get', 'color'], 'line-width': 12, 'line-opacity': 0.2 }} />
 				<Layer id="route-empty" type="line" filter={['==', ['get', 'part'], 'empty']} layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': '#6aa8ff', 'line-width': 3.5, 'line-dasharray': [2, 1.6] }} />
