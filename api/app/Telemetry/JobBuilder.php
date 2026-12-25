@@ -38,6 +38,11 @@ class JobBuilder
 
     private const DRIVE_MIN_KM = 1;
 
+    // Metres of the game world, places of the atlas were visited 26 to 98 m from them (docs/route66-challenge.md).
+    private const STOP_MAX_M = 150;
+
+    private const STANDING_MS = 0.5;
+
     // WoT jobs have a real-time deadline, the SDK sends this instead.
     private const NO_DEADLINE = 4294967295;
 
@@ -53,8 +58,9 @@ class JobBuilder
     /**
      * @param  \Closure(int, int): list<Row>  $gameplayEvents  gameplay events with the wall in [from, to]
      * @param  list<array{0: float|int, 1: float|int, 2: string}>  $cities  x, z and id of the cities on the map
+     * @param  list<array{id: string, x: float|int, y: float|int}>  $places  places whose stops the drives keep, y is z of the game
      */
-    public function __construct(private readonly Trace $trace, private readonly \Closure $gameplayEvents, private readonly array $cities = []) {}
+    public function __construct(private readonly Trace $trace, private readonly \Closure $gameplayEvents, private readonly array $cities = [], private readonly array $places = []) {}
 
     /**
      * Jobs ended in the events and the jobs still open, without computing them; an open job is left out when nothing could have changed it
@@ -279,6 +285,7 @@ class JobBuilder
                     'src_city' => $this->nearestCity($first),
                     'dst_city' => $this->nearestCity($last),
                     'incidents' => array_map(fn ($e) => ['id' => $e['id'], 'attrs' => $e['attrs']], $incidents),
+                    ...$this->places === [] ? [] : ['stops' => $this->stops($points)],
                     'trace' => $summary,
                     'timeline' => array_map(fn ($entry) => $entry['type'] === 'start' ? [...$entry, 'type' => 'begin'] : $entry, $timeline),
                 ],
@@ -286,6 +293,47 @@ class JobBuilder
         }
 
         return ['drives' => $drives, 'next_from' => count($segments) > 1 ? $segmentEnd(count($segments) - 2) + 1 : null];
+    }
+
+    /**
+     * When the vehicle stood near one of the places, from the first to the last standing point of the trace.
+     *
+     * @param  list<Row>  $points
+     * @return list<array{place: string, from: int, to: int}>
+     */
+    private function stops(array $points): array
+    {
+        $stops = [];
+        $stop = null;
+        foreach ($points as $p) {
+            $wall = self::int($p['wall']);
+            $place = abs(self::num($p['speed'])) < self::STANDING_MS ? $this->placeAt($p) : null;
+            if ($stop !== null && $stop['place'] === $place) {
+                $stop['to'] = $wall;
+
+                continue;
+            }
+            if ($stop !== null) {
+                $stops[] = $stop;
+            }
+            $stop = $place === null ? null : ['place' => $place, 'from' => $wall, 'to' => $wall];
+        }
+
+        return $stop === null ? $stops : [...$stops, $stop];
+    }
+
+    /**
+     * @param  Row  $point
+     */
+    private function placeAt(array $point): ?string
+    {
+        foreach ($this->places as $place) {
+            if (hypot($place['x'] - self::num($point['x']), $place['y'] - self::num($point['z'])) <= self::STOP_MAX_M) {
+                return $place['id'];
+            }
+        }
+
+        return null;
     }
 
     /**

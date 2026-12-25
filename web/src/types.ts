@@ -122,6 +122,8 @@ export type Drive = {
 		src_city: string | null;
 		dst_city: string | null;
 		incidents: { id: string; attrs: Record<string, string | number> }[];
+		// When the vehicle stood near a place of Route 66, only in ATS and in drives computed since the challenge exists.
+		stops?: { place: string; from: number; to: number }[];
 		trace: TraceSummary;
 		timeline: TimelineEntry[];
 	};

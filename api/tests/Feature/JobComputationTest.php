@@ -323,6 +323,23 @@ class JobComputationTest extends TestCase
     }
 
     /**
+     * @param  list<array{int, int, string, bool}>  $fuelPlaces
+     */
+    private function atsNames(array $fuelPlaces = [[1000, 0, 'nevada', false]]): void
+    {
+        mkdir("{$this->namesDir}/ats");
+        foreach ([
+            'cars' => ['ford.f150_23'],
+            'city_places' => [[0, 0, 'reno']],
+            'fuel_places' => $fuelPlaces,
+            'fuel_prices' => [['id' => 'utah', 'name' => 'Utah', 'price' => 2.0, 'petrol_price' => 1.0], ['id' => 'nevada', 'name' => 'Nevada', 'price' => 3.0, 'petrol_price' => 1.5]],
+            'route66' => [['id' => 'chenoa', 'x' => 12000, 'y' => 0], ['id' => 'galena', 'x' => 15000, 'y' => 0]],
+        ] as $name => $content) {
+            file_put_contents("{$this->namesDir}/ats/{$name}.json", json_encode($content));
+        }
+    }
+
+    /**
      * @return array<string, array{string, string, list<array{int, int, string, bool}>, array{string, bool, float}|null, int}>
      */
     public static function atsRefuels(): array
@@ -345,15 +362,7 @@ class JobComputationTest extends TestCase
     #[DataProvider('atsRefuels')]
     public function test_car_in_ats_runs_on_petrol_and_does_not_refuel_in_a_garage(string $vehicle, string $config, array $places, ?array $refuel, int $fuelCost): void
     {
-        mkdir("{$this->namesDir}/ats");
-        foreach ([
-            'cars' => ['ford.f150_23'],
-            'city_places' => [[0, 0, 'reno']],
-            'fuel_places' => $places,
-            'fuel_prices' => [['id' => 'utah', 'name' => 'Utah', 'price' => 2.0, 'petrol_price' => 1.0], ['id' => 'nevada', 'name' => 'Nevada', 'price' => 3.0, 'petrol_price' => 1.5]],
-        ] as $name => $content) {
-            file_put_contents("{$this->namesDir}/ats/{$name}.json", json_encode($content));
-        }
+        $this->atsNames($places);
         $this->send(DataFile::Events, [
             ['wall' => self::T, 'game_time' => null, 'type' => 'truck', 'attrs' => ['id' => "vehicle.{$vehicle}", 'license.plate' => 'A1']],
             ['wall' => self::T + 10, 'game_time' => 1002, 'type' => $config, "{$config}_id" => '100', 'attrs' => $this->jobAttrs()],
@@ -440,11 +449,11 @@ class JobComputationTest extends TestCase
     }
 
     /**
-     * @return list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>}}>
+     * @return list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>, stops?: list<array{place: string, from: int, to: int}>}}>
      */
     private function drives(): array
     {
-        /** @var list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>}}> */
+        /** @var list<array{id: string, truck: string|null, truck_name: string|null, status: string, km: float, telemetry: array{src_city: string, dst_city: string, fuel_capacity: float|int|null, plate: string|null, incidents: list<mixed>, trace: array<string, mixed>, timeline: list<array<string, mixed>>, stops?: list<array{place: string, from: int, to: int}>}}> */
         return DB::table('drives')->orderBy('id')->get()->map(fn (object $d) => [
             ...(array) $d,
             'telemetry' => json_decode(is_string($d->telemetry) ? $d->telemetry : '', true),
@@ -483,6 +492,80 @@ class JobComputationTest extends TestCase
         $this->assertSame([['id' => 'player.fined', 'attrs' => ['fine.offence' => 'red_signal', 'fine.amount' => 360]]], $drives[1]['telemetry']['incidents']);
         $this->assertSame(['begin', 'incident', 'running'], array_column($drives[1]['telemetry']['timeline'], 'type'));
         $this->assertSame([], $this->telemetry()['incidents']);
+    }
+
+    /**
+     * @return array<string, array{list<array{float, float}>, list<array{place: string, from: int, to: int}>}> x and speed every 5 s from T + 40, the places are at 12000 and 15000
+     */
+    public static function stopsNearPlaces(): array
+    {
+        $stop = fn (string $place, int $from, int $to) => ['place' => $place, 'from' => self::T + $from, 'to' => self::T + $to];
+
+        return [
+            'standing for two points' => [[[11850, 0], [11850, 0], [15000, 20]], [$stop('chenoa', 40, 45)]],
+            'not quite still' => [[[12150, -0.1], [15000, 20]], [$stop('chenoa', 40, 40)]],
+            'driving past' => [[[12000, 20], [15000, 0.5]], []],
+            'too far' => [[[11849, 0], [12151, 0]], []],
+            'both places' => [[[12000, 0], [15000, 0]], [$stop('chenoa', 40, 40), $stop('galena', 45, 45)]],
+            'the same place again' => [[[12000, 0], [12500, 20], [12000, 0]], [$stop('chenoa', 40, 40), $stop('chenoa', 50, 50)]],
+        ];
+    }
+
+    /**
+     * @param  list<array{float, float}>  $points
+     * @param  list<array{place: string, from: int, to: int}>  $stops
+     */
+    #[DataProvider('stopsNearPlaces')]
+    public function test_drives_in_ats_keep_the_stops_near_places(array $points, array $stops): void
+    {
+        $this->atsNames();
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $this->send(DataFile::Events, $events, Game::Ats);
+        $this->send(DataFile::Trace, array_slice($trace, 0, -1), Game::Ats);
+        // Each point comes in its own batch, a stop goes on in the next one.
+        foreach ($points as $i => [$x, $speed]) {
+            $this->send(DataFile::Trace, [[...$this->point(40 + 5 * $i, $x, 240, $x / 1000 + 0.5, 1009 + $i), 'speed' => $speed]], Game::Ats);
+            $this->compute(Game::Ats);
+        }
+
+        $this->assertSame([[], $stops], array_map(fn ($d) => $d['telemetry']['stops'] ?? null, $this->drives()));
+    }
+
+    public function test_stop_undone_by_a_loaded_save_is_left_out(): void
+    {
+        $this->atsNames();
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $this->send(DataFile::Events, $events, Game::Ats);
+        $this->send(DataFile::Trace, [
+            ...array_slice($trace, 0, -1),
+            [...$this->point(40, 12000, 245, 12.5, 1009), 'speed' => 0.0],
+            // The save is from before the stop.
+            $this->point(100, 9000, 250, 9.5, 1006),
+            [...$this->point(105, 15000, 240, 15.5, 1012), 'speed' => 0.0],
+        ], Game::Ats);
+        $this->compute(Game::Ats);
+
+        $this->assertSame([[], [['place' => 'galena', 'from' => self::T + 105, 'to' => self::T + 105]]], array_map(fn ($d) => $d['telemetry']['stops'] ?? null, $this->drives()));
+    }
+
+    public function test_stop_during_a_job_does_not_belong_to_a_drive(): void
+    {
+        $this->atsNames();
+        $this->send(DataFile::Events, $this->takeJob(), Game::Ats);
+        $this->send(DataFile::Trace, [...array_slice($this->trace(), 0, -1), [...$this->point(20, 12000, 260, 12.5, 1005), 'speed' => 0.0]], Game::Ats);
+        $this->compute(Game::Ats);
+
+        $this->assertSame([[]], array_map(fn ($d) => $d['telemetry']['stops'] ?? null, $this->drives()));
+    }
+
+    public function test_drives_in_ets2_have_no_stops(): void
+    {
+        ['events' => $events, 'trace' => $trace] = $this->driveAfterJob();
+        $this->send(DataFile::Events, $events);
+        $this->send(DataFile::Trace, $trace);
+        $this->compute();
+
+        $this->assertArrayNotHasKey('stops', $this->drives()[0]['telemetry']);
     }
 
     public function test_drives_in_batches_are_the_same_as_at_once(): void

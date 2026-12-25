@@ -191,7 +191,9 @@ class JobComputation
             ->whereBetween('wall', [gmdate('Y-m-d H:i:s', $from), gmdate('Y-m-d H:i:s', $to)])->orderBy('seq')->pluck('data')->all()));
         /** @var list<array{0: float|int, 1: float|int, 2: string}> $cities */
         $cities = self::namesFile($game, 'city_places');
-        $result = (new JobBuilder($trace, $gameplay, $cities))->jobs($events, $persisted, $state);
+        /** @var list<array{id: string, x: float|int, y: float|int}> $places */
+        $places = $game === Game::Ats ? self::namesFile($game, 'route66') : [];
+        $result = (new JobBuilder($trace, $gameplay, $cities, $places))->jobs($events, $persisted, $state);
 
         foreach ($result['jobs'] as $job) {
             $j = ($job['compute'])();

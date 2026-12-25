@@ -1,0 +1,35 @@
+# Výzva „Route 66“ v ATS
+
+## Co se počítá
+
+Zastavení osobním autem mimo zakázky u 14 míst popořadě z Chicaga do Santa
+Moniky, od přijetí výzvy (s tolerancí jedné minuty kvůli hodinám hráčova
+počítače jako u ostatních výzev). Zastavení mimo pořadí se nepočítá.
+
+Zastavení poznává `JobBuilder::stops` ze stopy: auto stojí (do 0,5 m/s)
+nejvýš 150 m od místa, v souřadnicích herního světa. Plugin zapisuje bod každých
+5 s a v pauze hry žádný, proto je potřeba chvíli postát. Jízda má v
+`telemetry.stops` místo a čas prvního a posledního bodu stání. Jízdy spočítané
+před zavedením výzvy pole nemají. Jízdy pod 1 km aplikace nevede, ani zastavení
+v nich se tedy nezapočítá. Totéž platí pro zastavení, které hráč zahodí načtením
+staršího savu během jízdy. Pořadí a postup počítá web
+(`web/src/route66/progress.ts`).
+
+## Proč ne objevení v atlasu
+
+Hra ohlásí objevené místo jen jednou, bez načtení staršího savu by už objevená
+místa splnit nešlo ([atlas](tourist-atlas.md)).
+
+## Místa
+
+- `names/ats/route66.json` má místa v pořadí cesty, id, název a polohu
+  z `names/ats/atlas.json`. Že sedí, hlídá `ChallengeTest`. Pořadí se od čísel
+  ve hře liší: Seligman (11) je před Caverns (10) a Ludlow (13) před Barstow (12).
+- Vzdálenost 150 m vychází ze sedmi míst atlasu objevených 2026-12-22, auto
+  od nich bylo 26 až 98 m. U samotných míst Route 66 ji ve hře nikdo neověřil.
+
+## Obrázky
+
+Odznaky ve `web/src/route66/emblems/` jsou hotová SVG. Vznikly kreslicí sadou
+`illustration-vintage-emblem` z [MengTo/Skills](https://github.com/MengTo/Skills)
+(MIT, © 2026 Meng To), z ní je i tvar písma v nápisech.

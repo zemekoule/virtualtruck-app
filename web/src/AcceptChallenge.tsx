@@ -5,6 +5,7 @@ import { useAuth } from './auth';
 import { blockedBy, CAPITAL_OF, CHALLENGE_TITLES, EXCLUSIVE, PASSENGER_LEVELS } from './challenges';
 import { DEPOTS_CHALLENGE, depotProgress, MIN_MILES } from './depotChallenge';
 import { fmt, useGame } from './format';
+import { ROUTE_66 } from './route66/progress';
 
 // A level above 1 is the next level of an accepted challenge, it keeps counting from the first acceptance.
 export function AcceptChallenge({ id, level = 1 }: { id: string; level?: number }) {
@@ -44,6 +45,7 @@ export function AcceptChallenge({ id, level = 1 }: { id: string; level?: number 
 							<p>Z dosavadních zakázek se započítá {fmt(depots.done)} z {fmt(depots.total)} skladů. Od přijetí se počítají už jen dokončené zakázky z pluginu od {MIN_MILES} mil.</p>
 							<p>Save nahraný po přijetí už žádnou zakázku nepřidá. Jestli máš starší zakázky, které tu chybí, můžeš ho nahrát napřed v <Link to={`/${data.game}/nastaveni`}>Nastavení</Link>. Přijetí nejde vzít zpět.</p>
 						</>
+						: id === ROUTE_66 ? <p>Počítat se budou jen zastavení autem od teď, mimo zakázky. Přijetí nejde vzít zpět.</p>
 						: <p>Počítat se budou jen zakázky, které převezmeš od teď. Přijetí nejde vzít zpět.</p>}
 					{home && <p>Výzva bude počítat s hlavním městem {f.city(home)}. Pozdější změna domovské země ji neovlivní.</p>}
 					{exclusive && <p>Dokud výzvu nedokončíš, nepůjde přijmout výzvu „{CHALLENGE_TITLES[exclusive]}“.</p>}

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\Game;
 use App\Models\User;
+use App\Telemetry\JobComputation;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -41,14 +43,34 @@ class ChallengeTest extends TestCase
         $this->getJson('/api/games/ats')->assertJsonPath('challenges', []);
     }
 
-    public function test_accepts_the_depots_in_ats_only(): void
+    /** @return array<string, array{string}> */
+    public static function atsChallenges(): array
+    {
+        return ['depots' => ['sklady-kamion'], 'route 66' => ['route66-auto']];
+    }
+
+    #[DataProvider('atsChallenges')]
+    public function test_accepts_the_challenges_of_ats_there_only(string $challenge): void
     {
         $this->actingAs(User::factory()->create());
         $this->travelTo(CarbonImmutable::parse('2026-12-23 10:00:00', 'UTC'));
-        $this->putJson('/api/games/ats/challenges/sklady-kamion')->assertNoContent();
+        $this->putJson("/api/games/ats/challenges/{$challenge}")->assertNoContent();
+        $this->putJson("/api/games/eut2/challenges/{$challenge}")->assertNotFound();
 
-        $this->getJson('/api/games/ats')->assertJsonPath('challenges', ['sklady-kamion' => ['accepted_at' => '2026-12-23T10:00:00Z', 'level' => 1, 'home' => null]]);
+        $this->getJson('/api/games/ats')->assertJsonPath('challenges', [$challenge => ['accepted_at' => '2026-12-23T10:00:00Z', 'level' => 1, 'home' => null]]);
         $this->getJson('/api/games/eut2')->assertJsonPath('challenges', []);
+    }
+
+    public function test_places_of_route_66_are_where_the_atlas_has_them(): void
+    {
+        /** @var list<array{id: string, name: string, x: int, y: int}> $places */
+        $places = JobComputation::namesFile(Game::Ats, 'route66');
+        $atlas = collect(JobComputation::namesFile(Game::Ats, 'atlas'))->keyBy('id');
+
+        $this->assertCount(14, $places);
+        foreach ($places as ['id' => $id, 'name' => $name, 'x' => $x, 'y' => $y]) {
+            $this->assertEquals(['id' => $id, 'name' => $name, 'x' => $x, 'y' => $y], $atlas[$id]);
+        }
     }
 
     public function test_accepts_the_next_level_and_keeps_the_first_time(): void

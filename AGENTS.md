@@ -138,7 +138,8 @@ Zachovej dříve importované řádky. Porovnej seznam, detail a přehled zakáz
   Neměň výchozí Node. Nepoužívej `npx generator`, může stáhnout jiný balík.
   Ověř dlaždice a parkoviště mimo Git i změny `fuel_places`, `city_places`,
   `names/ats/atlas.json` ([atlas](docs/tourist-atlas.md)) a `names/ats/depots.json`
-  ([sklady](docs/depots-challenge.md)).
+  ([sklady](docs/depots-challenge.md)). Když se v atlasu změní místa Route 66,
+  uprav ručně i `names/ats/route66.json` ([Route 66](docs/route66-challenge.md)).
 - [GameMap](web/src/GameMap.tsx) promítá herní `x,z` podle hry. Parser je
   značí `x,y`. Měřítko světa se mění. Z mapových jednotek neodvozuj ujeté km.
   Na stránce [Živě](web/src/pages/Live.tsx) ověř poslední bod a parkoviště

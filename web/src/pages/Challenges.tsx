@@ -4,7 +4,8 @@ import { AcceptChallenge } from '../AcceptChallenge';
 import { capitalsProgress, PASSENGER_LEVELS, passengerProgress } from '../challenges';
 import { DEPOTS_CHALLENGE, depotProgress, MIN_MILES } from '../depotChallenge';
 import { fmt, useGame, wallTime } from '../format';
-import { BusIcon, TruckIcon } from '../icons';
+import { BusIcon, CarIcon, TruckIcon } from '../icons';
+import { ROUTE_66, route66Progress } from '../route66/progress';
 import type { GameId } from '../types';
 import { BusDistanceChallenges } from './BusDistanceChallenges';
 
@@ -13,6 +14,7 @@ type Group = { title: string; icon: ReactNode; challenges: { id: string; title: 
 const GROUPS: Record<GameId, Group[]> = {
 	ats: [
 		{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: DEPOTS_CHALLENGE, title: 'Všechny sklady', text: `Nalož nebo doruč náklad v každém skladu v Americe. Započítají se dosavadní zakázky, po přijetí jen dokončené od ${MIN_MILES} mil.` }] },
+		{ title: 'Osobní', icon: <CarIcon />, challenges: [{ id: ROUTE_66, title: 'Route 66', text: 'Projeď slavnou silnici z Chicaga do Santa Moniky a zastav autem u 14 zastávek popořadě.' }] },
 	],
 	eut2: [
 		{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: 'pas-kamion', title: 'Pas', text: 'Razítko za první naložení nebo doručení nákladu v každé zemi Evropy.' }] },
@@ -57,6 +59,15 @@ function DepotsStatus() {
 	</>;
 }
 
+function Route66Status() {
+	const { data } = useGame();
+	const { done, stops, next } = route66Progress(data);
+	return <>
+		<span className="bar"><span className={next ? '' : 'good'} style={{ width: `${done / stops.length * 100}%` }} /></span>
+		{next ? <span className="pill">{done} / {stops.length} zastávek</span> : <span className="done-stamp">Dokončeno</span>}
+	</>;
+}
+
 export function Challenges() {
 	const { data } = useGame();
 	return (
@@ -80,6 +91,7 @@ export function Challenges() {
 										{c.id === 'cestujici-autobus' && accepted ? <PassengerStatus />
 											: c.id === 'hlavni-mesta-autobus' && accepted ? <CapitalsStatus />
 											: c.id === DEPOTS_CHALLENGE && accepted ? <DepotsStatus />
+											: c.id === ROUTE_66 && accepted ? <Route66Status />
 											: accepted ? <span className="pill">Přijato {wallTime(Date.parse(accepted.accepted_at) / 1000)}</span> : <AcceptChallenge id={c.id} />}
 										<Link to={c.id}>{accepted ? 'Otevřít' : 'Podrobnosti'} ›</Link>
 									</footer>
