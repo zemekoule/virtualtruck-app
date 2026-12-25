@@ -69,8 +69,9 @@ v [CI](.github/workflows/ci.yml). Příkazy Compose spouštěj z kořene aplikac
   jako výpočty. `wall` ukládej v UTC, `game_time` jsou herní minuty.
   Význam `delivery.time` závisí na události, druhu zakázky a WoT.
 - `TankPrices::add` odhaduje tankování z nárůstu paliva, tachometru, času
-  a polohy vůči čerpadlu. Ověř rozdělení tankování mezi dávky, ceny v garáži,
-  chybějící definice a skok času po načtení savu.
+  a polohy vůči čerpadlu. Osobní auta v ATS počítá za benzín a bez garáží.
+  Ověř rozdělení tankování mezi dávky, ceny v garáži, chybějící definice
+  a skok času po načtení savu.
 - Průběžnou spokojenost cestujících plugin zatím neposílá.
   Ověř [SDK pluginu](https://github.com/zemekoule/virtualtruck-plugin/blob/main/SDK.md)
   a [pravidla spokojenosti](docs/bus-satisfaction.md). Chybějící údaje neodhaduj.

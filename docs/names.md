@@ -12,4 +12,6 @@ Co o jménech a cenách víme nad rámec `tools/extract_names.py`.
 ## Ceny paliva
 
 - Úpravu ceny pro jednotlivé stanice jsme v definicích nenašli, platí cena země nebo státu (`fuel_price`).
+- ATS má ke každému státu i cenu benzínu (`petrol_price`), o 22 až 34 % nižší. Všech 8 osobních aut má v definici motoru `type: petrol`, tankují tedy za ni. ETS2 `petrol_price` nemá, kamiony i autobusy jezdí za `fuel_price`.
+- Osobní auto (ATS) nejde natankovat ve vlastní garáži, sleva platí jen pro naftu (pozorování ze hry, prosinec 2026).
 - Ověřeno v ETS2 (Francie, Ajaccio): stanice 2,36 € = `fuel_price` 2,356, vlastní garáž 2,00 € = 2,356 × 0,85 (`fuel_discount_in_garage`).

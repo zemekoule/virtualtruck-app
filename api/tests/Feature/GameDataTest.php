@@ -60,7 +60,7 @@ class GameDataTest extends TestCase
             ->assertJsonPath('drives', [['id' => '50', 'truck' => 'volvo.9700_23', 'truck_name' => 'Volvo 9700', 'status' => 'finished', 'km' => 12.5, 'telemetry' => ['start' => 50]]])
             ->assertJsonPath('depots', [['city' => 'praha', 'company' => 'tradeaux']])
             ->assertJsonPath('cancellations', ['1'])
-            ->assertJsonPath('refuels', [['wall' => '2026-11-16T20:38:32Z', 'game_time' => 150, 'truck' => 'daf.2021', 'litres' => 361.5, 'country' => 'czech', 'garage' => true, 'price' => 1.76]]);
+            ->assertJsonPath('refuels', [['wall' => '2026-11-16T20:38:32Z', 'game_time' => 150, 'truck' => 'daf.2021', 'litres' => 361.5, 'country' => 'czech', 'garage' => true, 'price' => 1.76, 'kind' => 'truck']]);
     }
 
     public function test_drives_of_cars_are_returned_only_in_ats(): void
@@ -76,6 +76,22 @@ class GameDataTest extends TestCase
 
         $this->actingAs($user)->getJson('/api/games/ats')->assertOk()->assertJsonPath('drives.*.id', ['10']);
         $this->getJson('/api/games/eut2')->assertOk()->assertJsonPath('drives', []);
+    }
+
+    public function test_refuels_tell_cars_in_ats_and_buses_in_ets2_from_trucks(): void
+    {
+        $user = User::factory()->create();
+        foreach (['ats', 'eut2'] as $game) {
+            foreach (['ford.f150_23', 'volvo.9700_23', 'volvo.vnl2025', null] as $minute => $truck) {
+                DB::table('refuels')->insert(['user_id' => $user->id, 'game' => $game, 'wall' => "2026-11-16 20:0{$minute}:00", 'last_wall' => "2026-11-16 20:0{$minute}:00", 'truck' => $truck, 'litres' => 10, 'country' => 'utah', 'garage' => false, 'price' => 1]);
+            }
+        }
+        self::job($user, '1', 1, ['kind' => 'bus', 'truck' => 'volvo.9700_23']);
+        self::job(User::factory()->create(), '2', 1, ['kind' => 'bus', 'truck' => 'volvo.vnl2025']);
+
+        // The latest first.
+        $this->actingAs($user)->getJson('/api/games/ats')->assertOk()->assertJsonPath('refuels.*.kind', ['truck', 'truck', 'truck', 'car']);
+        $this->getJson('/api/games/eut2')->assertOk()->assertJsonPath('refuels.*.kind', ['truck', 'truck', 'bus', 'truck']);
     }
 
     /**

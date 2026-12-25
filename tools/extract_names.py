@@ -97,7 +97,7 @@ def main():
             # The SDK sends a car as a truck, only its directory tells them apart.
             cars.update(re.findall(r'"/def/vehicle/car/(\w+\.\w+)/', text))
             for code, block in re.findall(r'country_data\s*:\s*country\.data\.(\w+)\s*\{([^}]*)\}', text):
-                fields = dict(re.findall(r'^\s*(name|name_localized|fuel_price):\s*"?([^"\s#]*(?: [^"#\n]+)?)"?', block, re.M))
+                fields = dict(re.findall(r'^\s*(name|name_localized|fuel_price|petrol_price):\s*"?([^"\s#]*(?: [^"#\n]+)?)"?', block, re.M))
                 if 'fuel_price' in fields:
                     countries[code] = fields
             if is_czech(text):
@@ -118,7 +118,12 @@ def main():
         names_path(game, 'cars').write_text(json.dumps(sorted(cars - {'template.truck'})))
         print(f"{names_path(game, 'cars')} ({len(cars) - 1} cars)")
     names_path(game, 'cargo_defs').write_text(json.dumps(sorted(cargo_defs)))
-    fuel_prices = sorted(({'id': code, 'name': czech.get(f.get('name_localized', '').strip('@'), f.get('name', code)), 'price': float(f['fuel_price'])} for code, f in countries.items()), key=lambda c: c['name'])
+    fuel_prices = sorted(({
+        'id': code,
+        'name': czech.get(f.get('name_localized', '').strip('@'), f.get('name', code)),
+        'price': float(f['fuel_price']),
+        **({'petrol_price': float(f['petrol_price'])} if 'petrol_price' in f else {}),
+    } for code, f in countries.items()), key=lambda c: c['name'])
     names_path(game, 'fuel_prices').write_text(json.dumps(fuel_prices, ensure_ascii=False, indent=1))
     print(f"{names_path(game, 'fuel_prices')} ({len(fuel_prices)} countries with a fuel price)")
     print(f"{names_path(game, 'cargo_defs')} ({len(cargo_defs)} cargo types companies ship)")

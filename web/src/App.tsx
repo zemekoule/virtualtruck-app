@@ -99,11 +99,17 @@ export function App() {
 					<Route index element={<Overview />} />
 					<Route path="zakazky" element={<Jobs kind="truck" />} />
 					<Route path="zakazky/:id" element={<JobDetail />} />
+					<Route path="zakazky/tankovani" element={<Refuels kind="truck" />} />
+					<Route path="zakazky/ceny-paliva" element={<Fuel kind="truck" />} />
 					<Route path="osobni" element={<Jobs kind="car" />} />
 					<Route path="osobni/road-trip" element={<RoadTrip />} />
 					<Route path="osobni/road-trip/mapa" element={<RoadTripMap />} />
+					<Route path="osobni/tankovani" element={<Refuels kind="car" />} />
+					<Route path="osobni/ceny-paliva" element={<Fuel kind="car" />} />
 					<Route path="osobni/:id" element={<JobDetail />} />
 					<Route path="autobusy" element={<Jobs kind="bus" />} />
+					<Route path="autobusy/tankovani" element={<Refuels kind="bus" />} />
+					<Route path="autobusy/ceny-paliva" element={<Fuel kind="bus" />} />
 					<Route path="autobusy/:id" element={<JobDetail />} />
 					<Route path="autobusy/jizda/:id" element={<DriveDetail />} />
 					<Route path="vyzvy" element={<Challenges />} />
@@ -116,8 +122,8 @@ export function App() {
 					<Route path="vyzvy/sklady-kamion" element={<Depots />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
-					<Route path="palivo" element={<Fuel />} />
-					<Route path="tankovani" element={<Refuels />} />
+					<Route path="palivo" element={<Navigate to="../zakazky/ceny-paliva" replace />} />
+					<Route path="tankovani" element={<Navigate to="../zakazky/tankovani" replace />} />
 					<Route path="statistiky" element={<Stats />} />
 					<Route path="statistiky/osobni" element={<Stats tab="osobni" />} />
 					<Route path="statistiky/autobusy" element={<Stats tab="autobusy" />} />

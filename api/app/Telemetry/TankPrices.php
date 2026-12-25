@@ -19,7 +19,7 @@ class TankPrices
     // Fuel added farther from a pump or garage (e.g. 10 l at once in the middle of nowhere, ATS) is not a purchase at the pump price.
     private const REFUEL_PLACE_MAX_M = 500;
 
-    // fuel_discount_in_garage in both games; refuelling is only possible in an own garage.
+    // fuel_discount_in_garage in both games; refuelling is only possible in an own garage and not by car (ATS).
     private const GARAGE_FUEL_DISCOUNT = 0.15;
 
     /** @var array<int, array{wall: int, last_wall: int, game_time: int|null, vehicle: string, litres: float|int, country: string, garage: bool, price: float}> refuels by wall */
@@ -28,13 +28,20 @@ class TankPrices
     /** @var array<int, array{litres: float|int, last_wall: int}> refuels found in an earlier run that went on, by wall */
     public array $continued = [];
 
+    /** @var list<array{0: float|int, 1: float|int, 2: string, 3: bool}> */
+    private readonly array $pumps;
+
     /**
      * @param  State  $state
-     * @param  list<array{wall: int, key: string}>  $vehicles  vehicle changes in the order of the events
+     * @param  list<array{wall: int, key: string, car: bool}>  $vehicles  vehicle changes in the order of the events
      * @param  list<array{0: float|int, 1: float|int, 2: string, 3: bool}>  $places  pumps and garages: x, z, country, garage
-     * @param  array<string, float|int>  $prices  fuel price per litre by country
+     * @param  array<string, float|int>  $prices  diesel price per litre by country
+     * @param  array<string, float|int>  $petrolPrices  petrol price per litre by country, cars run on petrol
      */
-    public function __construct(public array $state, private readonly array $vehicles, private readonly array $places, private readonly array $prices) {}
+    public function __construct(public array $state, private readonly array $vehicles, private readonly array $places, private readonly array $prices, private readonly array $petrolPrices)
+    {
+        $this->pumps = array_values(array_filter($places, fn (array $place) => ! $place[3]));
+    }
 
     public static function vehicleKey(mixed $id, mixed $plate): string
     {
@@ -48,23 +55,26 @@ class TankPrices
     public function add(array $p): float|int|null
     {
         $vehicle = 'null';
+        $car = false;
         foreach ($this->vehicles as $v) {
             if ($v['wall'] > $p['wall']) {
                 break;
             }
             $vehicle = $v['key'];
+            $car = $v['car'];
         }
+        $places = $car ? $this->pumps : $this->places;
         // A new vehicle comes with a full tank: its fuel is priced as if bought where the vehicle first drives.
-        $this->state['tanks'][$vehicle] ??= ['litres' => $p['fuel'], 'price' => $this->places !== [] ? $this->price($this->nearestPlace($p)[2], false) : null];
+        $this->state['tanks'][$vehicle] ??= ['litres' => $p['fuel'], 'price' => $places !== [] ? $this->price(self::nearestPlace($places, $p)[2], false, $car) : null];
         $tank = $this->state['tanks'][$vehicle];
         $added = $p['fuel'] - $tank['litres'];
         $prev = $this->state['prev'];
         $standing = $prev !== null && 0 <= $p['odometer'] - $prev['odometer'] && $p['odometer'] - $prev['odometer'] <= self::REFUEL_MAX_KM
             && ($p['game_time'] ?? 0) >= ($prev['game_time'] ?? 0);
-        if ($added >= self::REFUEL_MIN_L && $standing && $this->places !== []) {
-            [$x, $z, $country, $garage] = $this->nearestPlace($p);
+        if ($added >= self::REFUEL_MIN_L && $standing && $places !== []) {
+            [$x, $z, $country, $garage] = self::nearestPlace($places, $p);
             if (($x - $p['x']) ** 2 + ($z - $p['z']) ** 2 <= self::REFUEL_PLACE_MAX_M ** 2) {
-                $price = $this->price($country, $garage);
+                $price = $this->price($country, $garage, $car);
                 $old = $tank['price'] ?? $price;
                 $litres = max(0, $tank['litres']);
                 $tank['price'] = ($litres * $old + $added * $price) / ($litres + $added);
@@ -94,24 +104,26 @@ class TankPrices
         return $tank['price'];
     }
 
-    private function price(string $country, bool $garage): float|int
+    private function price(string $country, bool $garage, bool $car): float|int
     {
-        if (! isset($this->prices[$country])) {
-            throw new \RuntimeException("No fuel price for {$country}, regenerate fuel_prices.json.");
+        $prices = $car ? $this->petrolPrices : $this->prices;
+        if (! isset($prices[$country])) {
+            throw new \RuntimeException('No '.($car ? 'petrol' : 'fuel')." price for {$country}, regenerate fuel_prices.json.");
         }
 
-        return $this->prices[$country] * ($garage ? 1 - self::GARAGE_FUEL_DISCOUNT : 1);
+        return $prices[$country] * ($garage ? 1 - self::GARAGE_FUEL_DISCOUNT : 1);
     }
 
     /**
+     * @param  non-empty-list<array{0: float|int, 1: float|int, 2: string, 3: bool}>  $places
      * @param  array{x: float|int, z: float|int}  $p
      * @return array{0: float|int, 1: float|int, 2: string, 3: bool}
      */
-    private function nearestPlace(array $p): array
+    private static function nearestPlace(array $places, array $p): array
     {
-        $nearest = $this->places[0];
+        $nearest = $places[0];
         $best = INF;
-        foreach ($this->places as $place) {
+        foreach ($places as $place) {
             $distance = ($place[0] - $p['x']) ** 2 + ($place[1] - $p['z']) ** 2;
             if ($distance < $best) {
                 [$nearest, $best] = [$place, $distance];

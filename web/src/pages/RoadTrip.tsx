@@ -1,9 +1,9 @@
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { fmt, plural, useGame } from '../format';
 import { driveRunning, fines } from '../jobText';
-import { PersonalNav } from '../PersonalNav';
 import { PlaceLegend, PlaceList } from '../places';
 import { dayText, placesOf, roadTripDays, selectedDays } from '../roadTrip';
+import { VehicleNav } from '../VehicleNav';
 
 export function RoadTrip() {
 	const { data, f } = useGame();
@@ -16,7 +16,7 @@ export function RoadTrip() {
 
 	return (
 		<main className="page">
-			<PersonalNav />
+			<VehicleNav kind="car" />
 			<h1>Road trip</h1>
 			<p className="muted lead">Jízdy autem mimo zakázky po dnech. Kliknutím na den otevřeš jeho mapu, zaškrtnutím ukážeš na mapě víc dnů najednou.</p>
 			<div className="toolbar road-trip-toolbar">

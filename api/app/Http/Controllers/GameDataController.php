@@ -24,13 +24,15 @@ class GameDataController extends Controller
         $user = $this->user($request);
         $rows = fn (string $table) => DB::table($table)->where('user_id', $user->id)->where('game', $game->value);
 
-        // The web shows only the drives of buses in ETS2 and cars in ATS; SDK does not tell them from a truck, a vehicle that drove a bus job is a bus.
-        $drives = $rows('drives')->whereIn('truck', $game === Game::Ats
-            ? JobComputation::namesFile($game, 'cars')
-            : $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->select('truck'))->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
-                ...(array) $d,
-                'telemetry' => self::decoded($d->telemetry),
-            ])->all();
+        // SDK does not tell a car or a bus from a truck, a vehicle that drove a bus job is a bus.
+        [$kind, $vehicles] = $game === Game::Ats
+            ? ['car', JobComputation::namesFile($game, 'cars')]
+            : ['bus', $rows('game_jobs')->where('kind', 'bus')->whereNotNull('truck')->distinct()->pluck('truck')->all()];
+        // The web shows only the drives of buses in ETS2 and cars in ATS.
+        $drives = $rows('drives')->whereIn('truck', $vehicles)->orderByDesc('id')->get(['id', 'truck', 'truck_name', 'status', 'km', 'telemetry'])->map(fn (object $d) => [
+            ...(array) $d,
+            'telemetry' => self::decoded($d->telemetry),
+        ])->all();
         if ($game === Game::Ats) {
             $drives = self::withPlaces($drives, $rows);
         }
@@ -65,6 +67,7 @@ class GameDataController extends Controller
                 ...(array) $r,
                 'wall' => CarbonImmutable::parse(is_string($r->wall) ? $r->wall : '', 'UTC')->toIso8601ZuluString(),
                 'garage' => (bool) $r->garage,
+                'kind' => in_array($r->truck, $vehicles, true) ? $kind : 'truck',
             ]),
         ]);
     }
