@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Layer, Source, useMap } from 'react-map-gl/maplibre';
 import { latestTracePoint } from '../api';
 import { fmt, minutes, plural, useGame, wallClock } from '../format';
-import { GameMap } from '../GameMap';
+import { GameMap, mapPadding } from '../GameMap';
 import type { GameId, TracePoint } from '../types';
 
 // The plugin writes a trace point every 5 s.
@@ -25,7 +25,7 @@ function Refit({ request, points, toLonLat }: { request: number; points: Point[]
 		if (!request || !map) return;
 		const coords = points.map(toLonLat);
 		const lons = coords.map(c => c[0]), lats = coords.map(c => c[1]);
-		map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: PADDING, maxZoom: 12 });
+		map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: mapPadding(PADDING), maxZoom: 12 });
 	}, [request]); // New positions alone must not move the map away from where the user panned.
 	return null;
 }

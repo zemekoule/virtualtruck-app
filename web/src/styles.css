@@ -202,9 +202,9 @@ a.day-name, span.day-name { display: inline-block; }
 @media (max-width: 900px) {
 	.app:has(.map-page) { height: auto; }
 	.map-page { flex: none; height: auto; overflow: visible; }
-	.map-page > .maplibregl-map { position: relative !important; height: 60vh; }
+	.map-page > .maplibregl-map { position: relative !important; height: 60vh !important; }
 	.panel, .timeline-card { position: static; width: auto; max-width: none; margin: 16px; }
-	.map-switch { display: none; }
+	.map-switch { left: 16px; }
 	.page, .topbar { padding-left: 16px; padding-right: 16px; }
 }
 
