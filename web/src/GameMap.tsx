@@ -46,8 +46,13 @@ function lines(path: [number, number][], shown: (p: [number, number]) => boolean
 	return parts.filter(p => p.length > 1);
 }
 
+type Padding = { top: number; right: number; bottom: number; left: number };
+
+// The panel floats over the map only in a wide window (styles.css).
+export const mapPadding = (wide: Padding) => window.matchMedia('(max-width: 900px)').matches ? { top: 80, right: 40, bottom: 40, left: 40 } : wide;
+
 // Game x/z coordinates of the trace over the game map tiles made by tools/trucksim-maps; Winterland has its own small map.
-export function GameMap({ game, winterland = false, routes, fitTo, padding, children }: { game: GameId; winterland?: boolean; routes: Route[]; fitTo: [number, number][]; padding?: { top: number; right: number; bottom: number; left: number }; children?: ReactNode }) {
+export function GameMap({ game, winterland = false, routes, fitTo, padding, children }: { game: GameId; winterland?: boolean; routes: Route[]; fitTo: [number, number][]; padding: Padding; children?: ReactNode }) {
 	const mapRef = useRef<MapRef>(null);
 	const { mapMode } = useTheme();
 	const toLonLat = game === 'ats' ? fromAtsCoordsToWgs84 : fromEts2CoordsToWgs84;
@@ -77,14 +82,13 @@ export function GameMap({ game, winterland = false, routes, fitTo, padding, chil
 			[[Infinity, Infinity], [-Infinity, -Infinity]],
 		);
 	}, [fitTo, toLonLat]);
-	const fitPadding = padding ?? 60;
 
 	return (
 		<MapGL
 			ref={mapRef}
 			mapStyle={mapStyle}
 			attributionControl={false}
-			initialViewState={{ bounds, fitBoundsOptions: { padding: fitPadding, maxZoom: 12 } }}
+			initialViewState={{ bounds, fitBoundsOptions: { padding: mapPadding(padding), maxZoom: 12 } }}
 			style={{ position: 'absolute', inset: 0 }}
 		>
 			{winterland

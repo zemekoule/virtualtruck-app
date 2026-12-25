@@ -1,6 +1,6 @@
 import { fromAtsCoordsToWgs84 } from '@truckermudgeon/map/projections';
 import type { FeatureCollection } from 'geojson';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Layer, Marker, Source } from 'react-map-gl/maplibre';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { fmt, plural, useGame, wallClock } from '../format';
@@ -12,9 +12,6 @@ import { dayText, jumpM, placesOf, roadTripDays, selectedDays } from '../roadTri
 import { useTheme } from '../themes';
 
 const COLORS = ['#f2a93b', '#4f8fe8', '#3fae6b', '#e0604f', '#9d7bea', '#2fa8b5', '#d667a5', '#a9893f'];
-
-// The panel floats over the map only in a wide window (styles.css).
-const mapPadding = () => window.matchMedia('(max-width: 900px)').matches ? { top: 40, right: 40, bottom: 40, left: 40 } : { top: 60, right: 160, bottom: 60, left: 480 };
 
 const time = (wall: number) => wallClock(wall).replace(/:\d+$/, '');
 
@@ -35,7 +32,6 @@ export function RoadTripMap() {
 		features: places.map(p => ({ type: 'Feature', properties: { name: p.name }, geometry: { type: 'Point', coordinates: p.lonLat } })),
 	}), [places]);
 	const { mapMode } = useTheme();
-	const [padding] = useState(mapPadding);
 	const halo = mapMode === 'dark' ? '#0d1014' : '#ffffff';
 	const fitTo = useMemo(() => routes.flatMap(r => r.path), [routes]);
 	if (data.game !== 'ats') return <Navigate to={`/${data.game}/zakazky`} replace />;
@@ -46,7 +42,7 @@ export function RoadTripMap() {
 	const fined = drives.reduce((s, d) => s + fines(d), 0);
 	return (
 		<div className={`map-page${routes.length ? '' : ' no-map'}`}>
-			{routes.length > 0 && <GameMap key={ids} game={data.game} routes={routes} fitTo={fitTo} padding={padding}>
+			{routes.length > 0 && <GameMap key={ids} game={data.game} routes={routes} fitTo={fitTo} padding={{ top: 60, right: 160, bottom: 60, left: 480 }}>
 				<Source id="places" type="geojson" data={names}>
 					<Layer id="places-name" type="symbol" layout={{ 'text-field': ['get', 'name'], 'text-font': ['Klokantech Noto Sans Bold'], 'text-size': 13, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.5, 'text-justify': 'auto' }} paint={{ 'text-color': mapMode === 'dark' ? '#ffffff' : '#292524', 'text-halo-color': halo, 'text-halo-width': 2 }} />
 					{/* Invisible icons of the markers' size, MapLibre does not keep names off HTML markers. */}
