@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 import { fmt, percent, wallTime, useGame } from '../format';
 import { SearchIcon } from '../icons';
 import { busJobRideType, busStops, driveRunning, fines, isExternal, market, passengers, stars, UNFINISHED } from '../jobText';
-import { PersonalNav } from '../PersonalNav';
 import { Stat } from '../Stat';
 import type { BusRideType, Drive, GameData, JobKind, RecordedJob } from '../types';
+import { hasVehicles, VehicleNav } from '../VehicleNav';
 
 type Row = { job: RecordedJob; drive?: never } | { drive: Drive; job?: never };
 
@@ -64,7 +64,7 @@ export function Jobs({ kind }: { kind: JobKind }) {
 
 	return (
 		<main className="page">
-			{kind === 'car' && data.game === 'ats' && <PersonalNav />}
+			{hasVehicles(data.game, kind) && <VehicleNav kind={kind} />}
 			<h1>{title}</h1>
 			<p className="muted lead">{lead} Kliknutím na trasu otevřeš mapu.</p>
 			<div className="stats">

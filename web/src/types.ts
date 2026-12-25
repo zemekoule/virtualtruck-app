@@ -150,7 +150,7 @@ export type GameData = {
 };
 
 // Found by the API in the trace; price per litre in the game's currency, with the own garage discount.
-export type Refuel = { wall: string; game_time: number | null; truck: string | null; litres: number; country: string; garage: boolean; price: number };
+export type Refuel = { wall: string; game_time: number | null; truck: string | null; litres: number; country: string; garage: boolean; price: number; kind: JobKind };
 
 // One line of data/<game>/trace.jsonl written by the plugin (only the fields the page reads).
 export type TracePoint = {

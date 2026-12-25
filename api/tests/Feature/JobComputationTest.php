@@ -43,8 +43,10 @@ class JobComputationTest extends TestCase
 
     protected function tearDown(): void
     {
-        array_map('unlink', glob("{$this->namesDir}/eut2/*") ?: []);
-        rmdir("{$this->namesDir}/eut2");
+        foreach (glob("{$this->namesDir}/*") ?: [] as $dir) {
+            array_map('unlink', glob("{$dir}/*") ?: []);
+            rmdir($dir);
+        }
         rmdir($this->namesDir);
 
         parent::tearDown();
@@ -53,15 +55,15 @@ class JobComputationTest extends TestCase
     /**
      * @param  list<array<string, mixed>>  $lines
      */
-    private function send(DataFile $file, array $lines): void
+    private function send(DataFile $file, array $lines, Game $game = Game::Eut2): void
     {
         $data = app(RawData::class);
-        $data->store($this->user, Game::Eut2, $file, $data->lastSeq($this->user, Game::Eut2, $file) + 1, $lines);
+        $data->store($this->user, $game, $file, $data->lastSeq($this->user, $game, $file) + 1, $lines);
     }
 
-    private function compute(): void
+    private function compute(Game $game = Game::Eut2): void
     {
-        app(JobComputation::class)->run($this->user, Game::Eut2);
+        app(JobComputation::class)->run($this->user, $game);
     }
 
     /**
@@ -318,6 +320,54 @@ class JobComputationTest extends TestCase
         $refuels = DB::table('refuels')->get();
         $this->assertCount(1, $refuels);
         $this->assertSame([110.0], $refuels->pluck('litres')->all());
+    }
+
+    /**
+     * @return array<string, array{string, string, list<array{int, int, string, bool}>, array{string, bool, float}|null, int}>
+     */
+    public static function atsRefuels(): array
+    {
+        $garage = [1000, 0, 'utah', true];
+        $pump = [1300, 0, 'nevada', false];
+
+        return [
+            'truck in a garage' => ['volvo.vnl2025', 'job', [$garage, $pump], ['utah', true, 1.7], 51],
+            'truck at a pump' => ['volvo.vnl2025', 'job', [$pump], ['nevada', false, 3.0], 90],
+            'car at a pump near a garage' => ['ford.f150_23', 'car_job', [$garage, $pump], ['nevada', false, 1.5], 45],
+            'car in a garage far from a pump' => ['ford.f150_23', 'car_job', [$garage, [9000, 0, 'nevada', false]], null, 45],
+        ];
+    }
+
+    /**
+     * @param  list<array{int, int, string, bool}>  $places
+     * @param  array{string, bool, float}|null  $refuel
+     */
+    #[DataProvider('atsRefuels')]
+    public function test_car_in_ats_runs_on_petrol_and_does_not_refuel_in_a_garage(string $vehicle, string $config, array $places, ?array $refuel, int $fuelCost): void
+    {
+        mkdir("{$this->namesDir}/ats");
+        foreach ([
+            'cars' => ['ford.f150_23'],
+            'city_places' => [[0, 0, 'reno']],
+            'fuel_places' => $places,
+            'fuel_prices' => [['id' => 'utah', 'name' => 'Utah', 'price' => 2.0, 'petrol_price' => 1.0], ['id' => 'nevada', 'name' => 'Nevada', 'price' => 3.0, 'petrol_price' => 1.5]],
+        ] as $name => $content) {
+            file_put_contents("{$this->namesDir}/ats/{$name}.json", json_encode($content));
+        }
+        $this->send(DataFile::Events, [
+            ['wall' => self::T, 'game_time' => null, 'type' => 'truck', 'attrs' => ['id' => "vehicle.{$vehicle}", 'license.plate' => 'A1']],
+            ['wall' => self::T + 10, 'game_time' => 1002, 'type' => $config, "{$config}_id" => '100', 'attrs' => $this->jobAttrs()],
+            ['wall' => self::T + 20, 'game_time' => 1100, 'type' => 'gameplay', 'id' => "{$config}.delivered", "{$config}_id" => '100', $config => $this->jobAttrs(), 'attrs' => ['revenue' => 5000]],
+        ], Game::Ats);
+        // All the fuel is bought at the same place, the tank starts empty.
+        $this->send(DataFile::Trace, [$this->point(5, 990, 0, 1, 1001), ...array_slice($this->trace(), 2)], Game::Ats);
+        $this->compute(Game::Ats);
+
+        $this->assertEquals(
+            $refuel === null ? [] : [['country' => $refuel[0], 'garage' => (int) $refuel[1], 'price' => $refuel[2]]],
+            DB::table('refuels')->get(['country', 'garage', 'price'])->map(fn (object $r) => (array) $r)->all(),
+        );
+        $this->assertSame(['fuel_used' => 30.0, 'fuel_cost' => $fuelCost], array_intersect_key($this->telemetry()['trace'], array_flip(['fuel_used', 'fuel_cost'])));
     }
 
     public function test_fuel_before_the_first_refuel_costs_the_price_where_the_vehicle_first_drives(): void

@@ -109,14 +109,15 @@ class JobComputation
     {
         /** @var list<array{0: float|int, 1: float|int, 2: string, 3: bool}> $places */
         $places = self::namesFile($game, 'fuel_places');
-        $prices = $this->fuelPrices($game);
+        /** @var list<array{id: string, price: float|int, petrol_price?: float|int}> $prices */
+        $prices = self::namesFile($game, 'fuel_prices');
         $points = DB::table('trace_points')->where('user_id', $user->id)->where('game', $game->value)->whereBetween('seq', [$fromSeq + 1, $toSeq]);
         $firstWall = (clone $points)->orderBy('seq')->value('wall');
         if (! is_string($firstWall)) {
             return $state;
         }
         $vehicles = $this->vehicles($user, $game, $firstWall);
-        $tanks = new TankPrices($state, $vehicles, $places, $prices);
+        $tanks = new TankPrices($state, $vehicles, $places, array_column($prices, 'price', 'id'), array_column($prices, 'petrol_price', 'id'));
 
         $points->orderBy('seq')->chunk(1000, function ($rows) use ($tanks) {
             $priced = [];
@@ -146,18 +147,20 @@ class JobComputation
     /**
      * Vehicle changes from the last one before the wall on, in the order of the events.
      *
-     * @return list<array{wall: int, key: string}>
+     * @return list<array{wall: int, key: string, car: bool}>
      */
     private function vehicles(User $user, Game $game, string $wall): array
     {
         $trucks = DB::table('game_events')->where('user_id', $user->id)->where('game', $game->value)->where('type', 'truck');
         $fromSeq = (clone $trucks)->where('wall', '<=', $wall)->orderByDesc('wall')->orderByDesc('seq')->value('seq') ?? 0;
+        $cars = $game === Game::Ats ? self::namesFile($game, 'cars') : [];
         $vehicles = [];
         foreach ($trucks->where('seq', '>=', $fromSeq)->orderBy('seq')->pluck('data') as $data) {
             $event = self::decode($data);
             $attrs = $event['attrs'] ?? null;
             if (is_array($attrs)) {
-                $vehicles[] = ['wall' => self::int($event['wall']), 'key' => TankPrices::vehicleKey($attrs['id'] ?? null, $attrs['license.plate'] ?? null)];
+                $key = TankPrices::vehicleKey($attrs['id'] ?? null, $attrs['license.plate'] ?? null);
+                $vehicles[] = ['wall' => self::int($event['wall']), 'key' => $key, 'car' => in_array($this->truck($key), $cars, true)];
             }
         }
 
@@ -235,21 +238,6 @@ class JobComputation
         $id = is_array($vehicle) && is_string($vehicle[0] ?? null) ? $vehicle[0] : null;
 
         return $id !== null && str_starts_with($id, 'vehicle.') ? substr($id, strlen('vehicle.')) : $id;
-    }
-
-    /**
-     * @return array<string, float|int>
-     */
-    private function fuelPrices(Game $game): array
-    {
-        $prices = [];
-        /** @var list<array{id: string, price: float|int}> $countries */
-        $countries = self::namesFile($game, 'fuel_prices');
-        foreach ($countries as $country) {
-            $prices[$country['id']] = $country['price'];
-        }
-
-        return $prices;
     }
 
     /**

@@ -11,8 +11,6 @@ const SECTIONS: { path: string; label: string; games?: GameId[] }[] = [
 	{ path: 'vyzvy', label: 'Výzvy' },
 	{ path: 'mesta', label: 'Města' },
 	{ path: 'naklady', label: 'Náklady' },
-	{ path: 'palivo', label: 'Palivo' },
-	{ path: 'tankovani', label: 'Tankování' },
 	{ path: 'statistiky', label: 'Statistiky' },
 	{ path: 'zive', label: 'Živě' },
 ];
