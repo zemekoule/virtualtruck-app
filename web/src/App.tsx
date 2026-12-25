@@ -18,6 +18,7 @@ import { Jobs } from './pages/Jobs';
 import { Live } from './pages/Live';
 import { Fuel } from './pages/Fuel';
 import { Refuels } from './pages/Refuels';
+import { Route66 } from './pages/Route66';
 import { RoadTrip } from './pages/RoadTrip';
 import { RoadTripMap } from './pages/RoadTripMap';
 import { Settings } from './pages/Settings';
@@ -120,6 +121,7 @@ export function App() {
 					<Route path="vyzvy/cestujici-autobus" element={<Passengers />} />
 					<Route path="vyzvy/hlavni-mesta-autobus" element={<Capitals />} />
 					<Route path="vyzvy/sklady-kamion" element={<Depots />} />
+					<Route path="vyzvy/route66-auto" element={<Route66 />} />
 					<Route path="mesta" element={<Cities />} />
 					<Route path="naklady" element={<Cargo />} />
 					<Route path="palivo" element={<Navigate to="../zakazky/ceny-paliva" replace />} />

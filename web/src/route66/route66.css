@@ -1,0 +1,63 @@
+.r66-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 20px; }
+.r66-head > div:first-child { flex: 1 1 420px; max-width: 72ch; }
+.r66-title { display: flex; align-items: center; gap: 14px; }
+.r66-title .shield { width: 50px; height: 54px; flex: none; }
+.r66-head div.lead { margin-top: 14px; }
+.r66-head .challenge-progress { flex: 0 1 400px; margin: 0; }
+.r66-head .challenge-progress p { display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+.r66-head .challenge-progress b { font: 700 24px 'Inter Tight', Inter, sans-serif; }
+.r66-head .challenge-progress .bar { display: block; height: 8px; cursor: default; }
+
+.shield path { fill: var(--surface); stroke: var(--muted); stroke-width: 2.2; }
+.shield text { fill: var(--muted); font: 700 15px Rajdhani, sans-serif; text-anchor: middle; }
+.shield.done path { fill: var(--accent); stroke: var(--accent); }
+.shield.done text { fill: var(--bg); }
+.shield.next path { stroke: var(--accent); stroke-width: 3; }
+.shield.next text { fill: var(--accent); }
+
+.r66-map { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+[data-theme="journal"] .r66-map { border-radius: 6px; }
+.r66-map > svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.r66-map .state { fill: var(--surface-2); stroke: var(--line-strong); vector-effect: non-scaling-stroke; }
+.r66-map .state.on { fill: color-mix(in srgb, var(--accent) 13%, var(--surface-2)); }
+.r66-map .code { fill: var(--muted); opacity: 0.55; font: 700 17px Rajdhani, sans-serif; letter-spacing: 0.1em; text-anchor: middle; }
+.r66-map .road { fill: none; stroke: var(--line-strong); stroke-width: 7; stroke-linejoin: round; }
+.r66-map .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 9 8; stroke-linejoin: round; }
+.r66-map .name { fill: var(--muted); stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; font: 600 13px Inter, sans-serif; text-anchor: middle; }
+.r66-map .done .name { fill: var(--fg); }
+.r66-map .next .name { fill: var(--accent); }
+.r66-map .lead-line { stroke: var(--muted); stroke-opacity: 0.5; }
+.r66-map .ring { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: r66-ring 2s ease-out infinite; }
+@keyframes r66-ring { from { transform: scale(0.7); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+
+/* The postcards are paper in both themes. */
+.postcards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.postcard { position: relative; display: flex; flex-direction: column; height: 100%; padding: 7px 7px 10px; border: 1.5px dashed var(--line-strong); border-radius: 4px; color: var(--fg-2); }
+.postcard img { display: block; width: 100%; height: auto; border-radius: 2px; filter: grayscale(1); opacity: 0.32; }
+[data-theme="journal"] .postcard:not(.done) img { mix-blend-mode: multiply; opacity: 0.5; }
+.postcard .shield { position: absolute; top: 11px; left: 11px; width: 24px; height: 26px; }
+.postcard b { margin: 9px 3px 0; font: 700 15.5px/1.12 Rajdhani, sans-serif; letter-spacing: 0.02em; }
+.postcard small { margin: 3px 3px 0; color: var(--muted); font-size: 12px; }
+.postcard small.accent { color: var(--accent); font-weight: 600; }
+.postcard.next { border-color: var(--accent); }
+.postcard.done, [data-theme="journal"] .postcard.done:hover { color: #292524; }
+.postcard.done { padding-bottom: 14px; background: #fbf8f1; border: 1px solid rgba(120, 100, 75, 0.35); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.7); transform: rotate(-0.9deg); transition: transform 0.2s; }
+.postcards li:nth-child(even) .postcard.done { transform: rotate(0.8deg); }
+.postcards li .postcard.done:hover { color: #292524; transform: rotate(0) translateY(-3px); }
+.postcard.done img { filter: none; opacity: 1; }
+.postcard.done b { margin-bottom: auto; padding-bottom: 6px; }
+.postcard.done small { color: #7d7268; }
+.postmark { position: absolute; right: -6px; bottom: 5px; width: 80px; color: #8f2f1d; transform: rotate(-11deg); mix-blend-mode: multiply; }
+.postmark text { fill: currentColor; font: 700 10px 'JetBrains Mono', monospace; text-anchor: middle; }
+
+.greeting { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); align-items: center; max-width: 900px; margin: 4px auto 30px; background: #fbf8f1; border: 9px solid #fbf8f1; border-radius: 4px; box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.7); color: #292524; transform: rotate(-0.7deg); }
+.greeting img { display: block; width: 100%; height: auto; }
+.greeting > div { padding: 20px 24px; }
+.greeting dl { display: grid; gap: 9px; margin: 18px 0 0; }
+.greeting dt { color: #7d7268; font: 500 10.5px 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.greeting dd { margin: 1px 0 0; font: 700 18px Rajdhani, sans-serif; }
+.greeting .done-stamp { display: inline-block; border-color: #2f6b3a; color: #2f6b3a; font-size: 20px; }
+
+@media (max-width: 1100px) { .postcards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+@media (max-width: 700px) { .greeting { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .r66-map .ring { animation: none; opacity: 0.5; } }

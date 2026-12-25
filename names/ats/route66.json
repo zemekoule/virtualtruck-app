@@ -1,0 +1,16 @@
+[
+ {"id": "pointsoi.poi_r66_01", "name": "Začátek stezky", "state": "illinois", "x": 35607, "y": -19298},
+ {"id": "pointsoi.poi_r66_02", "name": "Route 66 v Chenoa", "state": "illinois", "x": 32689, "y": -12022},
+ {"id": "pointsoi.poi_r66_03", "name": "Route 66 Bar & Grill", "state": "illinois", "x": 27045, "y": -2906},
+ {"id": "pointsoi.poi_r66_04", "name": "Obchodní stanice Mule", "state": "missouri", "x": 19981, "y": 5123},
+ {"id": "pointsoi.poi_r66_05", "name": "Nástěnná malba v Galeně", "state": "kansas", "x": 5605, "y": 11231},
+ {"id": "pointsoi.poi_r66_06", "name": "Čerpací stanice Conoco Tower a kavárna U-Drop Inn", "state": "texas", "x": -19994, "y": 20627},
+ {"id": "pointsoi.poi_r66_07", "name": "Cadillac Ranch", "state": "texas", "x": -28622, "y": 20913},
+ {"id": "pointsoi.poi_r66_08", "name": "Motel Blue Swallow", "state": "new_mexico", "x": -35450, "y": 20282},
+ {"id": "pointsoi.poi_r66_09", "name": "Návštěvnické centrum Gallup", "state": "new_mexico", "x": -57849, "y": 15791},
+ {"id": "pointsoi.poi_r66_11", "name": "Historic Seligman Sundries", "state": "arizona", "x": -77063, "y": 12537},
+ {"id": "pointsoi.poi_r66_10", "name": "Grand Canyon Caverns & Inn", "state": "arizona", "x": -78677, "y": 12003},
+ {"id": "pointsoi.poi_r66_13", "name": "Ludlow Café", "state": "california", "x": -93195, "y": 14265},
+ {"id": "pointsoi.poi_r66_12", "name": "Barstow", "state": "california", "x": -96484, "y": 11994},
+ {"id": "pointsoi.poi_r66_14", "name": "Konec Route 66", "state": "california", "x": -105038, "y": 16094}
+]
