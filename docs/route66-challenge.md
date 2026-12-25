@@ -34,6 +34,11 @@ Odznaky ve `web/src/route66/emblems/` jsou hotová SVG. Vznikly kreslicí sadou
 `illustration-vintage-emblem` z [MengTo/Skills](https://github.com/MengTo/Skills)
 (MIT, © 2026 Meng To), z ní je i tvar písma v nápisech.
 
+Motivy jsou v `tools/route66-emblems/draw.mjs`. Po úpravě přepiš všechna SVG
+příkazem `node tools/route66-emblems/draw.mjs`, žádné závislosti nepotřebuje.
+`emblem-kit.mjs` a `wordmark.mjs` jsou beze změny z commitu `e822e1e`
+tamního repozitáře, licence je vedle nich.
+
 ## 3D jízda
 
 Splněnou část trasy ukazuje scéna v Three.js (`web/src/route66/scene/`), která se
