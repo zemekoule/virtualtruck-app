@@ -83,5 +83,5 @@
 	.depot-map { height: min(480px, 100vw); }
 }
 @media (prefers-reduced-motion: reduce) {
-	.states, .states g, .states path, .leads, .city-sign, .depot-sign { transition: none; animation: none; }
+	.states, .states g, .states path, .depot-map .leads, .city-sign, .depot-sign { transition: none; animation: none; }
 }
