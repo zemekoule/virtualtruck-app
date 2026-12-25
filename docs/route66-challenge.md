@@ -33,3 +33,18 @@ místa splnit nešlo ([atlas](tourist-atlas.md)).
 Odznaky ve `web/src/route66/emblems/` jsou hotová SVG. Vznikly kreslicí sadou
 `illustration-vintage-emblem` z [MengTo/Skills](https://github.com/MengTo/Skills)
 (MIT, © 2026 Meng To), z ní je i tvar písma v nápisech.
+
+## 3D jízda
+
+Splněnou část trasy ukazuje scéna v Three.js (`web/src/route66/scene/`), která se
+stáhne až na stránce výzvy. Bez WebGL a dokud není splněná žádná zastávka, je na
+jejím místě mapa.
+
+- Trasa je zjednodušená: zastávky jsou po 140 m rovnoměrně za sebou, polohy ze
+  hry ukazuje jen mapa. Modely i povrchy vznikají v kódu, žádné soubory
+  s modely ani texturami nejsou.
+- Hodina, počasí a krajina patří k zastávce, ne ke skutečnému času zastavení.
+- Karoserie jsou čtyři. Auta, která vlastní nemají, dostanou nejpodobnější, barvu
+  auta hra neposílá (`CARS` v `Route66Ride.tsx`).
+- Na dotykových a úzkých displejích je méně rostlin, menší rozlišení stínů
+  a žádné stíny v koutech.

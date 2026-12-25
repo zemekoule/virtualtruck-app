@@ -1,0 +1,66 @@
+.ride { position: relative; height: min(660px, 76vh); min-height: 480px; overflow: hidden; border-radius: 16px; background: #f8f0e3; user-select: none; touch-action: pan-y; }
+[data-theme="journal"] .ride { border: 10px solid #fbf8f1; border-radius: 4px; box-shadow: 0 22px 44px -22px rgba(60, 40, 20, 0.7); }
+.ride:focus-visible, .ride button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ride .scene, .ride .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ride .scene canvas { display: block; }
+.ride .scene::before, .ride .scene::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* The rail stays readable over a bright road. */
+.ride .scene::after { background: linear-gradient(transparent 62%, rgba(20, 14, 10, 0.5)); }
+.ride .scene::before { background: #0b0a09; opacity: 0; transition: opacity 0.32s; }
+.ride.dark .scene::before { opacity: 1; }
+
+.ride .loading { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: #f8f0e3; color: #1f2b25; transition: opacity 0.7s, visibility 0.7s; }
+.ride.ready .loading { opacity: 0; visibility: hidden; }
+.ride .loading > div { display: grid; justify-items: center; gap: 12px; width: min(320px, 74%); }
+.ride .loading img { width: 100%; height: auto; }
+.ride .loading b { font: 700 19px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.ride .lane { display: block; width: 100%; height: 14px; border-radius: 4px; background: #d8cbb4; overflow: hidden; }
+.ride .lane i { display: block; height: 100%; background: repeating-linear-gradient(90deg, #f4c542 0 14px, transparent 14px 26px) 0 50% / 26px 3px repeat-x, #3a3638; transition: width 0.35s ease-out; animation: ride-lane 0.7s linear infinite; }
+@keyframes ride-lane { to { background-position: -26px 50%, 0 0; } }
+
+.ride .play { position: absolute; top: 16px; right: 18px; z-index: 2; padding: 10px 16px; border: 0; border-radius: 99px; background: #fbf8f1; color: #292524; font: 700 14px Rajdhani, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.ride .note { position: absolute; bottom: 92px; left: 22px; z-index: 2; width: 292px; padding: 15px 18px 14px; border-radius: 4px; background: #fbf8f1; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.65); color: #292524; transform: rotate(-1deg); transition: opacity 0.25s, translate 0.25s; }
+.ride.moving .note { opacity: 0; translate: 0 14px; pointer-events: none; }
+.ride .note h2 { margin: 1px 0 0; font: 700 25px/1.08 Rajdhani, sans-serif; letter-spacing: 0.01em; text-transform: none; }
+.ride .note p { margin: 5px 0 0; color: #6d6259; font-size: 13px; }
+.ride .note a { text-decoration: underline; text-underline-offset: 2px; }
+.ride .note .number { color: #a04a12; font: 500 10.5px 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.ride .note .next { margin-top: 9px; padding-top: 9px; border-top: 1px dashed rgba(120, 100, 75, 0.45); }
+.ride .note .next b { color: #292524; }
+.ride .note .postmark { top: -38px; right: -66px; bottom: auto; width: 118px; color: #a5301c; mix-blend-mode: normal; }
+.ride .note .postmark circle:first-child { fill: #fbf8f1; }
+
+.ride .rail { position: absolute; right: 22px; bottom: 16px; left: 22px; z-index: 2; display: flex; align-items: center; gap: 12px; }
+.ride .rail ol { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.ride .rail ol::before { content: ''; position: absolute; top: 50%; right: 14px; left: 14px; height: 4px; margin-top: -2px; border-radius: 4px; background: repeating-linear-gradient(90deg, #f4c542 0 12px, transparent 12px 20px), #4a4649; }
+.ride .rail li { position: relative; }
+.ride .rail li button { display: block; padding: 0; border: 0; background: none; transition: transform 0.2s; }
+.ride .rail li button.at { transform: translateY(-7px) scale(1.28); }
+.ride .rail li button:disabled { cursor: default; }
+.ride .rail .shield { display: block; width: 36px; height: 39px; }
+.ride .rail .shield path { fill: #efe8d8; stroke: #7d7268; }
+.ride .rail .shield text { fill: #7d7268; }
+.ride .rail .shield.done path { fill: #b45309; stroke: #fff4e0; }
+.ride .rail .shield.done text { fill: #fff; }
+.ride .rail .shield.next path { stroke: #e2602f; }
+.ride .rail .shield.next text { fill: #c2410c; }
+.ride .rail li button:disabled .shield { opacity: 0.55; }
+.ride .round { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fbf8f1; color: #292524; font: 700 20px/1 Inter, sans-serif; }
+.ride .round:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 700px) {
+	.ride { height: 640px; }
+	.ride .note { bottom: 72px; left: 12px; width: 236px; padding: 11px 14px; }
+	.ride .note h2 { font-size: 18px; }
+	.ride .note p { font-size: 12px; }
+	.ride .rail { right: 8px; left: 8px; gap: 6px; }
+	.ride .rail ol::before { right: 6px; left: 6px; }
+	.ride .rail .shield { display: none; }
+	.ride .rail li button { width: 13px; height: 13px; border: 2px solid #7d7268; border-radius: 50%; background: #efe8d8; }
+	.ride .rail li button.done { border-color: #fff4e0; background: #b45309; }
+	.ride .rail li button.next { border-color: #e2602f; }
+	.ride .rail li button.at { transform: scale(1.7); }
+	.ride .round { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .ride .lane i { animation: none; } }
