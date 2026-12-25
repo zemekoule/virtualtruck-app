@@ -35,6 +35,9 @@ REMOVED_CARGO_NAMES = {
     'halloween_2c': 'Halloween Crafts',
 }
 
+# Christmas event: only its names are taken, its country and cargo would leave the passport and the cargo list unfinished after the event.
+EVENT_PREFIX = 'x_'
+
 
 def scs_texts(path):
     """Decompressed files of a HashFS v2 archive (.scs), found by scanning for zlib streams."""
@@ -89,16 +92,18 @@ def main():
             city_tokens.update(re.findall(r'city_data\s*:\s*city\.(\w+)\s*\{[^}]*?\bcity_name_localized:\s*"([^"]*)"', text))
             # One definition has the country capitalized (ETS2 1.61: Hungary).
             for city, country in re.findall(r'city_data\s*:\s*city\.(\w+)\s*\{[^}]*?\bcountry:\s*(\w+)', text):
+                if city.startswith(EVENT_PREFIX):
+                    continue
                 city_countries[city] = country.lower()
                 city_archives.setdefault(city, archive.stem)
             cargo_tokens.update(re.findall(r'(?:car_)?cargo_data\s*:\s*(?:car_)?cargo\.(\w+)\s*\{[^}]*?\bname:\s*"([^"]*)"', text))
             # Cargo a company ships or accepts (def/company/<company>/in|out); cargo_data alone also covers car jobs and unused cargo.
-            cargo_defs.update(re.findall(r'cargo_def\s*:\s*[\w.]+\s*\{[^}]*?\bcargo:\s*"cargo\.(\w+)"', text))
+            cargo_defs.update(code for code in re.findall(r'cargo_def\s*:\s*[\w.]+\s*\{[^}]*?\bcargo:\s*"cargo\.(\w+)"', text) if not code.startswith(EVENT_PREFIX))
             # The SDK sends a car as a truck, only its directory tells them apart.
             cars.update(re.findall(r'"/def/vehicle/car/(\w+\.\w+)/', text))
             for code, block in re.findall(r'country_data\s*:\s*country\.data\.(\w+)\s*\{([^}]*)\}', text):
                 fields = dict(re.findall(r'^\s*(name|name_localized|fuel_price|petrol_price):\s*"?([^"\s#]*(?: [^"#\n]+)?)"?', block, re.M))
-                if 'fuel_price' in fields:
+                if 'fuel_price' in fields and not code.startswith(EVENT_PREFIX):
                     countries[code] = fields
             if is_czech(text):
                 czech.update(re.findall(r'key\[\]:\s*"([^"]*)"\s*val\[\]:\s*"([^"]*)"', text))

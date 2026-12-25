@@ -6,6 +6,7 @@ Co o jménech a cenách víme nad rámec `tools/extract_names.py`.
 
 - Firmy hra ukazuje jen logem, textový název je jen v definici (ruské firmy azbukou) – necháváme ho.
 - 13 měst ATS (`miami`, `orlando`, `baltimore`, `portland_me`…) je nejspíš z dosud neoznámených DLC. Zůstávají jako kódy.
+- Vánoční akce 2026 (kódy `x_…`, město Winterland) má v obou hrách názvy jen anglicky, česky je nemá ani hra. Po Halloweenu 2026 hra názvy akce z archivů odstranila. Když při další extrakci zmizí i vánoční, vrať je z Gitu, jinak staré zakázky ukážou kódy.
 - 9 těžkých nákladů (`cat627`, `terex3160`, `komatsu155`…) nemá název v žádném jazyce ani archivu.
 - 5 firem (`wal_whs`, `wal_food_whs`, `wal_food_mkt`, `du_farm`, `vm_car_whs`) nejsou v archivech ani mezi depy v savu, jen v deníku zakázek ze začátku profilu. Proč, z dat nevíme.
 
