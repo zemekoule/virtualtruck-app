@@ -120,7 +120,8 @@ class GameDataController extends Controller
                     continue;
                 }
             }
-            $places[$drive][$visit['key']] = $atlas[$visit['key']];
+            // Loading an older save lets the player visit a place again.
+            $places[$drive][$visit['key']] = [...$atlas[$visit['key']], 'visits' => [...$places[$drive][$visit['key']]['visits'] ?? [], $visit['wall']]];
         }
 
         return array_map(fn (array $d, int $i) => [...$d, 'places' => array_values($places[$i] ?? [])], $drives, array_keys($drives));

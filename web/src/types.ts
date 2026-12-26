@@ -105,7 +105,7 @@ export type RecordedJob = Job & { telemetry: Telemetry };
 
 // A place of the tourist atlas in the game x/z coordinates, which the map data call x/y.
 // Two photographed landmarks have no position (docs/tourist-atlas.md).
-export type AtlasPlace = { id: string; name: string; x?: number; y?: number };
+export type AtlasPlace = { id: string; name: string; x?: number; y?: number; visits: number[] };
 
 // A drive outside jobs (a bus to a stop, a garage or a fuel station, a road trip by car); its id is the wall time of its first trace point.
 export type Drive = {

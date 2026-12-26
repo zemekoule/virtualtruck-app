@@ -69,8 +69,8 @@ export function Route66() {
 				<div>
 					<div className="r66-title"><Shield text="66" className="done" /><h1>Route 66</h1></div>
 					<p className="muted lead">
-						Projeď autem slavnou silnici z Chicaga do Santa Moniky a zastav u všech {stops.length} zastávek popořadě. Zastav do 150 metrů od místa a asi 5 sekund postůj, hru přitom nepauzuj.
-						{' '}{accepted ? `Počítají se zastavení mimo zakázky od přijetí ${wallTime(acceptedAt(data, ROUTE_66))}.` : 'Počítají se zastavení po přijetí výzvy, mimo zakázky.'}
+						Projeď autem slavnou silnici z Chicaga do Santa Moniky přes všech {stops.length} zastávek popořadě. Nové místo se započítá, jakmile ho objevíš v atlasu. U dřív objeveného zastav do 150 metrů a asi 5 sekund postůj, hru přitom nepauzuj.
+						{' '}{accepted ? `Počítají se zastávky mimo zakázky od přijetí ${wallTime(acceptedAt(data, ROUTE_66))}.` : 'Počítají se zastávky po přijetí výzvy, mimo zakázky.'}
 						{' '}Na kolik dnů si cestu rozdělíš, je na tobě.
 					</p>
 					{!accepted && <div className="lead"><AcceptChallenge id={ROUTE_66} /></div>}

@@ -2,9 +2,13 @@
 
 ## Co se počítá
 
-Zastavení osobním autem mimo zakázky u 14 míst popořadě z Chicaga do Santa
-Moniky, od přijetí výzvy (s tolerancí jedné minuty kvůli hodinám hráčova
-počítače jako u ostatních výzev). Zastavení mimo pořadí se nepočítá.
+Objevení v [atlasu](tourist-atlas.md) nebo zastavení osobním autem mimo zakázky
+u 14 míst popořadě z Chicaga do Santa Moniky, od přijetí výzvy (s tolerancí
+jedné minuty kvůli hodinám hráčova počítače jako u ostatních výzev). Místo mimo
+pořadí se nepočítá.
+
+Objevení dává jízdě API v `places[].visits` (časy událostí `atlas_visit`),
+potřebuje tedy plugin 3.2.0.
 
 Zastavení poznává `JobBuilder::stops` ze stopy: auto stojí (do 0,5 m/s)
 nejvýš 150 m od místa, v souřadnicích herního světa. Plugin zapisuje bod každých
@@ -15,10 +19,11 @@ v nich se tedy nezapočítá. Totéž platí pro zastavení, které hráč zahod
 staršího savu během jízdy. Pořadí a postup počítá web
 (`web/src/route66/progress.ts`).
 
-## Proč ne objevení v atlasu
+## Proč obojí
 
 Hra ohlásí objevené místo jen jednou, bez načtení staršího savu by už objevená
-místa splnit nešlo ([atlas](tourist-atlas.md)).
+místa splnit nešlo. Samotné zastavení by zase nepočítalo místo, které road trip
+ukazuje jako objevené.
 
 ## Místa
 
@@ -26,7 +31,8 @@ místa splnit nešlo ([atlas](tourist-atlas.md)).
   z `names/ats/atlas.json`. Že sedí, hlídá `ChallengeTest`. Pořadí se od čísel
   ve hře liší: Seligman (11) je před Caverns (10) a Ludlow (13) před Barstow (12).
 - Vzdálenost 150 m vychází ze sedmi míst atlasu objevených 2026-12-22, auto
-  od nich bylo 26 až 98 m. U samotných míst Route 66 ji ve hře nikdo neověřil.
+  od nich bylo 26 až 98 m. Z míst Route 66 ji ve hře
+  potvrdilo zatím jen zastavení na začátku v Chicagu (2026-12-26).
 
 ## Obrázky
 

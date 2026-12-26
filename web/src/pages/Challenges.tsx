@@ -14,7 +14,7 @@ type Group = { title: string; icon: ReactNode; challenges: { id: string; title: 
 const GROUPS: Record<GameId, Group[]> = {
 	ats: [
 		{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: DEPOTS_CHALLENGE, title: 'Všechny sklady', text: `Nalož nebo doruč náklad v každém skladu v Americe. Započítají se dosavadní zakázky, po přijetí jen dokončené od ${MIN_MILES} mil.` }] },
-		{ title: 'Osobní', icon: <CarIcon />, challenges: [{ id: ROUTE_66, title: 'Route 66', text: 'Projeď slavnou silnici z Chicaga do Santa Moniky a zastav autem u 14 zastávek popořadě.' }] },
+		{ title: 'Osobní', icon: <CarIcon />, challenges: [{ id: ROUTE_66, title: 'Route 66', text: 'Projeď slavnou silnici z Chicaga do Santa Moniky a objeď autem 14 zastávek popořadě.' }] },
 	],
 	eut2: [
 		{ title: 'Kamiony', icon: <TruckIcon />, challenges: [{ id: 'pas-kamion', title: 'Pas', text: 'Razítko za první naložení nebo doručení nákladu v každé zemi Evropy.' }] },
