@@ -215,6 +215,22 @@ class GameDataTest extends TestCase
         $this->actingAs($user)->getJson('/api/games/ats')->assertOk()->assertJsonCount(8, 'drives.0.places');
     }
 
+    public function test_place_has_the_times_of_all_its_visits_on_the_drive(): void
+    {
+        $user = User::factory()->create();
+        DB::table('drives')->insert(['user_id' => $user->id, 'game' => 'ats', 'id' => '1000', 'truck' => 'ford.f150_23', 'status' => 'finished', 'km' => 2.0, 'telemetry' => json_encode(['start' => 1000, 'end' => 2000])]);
+        app(RawData::class)->store($user, Game::Ats, DataFile::Events, 1, [
+            ['wall' => 1100, 'type' => 'atlas_visit', 'id' => '6660B9CCD98B0000'],
+            ['wall' => 1200, 'type' => 'atlas_visit', 'id' => '66611FEAE28B0000'],
+            ['wall' => 1300, 'type' => 'atlas_visit', 'id' => '6660B9CCD98B0000'],
+            ['wall' => 1500, 'type' => 'atlas_photo', 'id' => 'ok_redriver', 'photo' => 'ats_19700101_000000_00.png', 'photo_wall' => 1400],
+        ]);
+
+        $this->actingAs($user)->getJson('/api/games/ats')->assertOk()
+            ->assertJsonPath('drives.0.places.*.id', ['pointsoi.poi_r66_01', 'pointsoi.poi_r66_02', 'landmarks.ok_redriver'])
+            ->assertJsonPath('drives.0.places.*.visits', [[1100, 1300], [1200], [1400]]);
+    }
+
     public function test_number_of_queries_does_not_grow_with_visits_after_a_drive(): void
     {
         $user = User::factory()->create();

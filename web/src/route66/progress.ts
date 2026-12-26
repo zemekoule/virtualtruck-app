@@ -11,13 +11,16 @@ export type Stop = { id: string; name: string; state: string; x: number; y: numb
 const STATE_NAMES = Object.fromEntries(states.map(s => [s.id, s.name]));
 const PLACES: Stop[] = places.map(p => ({ ...p, state: STATE_NAMES[p.state] }));
 
-// Stops of cars outside jobs since the acceptance, each place counts only when it is the next one on the way.
+// Places where a car stopped or which it discovered outside jobs since the acceptance, each counts only when it is the next one on the way.
 export function route66Progress(data: GameData) {
 	const stops = PLACES.map(p => ({ ...p }));
 	let done = 0;
 	if (data.challenges[ROUTE_66]) {
 		const since = acceptedAt(data, ROUTE_66);
-		const visits = data.drives.flatMap(drive => (drive.telemetry.stops ?? []).map(s => ({ ...s, drive }))).filter(s => s.to >= since - CLOCK_SKEW).sort((a, b) => a.from - b.from);
+		const visits = data.drives.flatMap(drive => [
+			...(drive.telemetry.stops ?? []).map(s => ({ ...s, drive })),
+			...(drive.places ?? []).flatMap(p => p.visits.map(wall => ({ place: p.id, from: wall, to: wall, drive }))),
+		]).filter(s => s.to >= since - CLOCK_SKEW).sort((a, b) => a.from - b.from);
 		for (const { place, from, drive } of visits) {
 			if (place !== stops[done]?.id) continue;
 			// The car may have been standing there already at the acceptance.
