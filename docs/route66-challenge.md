@@ -8,7 +8,8 @@ jedné minuty kvůli hodinám hráčova počítače jako u ostatních výzev). M
 pořadí se nepočítá.
 
 Objevení dává jízdě API v `places[].visits` (časy událostí `atlas_visit`),
-potřebuje tedy plugin 3.2.0.
+potřebuje tedy plugin 3.2.0. Platí i po načtení staršího savu, stejně jako
+v road tripu.
 
 Zastavení poznává `JobBuilder::stops` ze stopy: auto stojí (do 0,5 m/s)
 nejvýš 150 m od místa, v souřadnicích herního světa. Plugin zapisuje bod každých
